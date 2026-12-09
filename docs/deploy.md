@@ -2,7 +2,7 @@
 
 | Qism | Xizmat | Manzil |
 |---|---|---|
-| Frontend | Vercel (Hobby) | https://orbit-crm-ashy-phi.vercel.app |
+| Frontend | Vercel (Hobby) | https://crm-ash-phi.vercel.app |
 | Backend | Render free web service | https://orbit-crm-api-bs1i.onrender.com |
 | Ma'lumotlar bazasi | **Supabase** Postgres (free, West US Oregon) | Session pooler orqali |
 | Telefoniya (ATS) | Lokal Asterisk (`make pbx-up`) | bridge bulutdagi API'ga yuboradi |

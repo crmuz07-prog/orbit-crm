@@ -18,7 +18,7 @@ services:
         generateValue: true
       # Base URL for emailed links (invites, password reset, email verification).
       - key: FRONTEND_URL
-        value: https://orbit-crm-ashy-phi.vercel.app
+        value: https://crm-ash-phi.vercel.app
       # Closed, ERP-style access: only admins issue logins; no public demo.
       - key: DEMO_ENABLED
         value: "false"
@@ -32,5 +32,5 @@ services:
       # Only the production web app (FRONTEND_URL) may call the API from a browser; a shared *.vercel.app pattern would
       # admit anyone's project. Set CORS_ALLOW_PREVIEWS=true plus a CORS_ORIGIN_REGEX only for a preview you trust.
       - key: CORS_ORIGINS
-        value: https://orbit-crm-ashy-phi.vercel.app
+        value: https://crm-ash-phi.vercel.app,https://orbit-crm-ashy-phi.vercel.app
 

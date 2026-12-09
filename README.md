@@ -14,7 +14,7 @@ UX va funksionallik HubSpot, Salesforce, Pipedrive, Attio va Linear'dan olingan.
 | [docs/asterisk-test.md](docs/asterisk-test.md) | O'z Asterisk ATS'ingiz bilan telefoningizdan haqiqiy qo'ng'iroq sinovi (`make pbx-up`) |
 
 ## Jonli versiya
-- Sayt: https://orbit-crm-ashy-phi.vercel.app → **Explore the demo workspace**
+- Sayt: https://crm-ash-phi.vercel.app → **Explore the demo workspace**
 - API: https://orbit-crm-api-bs1i.onrender.com/docs
 
 ## Tez start
