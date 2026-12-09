@@ -10,7 +10,7 @@ export const account: Locale<typeof en> = {
     resetTitle: 'Новый пароль', newPassword: 'Новый пароль', confirmPassword: 'Повторите пароль', mismatch: 'Пароли не совпадают',
     savePassword: 'Сохранить пароль', resetDone: 'Пароль обновлён — вы вошли в систему',
     verifyTitle: 'Подтверждаем email…', verified: 'Email подтверждён', verifiedSub: 'Спасибо! Ваш email подтверждён.',
-    verifyFailed: 'Ссылка недействительна или устарела', openApp: 'Открыть Orbit',
+    verifyFailed: 'Ссылка недействительна или устарела', openApp: 'Открыть CRM',
     banner: 'Подтвердите email — мы отправили ссылку на {{email}}.', resend: 'Отправить снова', resent: 'Письмо отправлено',
     profile: 'Профиль', name: 'Полное имя', saveProfile: 'Сохранить', profileSaved: 'Профиль обновлён', security: 'Пароль',
     currentPassword: 'Текущий пароль', changePassword: 'Сменить пароль', passwordChanged: 'Пароль изменён', setFirstPassword: 'Задать пароль',

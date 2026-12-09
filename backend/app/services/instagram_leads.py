@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
@@ -79,3 +79,10 @@ def message_activity(contact: Contact, lead: InboundLead | None, text: str, dire
         call_direction=direction, external_id=mid, done=True, due_at=at, contact_id=contact.id,
         deal_id=lead.deal_id if lead else None, auto_logged=True, created_at=at,
     )
+
+
+def forget_channel_data(db: Session, contact: Contact) -> None:
+    """Deleting a contact erases what channels brought in about them (messages, lead answers, their channel id):
+    Meta's data deletion rules, and the instructions on /data-deletion.html, promise exactly this."""
+    db.execute(delete(Activity).where(Activity.contact_id == contact.id, Activity.channel.is_not(None)))
+    db.execute(delete(InboundLead).where(InboundLead.contact_id == contact.id))

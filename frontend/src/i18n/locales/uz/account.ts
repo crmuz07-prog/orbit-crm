@@ -10,7 +10,7 @@ export const account: Locale<typeof en> = {
     resetTitle: 'Yangi parol oʻrnatish', newPassword: 'Yangi parol', confirmPassword: 'Parolni takrorlang', mismatch: 'Parollar mos kelmadi',
     savePassword: 'Parolni saqlash', resetDone: 'Parol yangilandi — siz tizimga kirdingiz',
     verifyTitle: 'Email tasdiqlanmoqda…', verified: 'Email tasdiqlandi', verifiedSub: 'Rahmat! Email manzilingiz tasdiqlandi.',
-    verifyFailed: 'Havola notoʻgʻri yoki muddati oʻtgan', openApp: 'Orbitni ochish',
+    verifyFailed: 'Havola notoʻgʻri yoki muddati oʻtgan', openApp: 'CRMni ochish',
     banner: 'Iltimos, email manzilingizni tasdiqlang — {{email}} ga havola yubordik.', resend: 'Qayta yuborish', resent: 'Tasdiqlash xati yuborildi',
     profile: 'Profil', name: 'Toʻliq ism', saveProfile: 'Saqlash', profileSaved: 'Profil yangilandi', security: 'Parol',
     currentPassword: 'Joriy parol', changePassword: 'Parolni oʻzgartirish', passwordChanged: 'Parol oʻzgartirildi', setFirstPassword: 'Parol oʻrnatish',

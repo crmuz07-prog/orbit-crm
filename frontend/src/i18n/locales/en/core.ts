@@ -82,7 +82,7 @@ export const core = {
     welcome: 'Welcome back', create: 'Create your workspace', signInSub: 'Sign in to your sales workspace.',
     signUpSub: 'Start managing your B2B pipeline in minutes.', demo: 'Explore the demo workspace', or: 'or',
     fullName: 'Full name', email: 'Work email', password: 'Password', signIn: 'Sign in', signUp: 'Create account',
-    newHere: 'New to Orbit?', createAccount: 'Create an account', haveAccount: 'Already have an account?',
+    newHere: 'New here?', createAccount: 'Create an account', haveAccount: 'Already have an account?',
     tagline: 'The CRM built for B2B teams that close.',
     f1: 'Visual pipeline', f1Text: 'Drag deals across stages and spot stalled opportunities instantly.',
     f2: 'Every call on record', f2Text: 'Log calls, what was discussed and follow-ups with reminders.',

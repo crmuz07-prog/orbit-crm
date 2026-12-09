@@ -43,7 +43,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     # The interactive docs and the schema map the whole API: local development only.
     docs = {} if not settings.is_production else {"docs_url": None, "redoc_url": None, "openapi_url": None}
-    app = FastAPI(title="Orbit CRM API", version="2.0.0", lifespan=lifespan, **docs)
+    app = FastAPI(title="CRM API", version="2.0.0", lifespan=lifespan, **docs)
     app.middleware("http")(security_headers)
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(

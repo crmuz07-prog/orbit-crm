@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/055-one-clients-section.md](docs/prompts/055-one-clients-section.md)
+Latest: [docs/prompts/056-meta-legal-pages-and-crm-name.md](docs/prompts/056-meta-legal-pages-and-crm-name.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -60,3 +60,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [053 — Calls: a call log you can scan](docs/prompts/053-calls-log-compact.md)
 - [054 — Contacts: a list that fits and filters in one tap](docs/prompts/054-contacts-list-compact.md)
 - [055 — One Clients section](docs/prompts/055-one-clients-section.md)
+- [056 — Meta-ready legal pages, contact deletion erases channel data, product named "CRM"](docs/prompts/056-meta-legal-pages-and-crm-name.md)

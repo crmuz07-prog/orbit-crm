@@ -112,3 +112,15 @@ def test_simulator_and_admin_only(client: TestClient, auth: Headers, add_member:
     rep = add_member("rep@a.com")
     assert client.get("/api/instagram", headers=rep).status_code == 403
     assert client.post("/api/instagram/simulate", headers=rep, json={"kind": "message"}).status_code == 403
+
+
+def test_deleting_a_contact_erases_their_instagram_data(client: TestClient, auth: Headers) -> None:
+    path = connect(client, auth)
+    deliver(client, path, dm("igsid-9", "m9", "Salom"))
+    contact = next(c for c in client.get("/api/contacts", headers=auth).json() if c["instagram_id"] == "igsid-9")
+    client.post("/api/activities", headers=auth, json={"type": "note", "subject": "Internal note", "contact_id": contact["id"]})
+    assert client.delete(f"/api/contacts/{contact['id']}", headers=auth).status_code in (200, 204)
+    left = client.get("/api/activities", headers=auth).json()
+    assert not any(a["type"] == "message" for a in left)  # the Direct conversation is gone with the person
+    assert any(a["subject"] == "Internal note" for a in left)  # the team's own notes stay (unlinked), as before
+    assert client.get("/api/instagram/stats", headers=auth).json() is not None

@@ -28,7 +28,7 @@ def request_password_reset(db: Session, email: str) -> None:
     user = find_user_by_email(db, email)
     if user is None or _is_demo(user):
         return
-    send_mail(user.email, "Reset your Orbit CRM password", f"Open this link to set a new password (valid for 1 hour):\n{reset_link(db, user)}")
+    send_mail(user.email, "Reset your CRM password", f"Open this link to set a new password (valid for 1 hour):\n{reset_link(db, user)}")
 
 
 def reset_password(db: Session, raw_token: str, password: str) -> User:
@@ -45,7 +45,7 @@ def send_verification(db: Session, user: User) -> None:
     if user.email_verified:
         return
     raw = tokens.issue(db, user, "verify", timedelta(hours=get_settings().verify_ttl_hours))
-    send_mail(user.email, "Confirm your email for Orbit CRM", f"Confirm your email address:\n{link('/verify', raw)}")
+    send_mail(user.email, "Confirm your email for CRM", f"Confirm your email address:\n{link('/verify', raw)}")
 
 
 def verify_email(db: Session, raw_token: str) -> User:

@@ -68,7 +68,7 @@ def ensure_demo_user(db: Session) -> User:
     if user:
         return user
     user = create_user(db, "Alex Morgan", email, None, verified=True)
-    workspace = create_workspace(db, user, "Orbit Demo", is_demo=True)
+    workspace = create_workspace(db, user, "CRM Demo", is_demo=True)
     seed_workspace(db, workspace.id, user.id)
     return user
 

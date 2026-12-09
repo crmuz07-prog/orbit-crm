@@ -5,6 +5,7 @@ from app.models import Activity, Company, Contact, CustomField, Deal, LostReason
 from app.schemas import crm as s
 from app.schemas import fields as f
 from app.services.custom_fields import assign_key
+from app.services.instagram_leads import forget_channel_data
 from app.services.rules import before_deal_save, guard_stage_delete
 
 SPECS = [
@@ -26,7 +27,7 @@ SPECS = [
     ),
     EntitySpec(
         path="contacts", module="contacts", model=Contact, create=s.ContactIn, patch=s.ContactPatch, read=s.ContactOut,
-        order_by=Contact.first_name, references={"company_id": Company},
+        order_by=Contact.first_name, before_delete=forget_channel_data, references={"company_id": Company},
     ),
     EntitySpec(
         path="deals", module="deals", model=Deal, create=s.DealIn, patch=s.DealPatch, read=s.DealOut,

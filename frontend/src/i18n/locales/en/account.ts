@@ -7,7 +7,7 @@ export const account = {
     resetTitle: 'Set a new password', newPassword: 'New password', confirmPassword: 'Confirm password', mismatch: 'Passwords do not match',
     savePassword: 'Save password', resetDone: 'Password updated — you are signed in',
     verifyTitle: 'Confirming your email…', verified: 'Email confirmed', verifiedSub: 'Thanks! Your email address is confirmed.',
-    verifyFailed: 'This link is invalid or has expired', openApp: 'Open Orbit',
+    verifyFailed: 'This link is invalid or has expired', openApp: 'Open the CRM',
     banner: 'Please confirm your email address — we sent a link to {{email}}.', resend: 'Resend', resent: 'Confirmation email sent',
     profile: 'Profile', name: 'Full name', saveProfile: 'Save', profileSaved: 'Profile updated', security: 'Password',
     currentPassword: 'Current password', changePassword: 'Change password', passwordChanged: 'Password changed', setFirstPassword: 'Set a password',

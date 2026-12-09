@@ -75,7 +75,7 @@ def test_seat_limit(client: TestClient, auth: Headers, superadmin: Headers, add_
 
 def test_demo_is_never_blocked(client: TestClient, superadmin: Headers) -> None:
     demo = {"Authorization": f"Bearer {client.post('/api/auth/demo').json()['access_token']}"}
-    ws = company_id(client, superadmin, "Orbit Demo")
+    ws = company_id(client, superadmin, "CRM Demo")
     client.patch(f"/api/admin/companies/{ws}", headers=superadmin, json={"status": "blocked"})
     assert client.get("/api/companies", headers=demo).status_code == 200
 

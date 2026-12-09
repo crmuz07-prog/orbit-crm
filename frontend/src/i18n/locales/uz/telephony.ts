@@ -6,7 +6,7 @@ export const telephony: Locale<typeof en> = {
     title: 'Telefoniya', description: 'PBX / VoIP raqamingiz orqali boʻlgan qoʻngʻiroqlar avtomatik yozib olinadi.',
     howTitle: 'Avtomatik yozib olish qanday ishlaydi',
     how1: 'Bulutli PBX’ingizni (OnlinePBX, Zadarma, UTEL, Sipuni, Asterisk, Twilio…) ulang va pastdagi webhook URL’ni kiriting.',
-    how2: 'Har bir qoʻngʻiroqda PBX Orbit’ga xabar beradi: raqam kontaktga bogʻlanadi, bitim ulanadi va qoʻngʻiroq saqlanadi.',
+    how2: 'Har bir qoʻngʻiroqda PBX CRMga xabar beradi: raqam kontaktga bogʻlanadi, bitim ulanadi va qoʻngʻiroq saqlanadi.',
     how3: 'Qoʻngʻiroq paytida oyna chiqadi; tugagach nimalar gaplashilganini yozasiz. Javobsiz qoʻngʻiroqlar qayta qoʻngʻiroq vazifasiga aylanadi.',
     webhookUrl: 'Webhook URL', secret: 'Imzo kaliti', signatureHint: 'Sarlavha yuboring: X-Orbit-Signature: sha256=HMAC(body, secret)',
     copy: 'Nusxalash', copied: 'Nusxalandi', reveal: 'Koʻrsatish', hide: 'Yashirish', rotate: 'Qayta yaratish', rotated: 'Yangi URL va kalit yaratildi',

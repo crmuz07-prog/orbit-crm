@@ -6,7 +6,7 @@ export function Logo({ withName = true }: { withName?: boolean }) {
         <circle cx="16" cy="16" r="6" fill="none" stroke="#fff" strokeWidth="3" />
         <circle cx="24" cy="9" r="2.5" fill="#c7d2fe" />
       </svg>
-      {withName && <span className="text-[15px] font-semibold tracking-tight">Orbit</span>}
+      {withName && <span className="text-[15px] font-semibold tracking-tight">CRM</span>}
     </div>
   )
 }

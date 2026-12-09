@@ -85,7 +85,7 @@ export const core: Locale<typeof en> = {
     welcome: 'Xush kelibsiz', create: 'Ish maydoningizni yarating', signInSub: 'Savdo ish maydoningizga kiring.',
     signUpSub: 'B2B pipelineʼingizni bir necha daqiqada boshqarishni boshlang.', demo: 'Demo ish maydonini koʻrish', or: 'yoki',
     fullName: 'Toʻliq ism', email: 'Ish emaili', password: 'Parol', signIn: 'Kirish', signUp: 'Akkaunt yaratish',
-    newHere: 'Orbitda yangimisiz?', createAccount: 'Akkaunt yarating', haveAccount: 'Akkauntingiz bormi?',
+    newHere: 'CRMda yangimisiz?', createAccount: 'Akkaunt yarating', haveAccount: 'Akkauntingiz bormi?',
     tagline: 'Bitim yopadigan B2B jamoalar uchun CRM.',
     f1: 'Vizual pipeline', f1Text: 'Bitimlarni bosqichlar boʻylab suring va toʻxtab qolganlarini darhol koʻring.',
     f2: 'Har bir qoʻngʻiroq qayd etiladi', f2Text: 'Qoʻngʻiroqlar, nimalar gaplashilgani va eslatmali keyingi qadamlar.',

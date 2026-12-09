@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str | None = None
     smtp_password: str | None = None
-    smtp_from: str = "Orbit CRM <no-reply@orbit.dev>"
+    smtp_from: str = "CRM <no-reply@orbit.dev>"
     invite_ttl_days: int = 7
     reset_ttl_minutes: int = 60
     verify_ttl_hours: int = 72
