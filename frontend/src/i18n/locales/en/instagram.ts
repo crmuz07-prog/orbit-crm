@@ -21,6 +21,23 @@ export const instagram = {
     rotate: 'Rotate tokens', rotated: 'New callback URL and verify token issued',
     rotateConfirm: 'Issue a new callback URL?', rotateDesc: 'The old URL stops working; update it in the Meta app.',
   },
+  igConnect: {
+    button: 'Connect with Facebook', buttonHint: 'Sign in to the Facebook account that manages your Page and choose it.', redirecting: 'Opening Facebook…',
+    needTitle: 'Have this ready', need1: 'Your Instagram is a Professional (Business) account linked to your company’s Facebook Page.',
+    need2: 'You sign in with a Facebook account that is an admin of that Page.',
+    need3: 'In the Instagram app: Settings → Messages and story replies → Connected tools → “Allow access to messages” is on.',
+    pickTitle: 'Which account should we connect?', pickDesc: 'Your Facebook account manages several Pages with Instagram. Pick the one whose leads should come here.',
+    viaPage: 'Through the Facebook Page “{{page}}”. Direct messages and lead forms arrive automatically.',
+    disconnect: 'Disconnect', disconnected: 'Instagram disconnected', disconnectConfirm: 'Disconnect Instagram?',
+    disconnectDesc: 'New messages and lead forms stop coming in. Leads already in the CRM stay. You can connect again at any time.',
+    advanced: 'Advanced: connect with your own Meta app',
+    result: {
+      done: 'Instagram connected — new messages and lead forms will arrive here', pick: 'Choose the account to connect',
+      no_pages: 'No Page with a linked Instagram Business account was found in this Facebook account',
+      cancelled: 'Connection cancelled', failed: 'Facebook did not complete the connection. Try again',
+      instagram_in_use: 'This Instagram account is already connected to another company', invalid_token: 'The connection link expired. Try again',
+    },
+  },
   igReply: {
     placeholder: 'Reply in Instagram Direct…', send: 'Send', sent: 'Sent to Instagram',
     window: 'Replies are possible within 24 hours of the customer’s last message.', you: 'You',

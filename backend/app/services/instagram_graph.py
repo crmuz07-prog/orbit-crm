@@ -45,3 +45,47 @@ def send_message(token: str, recipient_id: str, text: str) -> str:
         log.warning("Graph API send failed: %s", error)
         raise DomainError("Instagram did not accept the message", "instagram_send_failed") from error
     return str(response.json().get("message_id", ""))
+
+
+# ── "Connect with Facebook" (the platform app) ──
+
+def _call(method: str, path: str, params: dict[str, str]) -> dict[str, Any]:
+    """A call the connection cannot go on without: a failure becomes a translated error for the admin."""
+    try:
+        response = httpx.request(method, f"{GRAPH}/{path}", params=params, timeout=15)
+        response.raise_for_status()
+        return response.json()  # type: ignore[no-any-return]
+    except httpx.HTTPError as error:
+        log.warning("Graph API %s %s failed: %s", method, path, error)
+        raise DomainError("Facebook did not complete the connection", "meta_connect_failed") from error
+
+
+def exchange_code(app_id: str, app_secret: str, redirect_uri: str, code: str) -> str:
+    """OAuth code → short-lived user token."""
+    data = _call("GET", "oauth/access_token", {"client_id": app_id, "client_secret": app_secret, "redirect_uri": redirect_uri, "code": code})
+    return str(data["access_token"])
+
+
+def long_lived_token(app_id: str, app_secret: str, token: str) -> str:
+    """Short-lived (hours) → long-lived (60 days) user token; Page tokens derived from it do not expire."""
+    data = _call("GET", "oauth/access_token", {"grant_type": "fb_exchange_token", "client_id": app_id, "client_secret": app_secret, "fb_exchange_token": token})
+    return str(data["access_token"])
+
+
+def list_pages(user_token: str) -> list[dict[str, Any]]:
+    """The Pages the person manages, each with its token and linked Instagram professional account (if any)."""
+    data = _call("GET", "me/accounts", {"access_token": user_token, "limit": "100",
+                                         "fields": "id,name,access_token,instagram_business_account{id,username}"})
+    return list(data.get("data", []))
+
+
+def subscribe_page(page_id: str, page_token: str) -> None:
+    """Makes Meta deliver this Page's events (Direct via its Instagram account, lead forms) to the app's webhook."""
+    _call("POST", f"{page_id}/subscribed_apps", {"access_token": page_token, "subscribed_fields": "messages,leadgen"})
+
+
+def unsubscribe_page(page_id: str, page_token: str) -> None:
+    try:
+        httpx.delete(f"{GRAPH}/{page_id}/subscribed_apps", params={"access_token": page_token}, timeout=10).raise_for_status()
+    except httpx.HTTPError as error:  # disconnecting must work even if Meta already revoked the token
+        log.warning("Graph API unsubscribe %s failed: %s", page_id, error)

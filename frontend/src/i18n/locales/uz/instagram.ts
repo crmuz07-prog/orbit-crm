@@ -24,6 +24,23 @@ export const instagram: Locale<typeof en> = {
     rotate: 'Tokenlarni yangilash', rotated: 'Yangi callback URL va verify token berildi',
     rotateConfirm: 'Yangi callback URL berilsinmi?', rotateDesc: 'Eski manzil ishlamay qoladi; uni Meta ilovasida yangilang.',
   },
+  igConnect: {
+    button: 'Facebook orqali ulash', buttonHint: 'Sahifangizni boshqaradigan Facebook akkauntga kiring va uni tanlang.', redirecting: 'Facebook ochilmoqda…',
+    needTitle: 'Ulashdan oldin tayyor boʻlsin', need1: 'Instagram akkauntingiz Professional (Business) boʻlsin va kompaniyaning Facebook sahifasiga bogʻlangan boʻlsin.',
+    need2: 'Shu sahifaning admini boʻlgan Facebook akkaunt bilan kirasiz.',
+    need3: 'Instagram ilovasida: Sozlamalar → Xabarlar va story javoblari → Ulangan vositalar → “Xabarlarga ruxsat berish” yoqilgan boʻlsin.',
+    pickTitle: 'Qaysi akkauntni ulaymiz?', pickDesc: 'Facebook akkauntingiz Instagramʼli bir nechta sahifani boshqaradi. Lidlari shu yerga keladiganini tanlang.',
+    viaPage: '“{{page}}” Facebook sahifasi orqali. Direct xabarlar va lid-formalar avtomatik tushadi.',
+    disconnect: 'Uzish', disconnected: 'Instagram uzildi', disconnectConfirm: 'Instagram uzilsinmi?',
+    disconnectDesc: 'Yangi xabarlar va lid-formalar kelmay qoladi. CRMʼdagi lidlar saqlanib qoladi. Istalgan vaqtda qayta ulash mumkin.',
+    advanced: 'Qoʻshimcha: oʻz Meta ilovangiz bilan ulash',
+    result: {
+      done: 'Instagram ulandi — yangi xabarlar va lid-formalar shu yerga tushadi', pick: 'Ulanadigan akkauntni tanlang',
+      no_pages: 'Bu Facebook akkauntda Instagram Business bogʻlangan sahifa topilmadi',
+      cancelled: 'Ulash bekor qilindi', failed: 'Facebook ulashni yakunlamadi. Qayta urinib koʻring',
+      instagram_in_use: 'Bu Instagram akkaunt boshqa kompaniyaga ulangan', invalid_token: 'Ulash havolasi eskirdi. Qayta urinib koʻring',
+    },
+  },
   igReply: {
     placeholder: 'Instagram Directʼda javob yozing…', send: 'Yuborish', sent: 'Instagramʼga yuborildi',
     window: 'Mijozning oxirgi xabaridan keyin 24 soat ichida javob yozish mumkin.', you: 'Siz',

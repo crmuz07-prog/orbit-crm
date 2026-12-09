@@ -45,10 +45,14 @@ def rotate(db: Session, integration: InstagramIntegration) -> None:
 
 
 def verify_signature(integration: InstagramIntegration, body: bytes, header: str | None) -> None:
+    check_signature(integration.app_secret, body, header)
+
+
+def check_signature(app_secret: str | None, body: bytes, header: str | None) -> None:
     """Meta signs every delivery with the app secret: X-Hub-Signature-256: sha256=<hex>."""
-    if not integration.app_secret or not header or not header.startswith("sha256="):
+    if not app_secret or not header or not header.startswith("sha256="):
         raise Unauthorized("Missing webhook signature", "invalid_signature")
-    expected = hmac.new(integration.app_secret.encode(), body, hashlib.sha256).hexdigest()
+    expected = hmac.new(app_secret.encode(), body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, header.removeprefix("sha256=")):
         raise Unauthorized("Invalid webhook signature", "invalid_signature")
 

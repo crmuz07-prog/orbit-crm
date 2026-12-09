@@ -33,4 +33,16 @@ services:
       # admit anyone's project. Set CORS_ALLOW_PREVIEWS=true plus a CORS_ORIGIN_REGEX only for a preview you trust.
       - key: CORS_ORIGINS
         value: https://crm-ash-phi.vercel.app,https://orbit-crm-ashy-phi.vercel.app
+      # Public URL of this API: Meta's OAuth redirect (Connect with Facebook) comes back to it.
+      - key: API_URL
+        value: https://orbit-crm-api-bs1i.onrender.com
+      # The platform Meta app (docs/instagram-connect.md). Secrets go in the Render dashboard, never in git.
+      - key: META_APP_ID
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: META_VERIFY_TOKEN
+        sync: false
+      - key: META_CONFIG_ID
+        sync: false
 

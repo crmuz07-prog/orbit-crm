@@ -10,7 +10,17 @@ export interface InstagramSettings {
   has_app_secret: boolean
   has_access_token: boolean
   last_event_at: string | null
+  /** "Connect with Facebook" is set up on this server. */
+  oauth_available: boolean
+  /** Set when connected with Facebook. */
+  page_id: string | null
+  page_name: string | null
+  ig_username: string | null
+  /** Pages to pick from after signing in to Facebook (no tokens). */
+  pending_pages: PageOption[]
 }
+
+export interface PageOption { id: string; name: string; ig_username: string }
 
 export type InstagramPatch = Partial<Pick<InstagramSettings, 'ig_account_id' | 'stage_id' | 'owner_id'>> & {
   /** Write-only; "" clears. */

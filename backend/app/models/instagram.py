@@ -25,7 +25,13 @@ class InstagramIntegration(IdMixin, TimestampMixin, Base):
     # Write-only secrets: the app secret signs webhooks, the page access token reads profiles/leads and sends replies.
     app_secret: Mapped[str | None] = mapped_column(String(200), nullable=True)
     access_token: Mapped[str | None] = mapped_column(Text, nullable=True)
-    ig_account_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    ig_account_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    ig_username: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # Set when connected through the platform app ("Connect with Facebook"); deliveries are routed by these ids.
+    page_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
+    page_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # Pages offered after Facebook sign-in while the admin picks one (JSON, holds Page tokens; cleared once chosen).
+    pending_pages: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Where new leads land and who owns them.
     stage_id: Mapped[str | None] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="SET NULL"), nullable=True)
     owner_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

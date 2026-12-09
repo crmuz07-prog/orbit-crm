@@ -23,5 +23,11 @@ export function useInstagramSettings() {
       onSuccess: () => { toast.success(t('instagram.simulated')); return Promise.all(AFFECTED.map((queryKey) => qc.invalidateQueries({ queryKey }))) },
       onError: fail,
     }),
+    // Leaves for Facebook; Meta sends the browser back to these settings with `?connect=<result>`.
+    connect: useMutation({ mutationFn: instagramApi.connectStart, onSuccess: ({ url }) => window.location.assign(url), onError: fail }),
+    choose: useMutation({ mutationFn: instagramApi.choosePage, onSuccess: (d) => { store(d); toast.success(t('igConnect.result.done')) }, onError: fail }),
+    disconnect: useMutation({ mutationFn: instagramApi.disconnect, onSuccess: (d) => { store(d); toast.success(t('igConnect.disconnected')) }, onError: fail }),
   }
 }
+
+export type InstagramActions = ReturnType<typeof useInstagramSettings>

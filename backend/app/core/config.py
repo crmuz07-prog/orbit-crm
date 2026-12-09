@@ -38,6 +38,14 @@ class Settings(BaseSettings):
     invite_ttl_days: int = 7
     reset_ttl_minutes: int = 60
     verify_ttl_hours: int = 72
+    # Public URL of this API (Meta's OAuth redirect comes back here).
+    api_url: str = "http://localhost:8000"
+    # The platform's own Meta app, shared by every company ("Connect with Facebook"). Unset: only the manual setup.
+    meta_app_id: str | None = None
+    meta_app_secret: str | None = None
+    meta_verify_token: str | None = None
+    # Facebook Login for Business configuration id; when unset the dialog asks for the scopes directly.
+    meta_config_id: str | None = None
     # Per-IP limits on the sign-in / recovery endpoints (tests switch them off).
     rate_limit_enabled: bool = True
 

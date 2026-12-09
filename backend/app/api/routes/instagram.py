@@ -11,8 +11,8 @@ from app.api.deps import DB, AdminCtx, Ctx
 from app.core.errors import DomainError, Forbidden
 from app.models import Contact, InstagramIntegration, Stage
 from app.schemas.crm import ActivityOut
-from app.schemas.instagram import InstagramSettingsOut, InstagramSettingsPatch, InstagramStats, ReplyIn, SimulateIn
-from app.services import crud, instagram, instagram_stats
+from app.schemas.instagram import InstagramSettingsOut, InstagramSettingsPatch, InstagramStats, PageOption, ReplyIn, SimulateIn
+from app.services import crud, instagram, instagram_connect, instagram_stats
 from app.services.visibility import ensure_visible, workspace_user_ids
 from app.services.workspaces import require_role
 
@@ -23,7 +23,8 @@ def settings_out(i: InstagramIntegration) -> InstagramSettingsOut:
     return InstagramSettingsOut(
         webhook_path=f"/api/instagram/webhook/{i.webhook_token}", verify_token=i.verify_token, ig_account_id=i.ig_account_id,
         stage_id=i.stage_id, owner_id=i.owner_id, has_app_secret=bool(i.app_secret), has_access_token=bool(i.access_token),
-        last_event_at=i.last_event_at,
+        last_event_at=i.last_event_at, oauth_available=instagram_connect.available(), page_id=i.page_id, page_name=i.page_name,
+        ig_username=i.ig_username, pending_pages=[PageOption(**p) for p in instagram_connect.pending(i)],
     )
 
 

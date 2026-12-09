@@ -61,7 +61,7 @@ def _claims(claims: dict[str, object]) -> Claims:
 def decode_access_token(token: str) -> Claims | None:
     """Returns the claims, or None when the token is invalid, expired — or a stream ticket."""
     claims = _decode(token)
-    return _claims(claims) if claims and claims.get("typ") != STREAM else None
+    return _claims(claims) if claims and "typ" not in claims else None
 
 
 def decode_stream_ticket(ticket: str) -> Claims | None:
@@ -78,3 +78,15 @@ def new_token() -> tuple[str, str]:
     """A URL-safe single-use secret and the hash stored in the database."""
     raw = secrets.token_urlsafe(32)
     return raw, hash_token(raw)
+
+
+def create_purpose_token(claims: dict[str, str], purpose: str, ttl: timedelta) -> str:
+    """A short-lived signed token for one flow (e.g. the OAuth `state`); never accepted as a session or a stream ticket."""
+    settings = get_settings()
+    now = utcnow()
+    return jwt.encode({**claims, "typ": purpose, "iat": now, "exp": now + ttl}, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+
+
+def decode_purpose_token(token: str, purpose: str) -> dict[str, object] | None:
+    claims = _decode(token)
+    return claims if claims and claims.get("typ") == purpose else None

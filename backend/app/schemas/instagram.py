@@ -16,6 +16,22 @@ class InstagramSettingsOut(Schema):
     has_app_secret: bool
     has_access_token: bool
     last_event_at: datetime | None
+    # "Connect with Facebook": whether this server has the platform Meta app, and what is connected through it.
+    oauth_available: bool = False
+    page_id: str | None = None
+    page_name: str | None = None
+    ig_username: str | None = None
+    pending_pages: list["PageOption"] = []
+
+
+class PageOption(Schema):
+    id: str
+    name: str
+    ig_username: str
+
+
+class ChoosePageIn(Schema):
+    page_id: str = Field(min_length=1, max_length=64)
 
 
 class InstagramSettingsPatch(Schema):
