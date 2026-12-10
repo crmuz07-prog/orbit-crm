@@ -14,6 +14,11 @@ export const admin = {
       contacts: 'Contacts', companies: 'Client companies', deals: 'Deals', activities: 'Tasks, calls and notes', leads: 'Instagram leads', events: 'History entries',
       typeName: 'Type the company name to confirm', nothing: 'This company has no records.',
     },
+    remove: {
+      action: 'Delete company', title: 'Delete {{name}} completely', done: 'Company deleted',
+      alsoDeletes: 'Also deleted: the company with its subscription and payments, pipelines and settings, memberships, and the logins that belong only to this company.',
+      keeps: 'Superadmins and users who also belong to another company keep their logins.',
+    },
   },
   gate: {
     title: 'Set your own password', subtitle: 'Your administrator gave you a temporary password. Choose a new one to continue.',

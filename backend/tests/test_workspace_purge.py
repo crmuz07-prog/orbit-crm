@@ -44,3 +44,27 @@ def test_clearing_is_superadmin_only(client: TestClient, superadmin: Headers, au
     target, _ = _company_with_records(client, superadmin, "Paket", "o@paket.uz")
     assert client.post(f"/api/admin/companies/{target}/clear", headers=auth, json={"confirm_name": "Paket"}).status_code == 403
     assert client.get(f"/api/admin/companies/{target}/records", headers=auth).status_code == 403
+
+
+def test_deleting_a_company_removes_it_and_its_own_logins(client: TestClient, superadmin: Headers) -> None:
+    target, _ = _company_with_records(client, superadmin, "Paket", "o@paket.uz")
+    other, _ = _company_with_records(client, superadmin, "Other", "o@other.uz")
+    client.post(f"/api/admin/companies/{target}/payments", headers=superadmin, json={"amount": 100, "months": 1})
+    shared = client.post("/api/admin/users", headers=superadmin, json={"full_name": "Both", "email": "both@x.uz", "password": "temp-pass-123", "workspace_id": target}).json()
+    client.post(f"/api/admin/users/{shared['id']}/memberships", headers=superadmin, json={"workspace_id": other, "role": "member"})
+
+    assert client.post(f"/api/admin/companies/{target}/delete", headers=superadmin, json={"confirm_name": "Nope"}).json()["code"] == "confirm_mismatch"
+    deleted = client.post(f"/api/admin/companies/{target}/delete", headers=superadmin, json={"confirm_name": "Paket"}).json()
+    assert deleted["users_deleted"] == 1 and deleted["records"]["deals"] == 1
+
+    assert [c["name"] for c in client.get("/api/admin/companies", headers=superadmin).json()] == ["Other"]
+    emails = {u["email"] for u in client.get("/api/admin/users", headers=superadmin).json()}
+    assert "o@paket.uz" not in emails and {"both@x.uz", "o@other.uz", "root@orbit-ops.com"} <= emails
+    assert client.post("/api/auth/login", json={"email": "o@paket.uz", "password": "temp-pass-123"}).status_code == 401
+    assert client.get("/api/admin/payments", headers=superadmin).json() == []
+    assert client.get(f"/api/admin/companies/{other}/records", headers=superadmin).json()["deals"] == 1
+
+
+def test_deleting_is_superadmin_only(client: TestClient, superadmin: Headers, auth: Headers) -> None:
+    target, _ = _company_with_records(client, superadmin, "Paket", "o@paket.uz")
+    assert client.post(f"/api/admin/companies/{target}/delete", headers=auth, json={"confirm_name": "Paket"}).status_code == 403

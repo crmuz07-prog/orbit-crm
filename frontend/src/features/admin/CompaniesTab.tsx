@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Building2, CreditCard, Eraser, Pencil, Plus, Search } from 'lucide-react'
+import { Building2, CreditCard, Eraser, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { CompanyLogo } from '@/components/common/avatars'
 import { DataTable, type Column } from '@/components/common/data-table'
@@ -12,14 +12,14 @@ import type { PlatformCompany } from '@/lib/types'
 import { shortDate } from '@/lib/utils'
 import { CompanyBillingDialog } from './billing/CompanyBillingDialog'
 import { CompanyStatusBadge, PaidUntil } from './billing/CompanyStatusBadge'
-import { ClearCompanyDialog } from './ClearCompanyDialog'
+import { WipeCompanyDialog, type WipeTarget } from './WipeCompanyDialog'
 import { CreateCompanyDialog, RenameCompanyDialog } from './CompanyDialogs'
 import type { AdminActions } from './useAdmin'
 import { IconButton } from '@/components/common/icon-button'
 
-interface RowActions { onRename: (c: PlatformCompany) => void; onBilling: (c: PlatformCompany) => void; onClear: (c: PlatformCompany) => void }
+interface RowActions { onRename: (c: PlatformCompany) => void; onBilling: (c: PlatformCompany) => void; onWipe: (target: WipeTarget) => void }
 
-function useColumns({ onRename, onBilling, onClear }: RowActions): Column<PlatformCompany>[] {
+function useColumns({ onRename, onBilling, onWipe }: RowActions): Column<PlatformCompany>[] {
   const { t } = useTranslation()
   return [
     {
@@ -46,7 +46,8 @@ function useColumns({ onRename, onBilling, onClear }: RowActions): Column<Platfo
         <div className="flex justify-end gap-0.5">
           <IconButton label={t('billing.manage')} onClick={() => onBilling(c)}><CreditCard /></IconButton>
           <IconButton label={t('admin.rename')} onClick={() => onRename(c)}><Pencil /></IconButton>
-          <IconButton label={t('admin.clear.action')} onClick={() => onClear(c)}><Eraser /></IconButton>
+          <IconButton label={t('admin.clear.action')} onClick={() => onWipe({ company: c, mode: 'clear' })}><Eraser /></IconButton>
+          <IconButton label={t('admin.remove.action')} className="text-destructive" onClick={() => onWipe({ company: c, mode: 'remove' })}><Trash2 /></IconButton>
         </div>
       ),
     },
@@ -59,8 +60,8 @@ export function CompaniesTab({ actions }: { actions: AdminActions }) {
   const [creating, setCreating] = useState(false)
   const [renaming, setRenaming] = useState<PlatformCompany | null>(null)
   const [billing, setBilling] = useState<string | null>(null)
-  const [clearing, setClearing] = useState<PlatformCompany | null>(null)
-  const columns = useColumns({ onRename: setRenaming, onBilling: (c) => setBilling(c.id), onClear: setClearing })
+  const [wiping, setWiping] = useState<WipeTarget | null>(null)
+  const columns = useColumns({ onRename: setRenaming, onBilling: (c) => setBilling(c.id), onWipe: setWiping })
   const companies = (actions.companies.data ?? []).filter((c) => matches(query, c.name, ...c.owners))
 
   return (
@@ -78,7 +79,7 @@ export function CompaniesTab({ actions }: { actions: AdminActions }) {
       </Card>
       <CreateCompanyDialog open={creating} onOpenChange={setCreating} create={actions.createCompany} />
       <RenameCompanyDialog company={renaming} onClose={() => setRenaming(null)} rename={actions.renameCompany} />
-      <ClearCompanyDialog company={clearing} onClose={() => setClearing(null)} clear={actions.clearCompany} />
+      <WipeCompanyDialog target={wiping} onClose={() => setWiping(null)} actions={actions} />
       <CompanyBillingDialog companyId={billing} onClose={() => setBilling(null)} actions={actions} />
     </>
   )

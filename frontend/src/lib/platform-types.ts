@@ -30,6 +30,11 @@ export interface RecordCounts {
   events: number
 }
 
+export interface DeletedCompany {
+  records: RecordCounts
+  users_deleted: number
+}
+
 export interface CompanyPatch {
   name?: string
   status?: 'active' | 'blocked'

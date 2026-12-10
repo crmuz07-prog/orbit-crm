@@ -1,6 +1,6 @@
 import type {
   AccessOverview, Activity, Attribution, ColumnMap, ImportPreview, ImportResult, LeadReport, AdminUser, AuthConfig, CallDirection, CallLog, CallStats, CompanyPatch, Dashboard, LoginAttempt, MemberPatch, NewLogin,
-  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, Pipeline, PlatformCompany, RecordCounts, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
+  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, Pipeline, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
 } from './types'
 import { download, http } from './http'
 
@@ -126,6 +126,7 @@ export const adminApi = {
   updateCompany: (id: string, patch: CompanyPatch) => http<PlatformCompany>('PATCH', `/admin/companies/${id}`, patch),
   companyRecords: (id: string) => http<RecordCounts>('GET', `/admin/companies/${id}/records`),
   clearCompany: (id: string, confirm_name: string) => http<RecordCounts>('POST', `/admin/companies/${id}/clear`, { confirm_name }),
+  deleteCompany: (id: string, confirm_name: string) => http<DeletedCompany>('POST', `/admin/companies/${id}/delete`, { confirm_name }),
   companyPayments: (id: string) => http<Payment[]>('GET', `/admin/companies/${id}/payments`),
   recordPayment: (id: string, draft: PaymentDraft) => http<Payment>('POST', `/admin/companies/${id}/payments`, draft),
   payments: () => http<Payment[]>('GET', '/admin/payments'),

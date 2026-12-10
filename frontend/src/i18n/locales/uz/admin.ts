@@ -17,6 +17,11 @@ export const admin: Locale<typeof en> = {
       contacts: 'Kontaktlar', companies: 'Mijoz kompaniyalar', deals: 'Bitimlar', activities: 'Vazifalar, qoʻngʻiroqlar va izohlar', leads: 'Instagram lidlari', events: 'Tarix yozuvlari',
       typeName: 'Tasdiqlash uchun kompaniya nomini yozing', nothing: 'Bu kompaniyada maʼlumot yoʻq.',
     },
+    remove: {
+      action: 'Kompaniyani oʻchirish', title: '{{name}} kompaniyasini butunlay oʻchirish', done: 'Kompaniya oʻchirildi',
+      alsoDeletes: 'Yana oʻchiriladi: kompaniyaning oʻzi, obunasi va toʻlovlari, voronka va sozlamalar, aʼzoliklar hamda faqat shu kompaniyaga tegishli loginlar.',
+      keeps: 'Superadminlar va boshqa kompaniyada ham aʼzo boʻlgan foydalanuvchilarning loginlari qoladi.',
+    },
   },
   gate: {
     title: 'Oʻz parolingizni oʻrnating', subtitle: 'Administrator sizga vaqtinchalik parol bergan. Davom etish uchun yangi parol tanlang.',
