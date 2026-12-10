@@ -1,7 +1,7 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Phone, Sparkles } from 'lucide-react'
+import { Handshake, Phone } from 'lucide-react'
 import { PersonAvatar } from '@/components/common/avatars'
 import { Tooltip } from '@/components/ui/tooltip'
 import { useCrm } from '@/hooks/useData'
@@ -58,7 +58,7 @@ export function FunnelColumn({ stage, contacts, amountOf, droppable, editable }:
       <div className="mb-2 px-1 text-center">
         <h3 className="flex items-center justify-center gap-1 truncate text-[12px] font-bold uppercase tracking-wider">
           {t(`contacts.funnel.stages.${stage}`)}
-          {!manual && <Tooltip content={t('contacts.funnel.autoHint')}><Sparkles className="size-3 text-primary" aria-label={t('contacts.funnel.auto')} /></Tooltip>}
+          {!manual && <Tooltip content={t('contacts.funnel.autoHint')}><Handshake className="size-3.5 text-muted-foreground" aria-label={t('contacts.funnel.auto')} /></Tooltip>}
         </h3>
         <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
           {t('contacts.funnel.count', { count: contacts.length })}{total > 0 && ` · ${money(total, undefined, true)}`}
