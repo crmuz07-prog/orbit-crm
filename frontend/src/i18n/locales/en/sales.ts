@@ -67,11 +67,6 @@ export const sales = {
     colName: 'Name', colTitle: 'Title', colCompany: 'Company', colPhone: 'Phone', colOpen: 'Open deals', colCreated: 'Created',
     at: 'at', email: 'Email', call: 'Call', about: 'About', profile: 'Profile', created: 'Created',
     deleteTitle: 'Delete {{name}}?', deleteDesc: 'Deals and activities are kept but unlinked from this person.',
-    funnel: {
-      title: 'Funnel', list: 'List', colStage: 'Stage', auto: 'Automatic', count_one: '{{count}} client', count_other: '{{count}} clients',
-      autoHint: 'Follows deals automatically: an open deal — Opportunity, 1 won — Customer, 2+ — Repeat. Drop a card on Opportunity to open a deal.',
-      emptyManual: 'Drag a card here', emptyAuto: 'Filled from deals', moved: 'Moved to “{{stage}}”',
-      stages: { new: 'New', contacted: 'Contacted', interested: 'Interested', opportunity: 'Opportunity', customer: 'Customer', repeat: 'Repeat customer', unqualified: 'Not a fit' },
-    },
+    funnel: { title: 'Board', list: 'List', colStage: 'Stage' },
   },
 }

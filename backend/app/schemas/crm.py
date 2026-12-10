@@ -8,7 +8,6 @@ from app.schemas.fields import CustomValue
 
 StageColor = Literal["slate", "blue", "violet", "amber", "orange", "emerald", "rose"]
 Lifecycle = Literal["lead", "prospect", "customer", "churned"]
-LeadStatus = Literal["new", "contacted", "interested", "unqualified"]
 Priority = Literal["low", "medium", "high"]
 ActivityType = Literal["note", "call", "email", "meeting", "task", "message"]
 CallDirection = Literal["outbound", "inbound"]
@@ -60,7 +59,7 @@ class ContactIn(Schema):
     email: str | None = None
     phone: str | None = None
     title: str | None = None
-    lead_status: LeadStatus = "new"
+    stage_id: str | None = None
 
 
 class DealIn(Schema):

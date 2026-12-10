@@ -3,8 +3,8 @@ import type { labels as en } from '../en/labels'
 
 export const labels: Locale<typeof en> = {
   defaults: {
-    stage: { leadIn: 'Новый лид', qualified: 'Квалифицирован', discovery: 'Знакомство / Демо', proposal: 'Предложение', negotiation: 'Переговоры', won: 'Успешно реализовано', lost: 'Закрыто и не реализовано' },
-    pipeline: { sales: 'Воронка продаж' },
+    stage: { leadIn: 'Новый лид', qualified: 'Квалифицирован', discovery: 'Знакомство / Демо', proposal: 'Предложение', negotiation: 'Переговоры', won: 'Успешно реализовано', lost: 'Закрыто и не реализовано', new: 'Новый', contacted: 'Связались', interested: 'Заинтересован', opportunity: 'Потенциальный', customer: 'Клиент', repeat: 'Постоянный клиент', notFit: 'Не подходит' },
+    pipeline: { sales: 'Воронка продаж', clients: 'Воронка клиентов' },
     role: { salesRep: 'Менеджер по продажам', teamLead: 'Руководитель группы', viewer: 'Наблюдатель' },
   },
   options: {

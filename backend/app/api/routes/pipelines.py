@@ -6,7 +6,7 @@ from app.api.deps import AdminCtx, Ctx, RequestContext
 from app.core.errors import DomainError
 from app.models import Company, Contact, Deal
 from app.models.base import OwnedMixin
-from app.schemas.pipelines import EventOut, PipelineIn, PipelineOut, PipelinePatch, StageMovementOut, StageTimeOut
+from app.schemas.pipelines import EventOut, PipelineIn, PipelineKind, PipelineOut, PipelinePatch, StageMovementOut, StageTimeOut
 from app.services import crud, history, pipelines, stages
 from app.services.permissions import Module
 from app.services.visibility import ensure_visible
@@ -26,14 +26,14 @@ def visible_record(ctx: RequestContext, link: str, record_id: str) -> OwnedMixin
 
 
 @router.get("/pipelines", response_model=list[PipelineOut])
-def list_pipelines(ctx: Ctx) -> list[PipelineOut]:
-    return [PipelineOut.model_validate(p) for p in pipelines.list_pipelines(ctx.db, ctx.workspace_id)]
+def list_pipelines(ctx: Ctx, kind: PipelineKind = "deals") -> list[PipelineOut]:
+    return [PipelineOut.model_validate(p) for p in pipelines.list_pipelines(ctx.db, ctx.workspace_id, kind)]
 
 
 @router.post("/pipelines", response_model=PipelineOut, status_code=status.HTTP_201_CREATED)
 def create_pipeline(payload: PipelineIn, ctx: AdminCtx) -> PipelineOut:
-    """A new pipeline starts with the standard stages, won and lost included."""
-    return PipelineOut.model_validate(pipelines.create(ctx.db, ctx.workspace_id, payload.name))
+    """A new pipeline starts with the standard stages (won and lost included for deals)."""
+    return PipelineOut.model_validate(pipelines.create(ctx.db, ctx.workspace_id, payload.name, payload.kind))
 
 
 @router.patch("/pipelines/{pipeline_id}", response_model=PipelineOut)
@@ -48,7 +48,7 @@ def delete_pipeline(pipeline_id: str, ctx: AdminCtx) -> None:
 
 @router.delete("/pipelines/stages/{stage_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_stage(stage_id: str, ctx: AdminCtx, move_to: str | None = Query(default=None, max_length=36)) -> None:
-    """Deletes a stage; its deals first move to `move_to` (a stage of the same pipeline), each with a feed line."""
+    """Deletes a stage; its deals (or clients) first move to `move_to`, a stage of the same pipeline."""
     stages.delete_stage(ctx.db, ctx.workspace_id, stage_id, move_to, ctx.user.id)
 
 

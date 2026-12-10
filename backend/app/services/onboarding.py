@@ -23,6 +23,22 @@ def default_stages(workspace_id: str, pipeline_id: str) -> list[Stage]:
     ]
 
 
+# (name, colour) — the Clients board: qualify by hand, then customer and repeat customer. Names are translated in the UI.
+CLIENT_STAGES: list[tuple[str, str]] = [
+    ("New", "blue"), ("Contacted", "violet"), ("Interested", "amber"), ("Opportunity", "orange"),
+    ("Customer", "emerald"), ("Repeat customer", "emerald"), ("Not a fit", "slate"),
+]
+
+
+def client_stages(workspace_id: str, pipeline_id: str) -> list[Stage]:
+    return [Stage(workspace_id=workspace_id, pipeline_id=pipeline_id, name=name, position=i, color=color) for i, (name, color) in enumerate(CLIENT_STAGES)]
+
+
+def client_pipeline(workspace_id: str, name: str = "Clients", is_default: bool = True) -> list[TenantMixin]:
+    pipeline = Pipeline(id=new_id(), workspace_id=workspace_id, name=name, is_default=is_default, kind="clients")
+    return [pipeline, *client_stages(workspace_id, pipeline.id)]
+
+
 def default_pipeline(workspace_id: str, name: str = "Sales pipeline", is_default: bool = True) -> list[TenantMixin]:
     """A pipeline with the classic B2B stages; its id is set up front so the stages can point at it."""
     pipeline = Pipeline(id=new_id(), workspace_id=workspace_id, name=name, is_default=is_default)
@@ -30,8 +46,8 @@ def default_pipeline(workspace_id: str, name: str = "Sales pipeline", is_default
 
 
 def workspace_defaults(workspace_id: str) -> list[TenantMixin]:
-    """What every new company starts with: one pipeline and the built-in access roles."""
-    return [*default_pipeline(workspace_id), *seed_roles(workspace_id)]
+    """What every new company starts with: a deal pipeline, a client pipeline and the built-in access roles."""
+    return [*default_pipeline(workspace_id), *client_pipeline(workspace_id), *seed_roles(workspace_id)]
 
 
 def create_workspace(db: Session, owner: User, name: str, is_demo: bool = False) -> Workspace:

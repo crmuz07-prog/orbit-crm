@@ -20,6 +20,8 @@ class Pipeline(TenantMixin, Base):
     name: Mapped[str] = mapped_column(String(80))
     position: Mapped[int] = mapped_column(default=0)
     is_default: Mapped[bool] = mapped_column(default=False)
+    # deals | clients — client pipelines (the Clients board) reuse the same stages and editor; deal code sees deals only.
+    kind: Mapped[str] = mapped_column(String(20), default="deals", server_default="deals", index=True)
 
 
 class Stage(TenantMixin, Base):
@@ -69,9 +71,8 @@ class Contact(OwnedMixin, Base):
     # Instagram-scoped user id of a person who wrote to the company's account (Meta IGSID), and their handle.
     instagram_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
     instagram_username: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    # Manual qualification before any deal (new | contacted | interested | unqualified); once deals exist the client
-    # funnel stage is derived from them instead.
-    lead_status: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
+    # Stage on the Clients board (a stage of a `clients` pipeline); empty = first stage of the default client pipeline.
+    stage_id: Mapped[str | None] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="SET NULL"), index=True, nullable=True)
 
 
 class Deal(OwnedMixin, Base):

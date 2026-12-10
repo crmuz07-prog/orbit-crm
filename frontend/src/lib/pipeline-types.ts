@@ -1,10 +1,14 @@
 /** Pipelines (amoCRM voronkalar) and record history for the record feed. */
 
+/** Deal pipelines (the Deals board) and client pipelines (the Clients board) share stages and the editor. */
+export type PipelineKind = 'deals' | 'clients'
+
 export interface Pipeline {
   id: string
   name: string
   position: number
   is_default: boolean
+  kind: PipelineKind
 }
 
 export interface FieldChange {

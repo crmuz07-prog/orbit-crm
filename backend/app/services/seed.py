@@ -15,7 +15,7 @@ from app.services.onboarding import default_pipeline
 
 def ensure_stages(db: Session, workspace_id: str) -> list[Stage]:
     """Stages of the default pipeline (created if the workspace has none)."""
-    pipeline = db.scalar(select(Pipeline).where(Pipeline.workspace_id == workspace_id).order_by(Pipeline.is_default.desc(), Pipeline.position))
+    pipeline = db.scalar(select(Pipeline).where(Pipeline.workspace_id == workspace_id, Pipeline.kind == "deals").order_by(Pipeline.is_default.desc(), Pipeline.position))
     if pipeline is None:
         rows = default_pipeline(workspace_id)
         db.add_all(rows)

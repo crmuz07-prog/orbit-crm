@@ -2,7 +2,8 @@ from fastapi.testclient import TestClient
 
 
 def test_register_creates_workspace_with_default_pipeline(client: TestClient, auth: dict[str, str]) -> None:
-    stages = client.get("/api/stages", headers=auth).json()
+    deals = client.get("/api/pipelines", headers=auth).json()[0]["id"]
+    stages = [s for s in client.get("/api/stages", headers=auth).json() if s["pipeline_id"] == deals]
     assert [s["name"] for s in stages][:2] == ["Lead In", "Qualified"]
     assert sum(s["is_won"] for s in stages) == 1 and sum(s["is_lost"] for s in stages) == 1
 

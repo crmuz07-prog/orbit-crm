@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from '@/components/ui/label'
 import { useLabels } from '@/hooks/useLabels'
 import { pipelinesApi } from '@/lib/api'
-import type { Stage } from '@/lib/types'
+import type { PipelineKind, Stage } from '@/lib/types'
 import { notifyError } from '@/lib/notify'
 import { approveWrites } from '@/lib/write-guard'
 
@@ -18,7 +18,9 @@ interface Props {
   stage: Stage
   /** All stages of the same pipeline (the target list and the "last of its kind" check). */
   siblings: Stage[]
-  dealCount: number
+  kind: PipelineKind
+  /** Deals or clients in the stage; they move to the chosen stage first. */
+  recordCount: number
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -27,7 +29,7 @@ interface Props {
  * Delete a stage the way amoCRM does: a stage with deals asks where they go (same kind of stage first, preselected),
  * and the only won or lost stage of a pipeline cannot go at all.
  */
-export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChange }: Props) {
+export function StageDeleteDialog({ kind, stage, siblings, recordCount, open, onOpenChange }: Props) {
   const { t } = useTranslation()
   const labels = useLabels()
   const qc = useQueryClient()
@@ -40,15 +42,15 @@ export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChan
   const ordered = [...sameKind, ...others.filter((s) => kindOf(s) !== kindOf(stage))]
 
   const remove = useMutation({
-    mutationFn: () => pipelinesApi.removeStage(stage.id, dealCount ? target : undefined),
+    mutationFn: () => pipelinesApi.removeStage(stage.id, recordCount ? target : undefined),
     onSuccess: async () => {
-      await Promise.all([['pipeline_stages'], ['deals'], ['dashboard'], ['events'], ['stage-times']].map((queryKey) => qc.invalidateQueries({ queryKey })))
+      await Promise.all([['pipeline_stages'], ['deals'], ['contacts'], ['dashboard'], ['events'], ['stage-times']].map((queryKey) => qc.invalidateQueries({ queryKey })))
       toast.success(t('setup.stageDelete.done'))
       onOpenChange(false)
     },
     onError: (e) => notifyError(e),
   })
-  const kind = t(stage.is_won ? 'settings.wonStage' : 'settings.lostStage').toLocaleLowerCase()
+  const closedKind = t(stage.is_won ? 'settings.wonStage' : 'settings.lostStage').toLocaleLowerCase()
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -56,10 +58,10 @@ export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChan
         <DialogHeader>
           <DialogTitle>{t('setup.stageDelete.title', { name })}</DialogTitle>
           <DialogDescription>
-            {last ? t('setup.stageDelete.last', { kind }) : dealCount ? t('setup.stageDelete.hasDeals', { count: dealCount }) : t('setup.stageDelete.empty')}
+            {last ? t('setup.stageDelete.last', { kind: closedKind }) : recordCount ? t(kind === 'deals' ? 'setup.stageDelete.hasDeals' : 'setup.stageDelete.hasClients', { count: recordCount }) : t('setup.stageDelete.empty')}
           </DialogDescription>
         </DialogHeader>
-        {!last && dealCount > 0 && (
+        {!last && recordCount > 0 && (
           <div className="space-y-1.5">
             <Label>{t('setup.stageDelete.moveTo')}</Label>
             <SelectBox value={target} onChange={setTarget} emptyLabel={t('setup.stageDelete.pick')}
@@ -69,8 +71,8 @@ export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChan
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
           {!last && (
-            <Button variant="destructive" disabled={remove.isPending || (dealCount > 0 && !target)} onClick={() => { approveWrites(); remove.mutate() }}>
-              {dealCount ? t('setup.stageDelete.action') : t('common.delete')}
+            <Button variant="destructive" disabled={remove.isPending || (recordCount > 0 && !target)} onClick={() => { approveWrites(); remove.mutate() }}>
+              {recordCount ? t('setup.stageDelete.action') : t('common.delete')}
             </Button>
           )}
         </DialogFooter>

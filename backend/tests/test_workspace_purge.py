@@ -33,7 +33,7 @@ def test_clearing_a_company_deletes_only_its_records(client: TestClient, superad
 
     # Everything the superadmin manages stays: the owner still signs in, the pipeline and the payment are there.
     assert client.post("/api/auth/login", json={"email": "o@paket.uz", "password": "temp-pass-123"}).status_code == 200
-    assert len(client.get("/api/stages", headers=owner).json()) == 7
+    assert len(client.get("/api/stages", headers=owner).json()) == 14  # deal and client pipelines
     assert len(client.get(f"/api/admin/companies/{target}/payments", headers=superadmin).json()) == 1
     # The other company is untouched.
     assert client.get(f"/api/admin/companies/{other}/records", headers=superadmin).json()["deals"] == 1

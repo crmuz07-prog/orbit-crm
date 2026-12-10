@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { useCreateRow, useUpdateRow } from '@/hooks/useData'
 import { useLabels } from '@/hooks/useLabels'
 import { STAGE_COLORS } from '@/lib/constants'
-import type { Stage, StageColor } from '@/lib/types'
+import type { PipelineKind, Stage, StageColor } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 /** A labelled field with one line saying what it does — every setting explains itself. */
@@ -23,6 +23,8 @@ function Field({ id, label, help, children }: { id?: string; label: string; help
 }
 
 interface Props {
+  /** Client stages have no chance to win and no day limit. */
+  kind?: PipelineKind
   open: boolean
   onOpenChange: (open: boolean) => void
   /** The stage to edit; without it a new working stage is added to `pipelineId` at `position`. */
@@ -33,13 +35,14 @@ interface Props {
 }
 
 /** Add or edit a stage in one place: name, colour, chance to win, the board note and the day limit, each explained. */
-export function StageDialog({ open, onOpenChange, stage, pipelineId, position, onCreated }: Props) {
+export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelineId, position, onCreated }: Props) {
   const { t } = useTranslation()
   const create = useCreateRow('pipeline_stages')
   const update = useUpdateRow('pipeline_stages')
   // Built-in names are shown (and edited) in the user's language; an untouched name is never written back.
   const shown = useLabels().stage(stage?.name ?? '')
   const closed = !!stage && (stage.is_won || stage.is_lost)
+  const simple = kind === 'clients'
   const [name, setName] = useState(stage ? shown : '')
   const [color, setColor] = useState<StageColor>(stage?.color ?? 'blue')
   const [chance, setChance] = useState(String(stage?.probability ?? 50))
@@ -53,13 +56,13 @@ export function StageDialog({ open, onOpenChange, stage, pipelineId, position, o
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!name.trim()) return
-    const fields = { color, description: rule.trim() || null, max_days: closed ? null : days, ...(closed ? {} : { probability }) }
+    const fields = { color, description: rule.trim() || null, max_days: closed || simple ? null : days, ...(closed || simple ? {} : { probability }) }
     if (stage) {
       const renamed = name.trim() !== shown
       update.mutate({ id: stage.id, patch: { ...fields, ...(renamed ? { name: name.trim() } : {}) } }, { onSuccess: () => { toast.success(t('settings.stageSaved')); onOpenChange(false) } })
       return
     }
-    create.mutate({ ...fields, name: name.trim(), pipeline_id: pipelineId, position, probability }, {
+    create.mutate({ ...fields, name: name.trim(), pipeline_id: pipelineId, position, probability: simple ? 0 : probability }, {
       onSuccess: (created) => { toast.success(t('setup.stage.created')); onCreated?.(created); onOpenChange(false) },
     })
   }
@@ -80,7 +83,7 @@ export function StageDialog({ open, onOpenChange, stage, pipelineId, position, o
               ))}
             </div>
           </Field>
-          {closed ? <p className="rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">{t('setup.stage.closedChance')}</p> : (
+          {simple ? null : closed ? <p className="rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">{t('setup.stage.closedChance')}</p> : (
             <div className="grid gap-3 sm:grid-cols-2">
               <Field id="stage-chance" label={t('setup.stage.chance')} help={t('setup.stage.chanceHelp')}>
                 <div className="flex items-center gap-2">

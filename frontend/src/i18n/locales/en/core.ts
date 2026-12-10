@@ -58,7 +58,7 @@ export const core = {
   },
   errors: {
     validation_error: 'Check the highlighted fields', signedOut: 'You were signed out', confirm_mismatch: 'The company name does not match', meta_not_configured: 'Connecting with Facebook is not set up on this server', meta_connect_failed: 'Facebook did not complete the connection. Try again', meta_pick_expired: 'Sign in with Facebook again to choose the account', instagram_in_use: 'This Instagram account is already connected to another company', messaging_window_closed: 'Instagram allows replies only within 24 hours of the customer’s last message', instagram_not_connected: 'Connect Instagram in Settings first', not_instagram_contact: 'This contact did not come from Instagram', instagram_send_failed: 'Instagram did not accept the message', invalid_verify_token: 'The verify token does not match',
-    pipeline_has_deals: 'Move the deals out of this pipeline first', default_pipeline: 'The default pipeline can’t be deleted',
+    stage_kind: 'This stage belongs to another kind of pipeline', pipeline_has_contacts: 'Move the clients out of this pipeline first', stage_has_contacts: 'Move the clients out of this stage first', pipeline_has_deals: 'Move the deals out of this pipeline first', default_pipeline: 'The default pipeline can’t be deleted',
     subscription_expired: 'The subscription of this company has ended', company_blocked: 'This company has been blocked by the platform administrator', seat_limit_reached: 'All paid seats are in use — ask the platform administrator for more',
     permission_denied: 'You don’t have permission for this action', owner_out_of_scope: 'You can’t assign records to this person', session_revoked: 'You were signed out — please sign in again', payload_too_large: 'The request is too large', too_many_requests: 'Too many requests. Wait a few minutes and try again', too_many_attempts: 'Too many failed attempts. Try again in 15 minutes', default_role: 'The default role can’t be deleted', name_taken: 'This name is already used',
     registration_disabled: 'Accounts are created by your administrator', account_disabled: 'This account has been deactivated — contact your administrator', self_lockout: 'You cannot deactivate or demote yourself',
@@ -72,6 +72,7 @@ export const core = {
     title: 'Settings', description: 'Workspace, pipeline and preferences', profile: 'Profile',
     pipeline: 'Sales pipeline', pipelineDesc: 'Stages and win probability drive the weighted forecast.', addStage: 'Add stage',
     newStage: 'New stage', stageSaved: 'Stage saved', dealCount_one: '{{count}} deal', dealCount_other: '{{count}} deals',
+    clientCount_one: '{{count}} client', clientCount_other: '{{count}} clients',
     wonStage: 'Won stage', lostStage: 'Lost stage', moveUp: 'Move up', moveDown: 'Move down', deleteStage: 'Delete stage',
     appearance: 'Appearance', theme: 'Theme', light: 'Light', dark: 'Dark', language: 'Language', data: 'Data',
     sampleTitle: 'Load sample data', sampleDesc: 'Adds 15 international companies with contacts, deals, calls and activities.',

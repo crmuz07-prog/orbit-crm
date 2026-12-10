@@ -1,6 +1,6 @@
 import type {
   AccessOverview, Activity, Attribution, ColumnMap, ImportPreview, ImportResult, LeadReport, AdminUser, AuthConfig, CallDirection, CallLog, CallStats, CompanyPatch, Dashboard, LoginAttempt, MemberPatch, NewLogin,
-  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, Pipeline, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
+  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, Pipeline, PipelineKind, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
 } from './types'
 import { download, http } from './http'
 
@@ -71,8 +71,8 @@ export const teamApi = {
 }
 
 export const pipelinesApi = {
-  list: () => http<Pipeline[]>('GET', '/pipelines'),
-  create: (name: string) => http<Pipeline>('POST', '/pipelines', { name }),
+  list: (kind: PipelineKind = 'deals') => http<Pipeline[]>('GET', `/pipelines?kind=${kind}`),
+  create: (name: string, kind: PipelineKind = 'deals') => http<Pipeline>('POST', '/pipelines', { name, kind }),
   update: (id: string, patch: Partial<Pick<Pipeline, 'name' | 'position' | 'is_default'>>) => http<Pipeline>('PATCH', `/pipelines/${id}`, patch),
   remove: (id: string) => http<void>('DELETE', `/pipelines/${id}`),
   /** Deletes a stage; its deals first move to `moveTo` (a stage of the same pipeline). */

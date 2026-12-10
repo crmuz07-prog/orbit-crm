@@ -43,8 +43,6 @@ export interface Company extends Row, Owned {
   description: string | null
 }
 
-export type LeadStatus = 'new' | 'contacted' | 'interested' | 'unqualified'
-
 export interface Contact extends Row, Owned {
   company_id: string | null
   first_name: string
@@ -55,8 +53,8 @@ export interface Contact extends Row, Owned {
   /** Set when the person wrote to the company's Instagram (read-only). */
   instagram_id?: string | null
   instagram_username?: string | null
-  /** Manual qualification before any deal; the client funnel derives later stages from deals. */
-  lead_status: LeadStatus
+  /** Stage on the Clients board; null = the first stage of the default client pipeline. */
+  stage_id: string | null
 }
 
 export interface Deal extends Row, Owned {

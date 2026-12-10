@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import {
-  Ban, Database, Instagram, ListChecks, Phone, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
+  Ban, Database, Instagram, KanbanSquare, ListChecks, Phone, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
 } from 'lucide-react'
 import { AccessRolesCard } from '@/features/access/AccessRolesCard'
 import { SalesTeamsCard } from '@/features/access/SalesTeamsCard'
@@ -50,6 +50,7 @@ export const SECTIONS: Section[] = [
   { id: 'roles', group: 'team', icon: ShieldCheck, admin: true, render: () => <Roles /> },
   { id: 'teams', group: 'team', icon: UsersRound, admin: true, render: () => <Teams /> },
   { id: 'pipelines', group: 'sales', icon: SlidersHorizontal, admin: true, render: () => <StageEditor /> },
+  { id: 'clientPipelines', group: 'sales', icon: KanbanSquare, admin: true, render: () => <StageEditor key="clients" kind="clients" /> },
   { id: 'fields', group: 'sales', icon: ListChecks, admin: true, render: () => <CustomFieldsCard /> },
   { id: 'lostReasons', group: 'sales', icon: Ban, admin: true, render: () => <LostReasonsCard /> },
   { id: 'telephony', group: 'integrations', icon: Phone, admin: true, render: () => <TelephonyCard /> },

@@ -5,8 +5,11 @@ import { DEAL_SOURCES, INDUSTRIES } from '@/lib/constants'
  * Built-in names are stored in English (that is what the server seeds) and shown in the user's language; anything a
  * user named or renamed is shown exactly as written (HubSpot behaves the same with default pipelines and stages).
  */
-const STAGE = { 'Lead In': 'leadIn', Qualified: 'qualified', 'Discovery / Demo': 'discovery', Proposal: 'proposal', Negotiation: 'negotiation', 'Closed Won': 'won', 'Closed Lost': 'lost' } as const
-const PIPELINE = { 'Sales pipeline': 'sales' } as const
+const STAGE = { 'Lead In': 'leadIn', Qualified: 'qualified', 'Discovery / Demo': 'discovery', Proposal: 'proposal', Negotiation: 'negotiation', 'Closed Won': 'won', 'Closed Lost': 'lost',
+  // The default client pipeline (Clients board).
+  New: 'new', Contacted: 'contacted', Interested: 'interested', Opportunity: 'opportunity', Customer: 'customer', 'Repeat customer': 'repeat', 'Not a fit': 'notFit',
+} as const
+const PIPELINE = { 'Sales pipeline': 'sales', Clients: 'clients' } as const
 const ROLE = { 'Sales rep': 'salesRep', 'Team lead': 'teamLead', Viewer: 'viewer' } as const
 const SOURCE = { Inbound: 'inbound', Outbound: 'outbound', Referral: 'referral', Partner: 'partner', Event: 'event', Website: 'website' } as const
 const INDUSTRY = {

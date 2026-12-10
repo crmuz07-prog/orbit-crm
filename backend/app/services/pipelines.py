@@ -7,10 +7,10 @@ from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
 from app.core.errors import Conflict, NotFound
-from app.models import Deal, Pipeline, RecordEvent, Stage
+from app.models import Contact, Deal, Pipeline, RecordEvent, Stage
 from app.schemas.pipelines import StageMovementOut
 from app.services.history import stage_segments
-from app.services.onboarding import default_stages
+from app.services.onboarding import client_pipeline, client_stages, default_stages
 from app.services.visibility import Visibility
 
 
@@ -21,16 +21,27 @@ def get(db: Session, workspace_id: str, pipeline_id: str) -> Pipeline:
     return pipeline
 
 
-def list_pipelines(db: Session, workspace_id: str) -> list[Pipeline]:
-    return list(db.scalars(select(Pipeline).where(Pipeline.workspace_id == workspace_id).order_by(Pipeline.position, Pipeline.created_at)))
+def _of_kind(db: Session, workspace_id: str, kind: str) -> list[Pipeline]:
+    query = select(Pipeline).where(Pipeline.workspace_id == workspace_id, Pipeline.kind == kind).order_by(Pipeline.position, Pipeline.created_at)
+    return list(db.scalars(query))
 
 
-def create(db: Session, workspace_id: str, name: str) -> Pipeline:
-    position = len(list_pipelines(db, workspace_id))
-    pipeline = Pipeline(workspace_id=workspace_id, name=name, position=position)
+def list_pipelines(db: Session, workspace_id: str, kind: str = "deals") -> list[Pipeline]:
+    """A workspace made before client pipelines existed gets its default one on first read."""
+    pipelines = _of_kind(db, workspace_id, kind)
+    if pipelines or kind != "clients":
+        return pipelines
+    db.add_all(client_pipeline(workspace_id))
+    db.commit()
+    return _of_kind(db, workspace_id, kind)
+
+
+def create(db: Session, workspace_id: str, name: str, kind: str = "deals") -> Pipeline:
+    position = len(_of_kind(db, workspace_id, kind))
+    pipeline = Pipeline(workspace_id=workspace_id, name=name, position=position, kind=kind)
     db.add(pipeline)
     db.flush()
-    db.add_all(default_stages(workspace_id, pipeline.id))
+    db.add_all(client_stages(workspace_id, pipeline.id) if kind == "clients" else default_stages(workspace_id, pipeline.id))
     db.commit()
     return pipeline
 
@@ -38,7 +49,7 @@ def create(db: Session, workspace_id: str, name: str) -> Pipeline:
 def change(db: Session, workspace_id: str, pipeline_id: str, changes: dict[str, object]) -> Pipeline:
     pipeline = get(db, workspace_id, pipeline_id)
     if changes.pop("is_default", None):
-        db.execute(update(Pipeline).where(Pipeline.workspace_id == workspace_id).values(is_default=False))
+        db.execute(update(Pipeline).where(Pipeline.workspace_id == workspace_id, Pipeline.kind == pipeline.kind).values(is_default=False))
         pipeline.is_default = True
     for field, value in changes.items():
         if value is not None:
@@ -54,6 +65,9 @@ def delete(db: Session, workspace_id: str, pipeline_id: str) -> None:
     deals = db.scalar(select(func.count()).select_from(Deal).join(Stage, Stage.id == Deal.stage_id).where(Stage.pipeline_id == pipeline.id))
     if deals:
         raise Conflict("Move the deals out of this pipeline before deleting it", "pipeline_has_deals")
+    contacts = db.scalar(select(func.count()).select_from(Contact).join(Stage, Stage.id == Contact.stage_id).where(Stage.pipeline_id == pipeline.id))
+    if contacts:
+        raise Conflict("Move the clients out of this pipeline before deleting it", "pipeline_has_contacts")
     db.delete(pipeline)
     db.commit()
 

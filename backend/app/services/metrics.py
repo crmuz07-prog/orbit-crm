@@ -65,14 +65,15 @@ def average_cycle_days(won: list[Deal]) -> int:
 
 
 def default_pipeline_stages(db: Session, stages: list[Stage]) -> list[Stage]:
-    default = db.scalar(select(Pipeline.id).where(Pipeline.workspace_id == stages[0].workspace_id, Pipeline.is_default.is_(True))) if stages else None
+    default = db.scalar(select(Pipeline.id).where(Pipeline.workspace_id == stages[0].workspace_id, Pipeline.kind == "deals", Pipeline.is_default.is_(True))) if stages else None
     return [s for s in stages if s.pipeline_id == default] or stages
 
 
 def build_dashboard(db: Session, workspace_id: str, reports: Visibility, deals_scope: Visibility) -> DashboardOut:
     """Figures follow the `reports` scope; deal cards listed on it also need to be visible under `deals`."""
     now = utcnow()
-    stages = list(db.scalars(select(Stage).where(Stage.workspace_id == workspace_id).order_by(Stage.position)))
+    deal_pipelines = select(Pipeline.id).where(Pipeline.workspace_id == workspace_id, Pipeline.kind == "deals")
+    stages = list(db.scalars(select(Stage).where(Stage.workspace_id == workspace_id, Stage.pipeline_id.in_(deal_pipelines)).order_by(Stage.position)))
     deals = list(db.scalars(select(Deal).where(Deal.workspace_id == workspace_id, reports.where(Deal))))
     by_id = {s.id: s for s in stages}
 

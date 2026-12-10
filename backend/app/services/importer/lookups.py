@@ -25,7 +25,7 @@ class Lookups:
     def __init__(self, db: Session, workspace_id: str, pipeline_id: str, result: ImportResult) -> None:
         self.db, self.workspace_id, self.result = db, workspace_id, result
         self.pipeline = db.get(Pipeline, pipeline_id)
-        if self.pipeline is None or self.pipeline.workspace_id != workspace_id:
+        if self.pipeline is None or self.pipeline.workspace_id != workspace_id or self.pipeline.kind != "deals":
             raise NotFound("Pipeline not found", "not_found")
         query = select(Stage).where(Stage.pipeline_id == pipeline_id).order_by(Stage.position)
         self.stage_list = list(db.scalars(query))

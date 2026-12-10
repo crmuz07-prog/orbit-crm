@@ -2,21 +2,21 @@ import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { pipelinesApi } from '@/lib/api'
-import type { Pipeline, Stage } from '@/lib/types'
+import type { Pipeline, PipelineKind, Stage } from '@/lib/types'
 import { useCrm } from './useData'
 import { useToastMutation } from './useToastMutation'
 
-const KEY = ['pipelines']
 // Stages are created and deleted together with pipelines.
-const AFFECTED = [KEY, ['pipeline_stages'], ['deals']]
+const AFFECTED = [['pipelines'], ['pipeline_stages'], ['deals'], ['contacts']]
 
-export function usePipelines() {
+export function usePipelines(kind: PipelineKind = 'deals') {
   const { t } = useTranslation()
-  const query = useQuery({ queryKey: KEY, queryFn: pipelinesApi.list })
+  const query = useQuery({ queryKey: ['pipelines', kind], queryFn: () => pipelinesApi.list(kind) })
   return {
+    kind,
     pipelines: query.data ?? [],
     isLoading: query.isLoading,
-    create: useToastMutation((name: string) => pipelinesApi.create(name), t('pipelines.created'), AFFECTED),
+    create: useToastMutation((name: string) => pipelinesApi.create(name, kind), t('pipelines.created'), AFFECTED),
     update: useToastMutation((v: { id: string; patch: Partial<Pick<Pipeline, 'name' | 'position' | 'is_default'>> }) => pipelinesApi.update(v.id, v.patch), t('pipelines.saved'), AFFECTED),
     remove: useToastMutation((id: string) => pipelinesApi.remove(id), t('pipelines.deleted'), AFFECTED),
   }
@@ -30,11 +30,11 @@ export function stagesOf(stages: Stage[], pipelineId: string | undefined): Stage
   return stages.filter((s) => s.pipeline_id === pipelineId).sort((a, b) => rank(a) - rank(b) || a.position - b.position)
 }
 
-const PIPELINE_KEY = 'orbit:pipeline'
+const storageKey = (kind: PipelineKind) => (kind === 'deals' ? 'orbit:pipeline' : 'orbit:client-pipeline')
 
-function storedPipeline(): string | null {
+function storedPipeline(kind: PipelineKind): string | null {
   try {
-    return localStorage.getItem(PIPELINE_KEY)
+    return localStorage.getItem(storageKey(kind))
   } catch {
     return null
   }
@@ -44,10 +44,10 @@ function storedPipeline(): string | null {
  * The pipeline shown on the board, remembered per browser. The stored id is checked against the list only once it
  * has loaded (a check before that would throw the choice away); a deleted pipeline falls back to the default one.
  */
-export function useCurrentPipeline() {
-  const { pipelines } = usePipelines()
+export function useCurrentPipeline(kind: PipelineKind = 'deals') {
+  const { pipelines } = usePipelines(kind)
   const { stages } = useCrm()
-  const [chosen, setChosen] = useState<string | null>(storedPipeline)
+  const [chosen, setChosen] = useState<string | null>(() => storedPipeline(kind))
   const pipeline = useMemo(
     () => pipelines.find((p) => p.id === chosen) ?? pipelines.find((p) => p.is_default) ?? pipelines[0],
     [pipelines, chosen],
@@ -55,7 +55,7 @@ export function useCurrentPipeline() {
   const setPipeline = (id: string) => {
     setChosen(id)
     try {
-      localStorage.setItem(PIPELINE_KEY, id)
+      localStorage.setItem(storageKey(kind), id)
     } catch { /* storage unavailable: the choice lasts for this visit */ }
   }
   return { pipeline, pipelines, setPipeline, stages: stagesOf(stages, pipeline?.id) }

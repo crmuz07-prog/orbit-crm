@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Shaxsiy', team: 'Jamoa', sales: 'Savdo', integrations: 'Integratsiyalar', data: 'Maʼlumotlar' },
     nav: {
       profile: 'Profil', members: 'Foydalanuvchilar', roles: 'Rollar va huquqlar', teams: 'Savdo jamoalari',
-      pipelines: 'Voronkalar va bosqichlar', fields: 'Bitim maydonlari', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', data: 'Import va eksport',
+      clientPipelines: 'Mijozlar voronkalari', pipelines: 'Voronkalar va bosqichlar', fields: 'Bitim maydonlari', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', data: 'Import va eksport',
     },
     hideSections: 'Boʻlimlarni yashirish', showSections: 'Boʻlimlarni koʻrsatish', navLabel: 'Sozlamalar boʻlimlari',
     profile: { email: 'Login (email)', emailHint: 'Login bilan tizimga kirasiz — oʻzgartirish uchun administratorga murojaat qiling.', passwordHint: 'Kamida {{min}} ta belgi.' },
@@ -11,11 +11,13 @@ export const setup = {
     openStages: 'Ish bosqichlari', closedStages: 'Yakuniy bosqichlar', closedHint: 'Bitimlar shu yerda yakunlanadi. Voronkada kamida bitta yutish va bitta yutqazish bosqichi qoladi.',
     pipe: {
       desc: 'Bitim qaysi yoʻldan oʻtishini belgilang. Ish bosqichlari kanbanda chapdan oʻngga ustun boʻlib chiqadi, yakuniy bosqichlar — bitim natijasi.',
+      clientDesc: 'Mijoz «Mijozlar» doskasida chapdan oʻngga oʻtadigan bosqichlar. Kartalarni istalgan bosqichga sudrash mumkin.',
       newPipeline: 'Yangi voronka', newPipelineDesc: 'Boshqa mahsulot yoki boshqa jamoa uchun alohida yoʻl. Unda standart bosqichlar yaratiladi — keyin oʻzgartirasiz.',
       name: 'Voronka nomi', namePh: 'Masalan: Ulgurji savdo', create: 'Yaratish', rename: 'Nomini oʻzgartirish', actions: 'Voronka amallari',
       defaultHint: 'Yangi bitimlar va lidlar shu voronkaga tushadi', delete: 'Voronkani oʻchirish',
       cantDeleteDefault: 'Asosiy voronkani oʻchirib boʻlmaydi — avval boshqasini asosiy qiling', cantDeleteDeals: 'Avval bitimlarni boshqa voronkaga oʻtkazing',
       deals_one: '{{count}} ta bitim', deals_other: '{{count}} ta bitim',
+      cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
     },
     stage: {
       add: 'Bosqich qoʻshish', dragHint: 'Tartibni oʻzgartirish uchun ⋮⋮ belgisidan sudrang', reorder: 'Sudrab tartiblash', edit: 'Tahrirlash',
@@ -32,6 +34,7 @@ export const setup = {
       title: '“{{name}}” bosqichi oʻchirilsinmi?', empty: 'Unda bitim yoʻq. Bu amalni qaytarib boʻlmaydi.',
       hasDeals_one: 'Unda {{count}} ta bitim bor. Qaysi bosqichga oʻtkazishni tanlang — bitim tarixida koʻchirish saqlanadi.',
       hasDeals_other: 'Unda {{count}} ta bitim bor. Qaysi bosqichga oʻtkazishni tanlang — har bir bitim tarixida koʻchirish saqlanadi.',
+      hasClients_one: 'Unda {{count}} ta mijoz bor. Qaysi bosqichga oʻtkazishni tanlang.', hasClients_other: 'Unda {{count}} ta mijoz bor. Qaysi bosqichga oʻtkazishni tanlang.',
       moveTo: 'Bitimlarni oʻtkazish', pick: 'Bosqichni tanlang', action: 'Oʻtkazish va oʻchirish', done: 'Bosqich oʻchirildi',
       last: 'Bu voronkadagi yagona {{kind}} — oʻchirishdan oldin yana bittasini qoʻshing.',
     },

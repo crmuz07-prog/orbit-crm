@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Personal', team: 'Team', sales: 'Sales', integrations: 'Integrations', data: 'Data' },
     nav: {
       profile: 'Profile', members: 'Users', roles: 'Roles and access', teams: 'Sales teams',
-      pipelines: 'Pipelines and stages', fields: 'Deal fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', data: 'Import and export',
+      clientPipelines: 'Client pipelines', pipelines: 'Pipelines and stages', fields: 'Deal fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', data: 'Import and export',
     },
     hideSections: 'Hide sections', showSections: 'Show sections', navLabel: 'Settings sections',
     profile: { email: 'Login (email)', emailHint: 'You sign in with it — ask an administrator to change it.', passwordHint: 'At least {{min}} characters.' },
@@ -11,11 +11,13 @@ export const setup = {
     openStages: 'Working stages', closedStages: 'Final stages', closedHint: 'Deals end up here. A pipeline keeps at least one won and one lost stage.',
     pipe: {
       desc: 'Set the path a deal takes. Working stages are the board columns from left to right; final stages are the outcome.',
+      clientDesc: 'Stages a client goes through on the Clients board, from left to right. Drag cards between them freely.',
       newPipeline: 'New pipeline', newPipelineDesc: 'A separate path for another product or team. It starts with the standard stages — change them afterwards.',
       name: 'Pipeline name', namePh: 'e.g. Wholesale', create: 'Create', rename: 'Rename', actions: 'Pipeline actions',
       defaultHint: 'New deals and leads land in this pipeline', delete: 'Delete pipeline',
       cantDeleteDefault: 'The default pipeline cannot be deleted — make another one the default first', cantDeleteDeals: 'Move its deals to another pipeline first',
       deals_one: '{{count}} deal', deals_other: '{{count}} deals',
+      cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
     },
     stage: {
       add: 'Add stage', dragHint: 'Drag ⋮⋮ to change the order', reorder: 'Drag to reorder', edit: 'Edit',
@@ -32,6 +34,7 @@ export const setup = {
       title: 'Delete the stage “{{name}}”?', empty: 'It has no deals. This cannot be undone.',
       hasDeals_one: 'It has {{count}} deal. Choose where to move it — the deal history keeps the move.',
       hasDeals_other: 'It has {{count}} deals. Choose where to move them — each deal’s history keeps the move.',
+      hasClients_one: 'It has {{count}} client. Choose where to move them.', hasClients_other: 'It has {{count}} clients. Choose where to move them.',
       moveTo: 'Move deals to', pick: 'Choose a stage', action: 'Move and delete', done: 'Stage deleted',
       last: 'This is the only {{kind}} of the pipeline — add another one before deleting it.',
     },

@@ -14,7 +14,7 @@ import { PipelineNameDialog } from './PipelineNameDialog'
 interface Props {
   pipelines: Pipeline[]
   current: Pipeline | undefined
-  dealCount: (pipelineId: string) => number
+  recordCount: (pipelineId: string) => number
   onSelect: (id: string) => void
   actions: PipelineActions
 }
@@ -23,13 +23,14 @@ interface Props {
  * Pipelines as tabs (Pipedrive): name, deal count and a star on the default one; "New pipeline" asks for a name; the
  * selected pipeline's rename / make default / delete live in one menu, with the reason when an action is not possible.
  */
-export function PipelineTabs({ pipelines, current, dealCount, onSelect, actions }: Props) {
+export function PipelineTabs({ pipelines, current, recordCount, onSelect, actions }: Props) {
   const { t } = useTranslation()
   const labels = useLabels()
   const ask = useConfirm()
   const [dialog, setDialog] = useState<'create' | 'rename' | null>(null)
   const name = current ? labels.pipeline(current.name) : ''
-  const deals = current ? dealCount(current.id) : 0
+  const records = current ? recordCount(current.id) : 0
+  const clients = actions.kind === 'clients'
 
   const makeDefault = async () => {
     if (!current) return
@@ -42,7 +43,7 @@ export function PipelineTabs({ pipelines, current, dealCount, onSelect, actions 
       actions.remove.mutate(current.id, { onSuccess: () => onSelect(pipelines.find((p) => p.is_default)?.id ?? '') })
     }
   }
-  const blocked = current?.is_default ? t('setup.pipe.cantDeleteDefault') : deals > 0 ? t('setup.pipe.cantDeleteDeals') : null
+  const blocked = current?.is_default ? t('setup.pipe.cantDeleteDefault') : records > 0 ? t(clients ? 'setup.pipe.cantDeleteClients' : 'setup.pipe.cantDeleteDeals') : null
 
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-foreground/[0.06] px-4 py-2">
@@ -56,7 +57,7 @@ export function PipelineTabs({ pipelines, current, dealCount, onSelect, actions 
                 active ? 'bg-primary/15 font-medium text-foreground' : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground')}>
               {p.is_default && <Star className="size-3.5 fill-amber-400 text-amber-400" />}
               <span className="max-w-[180px] truncate">{labels.pipeline(p.name)}</span>
-              <span className="text-xs tabular-nums text-muted-foreground">{dealCount(p.id)}</span>
+              <span className="text-xs tabular-nums text-muted-foreground">{recordCount(p.id)}</span>
             </button>
           )
         })}
@@ -65,7 +66,7 @@ export function PipelineTabs({ pipelines, current, dealCount, onSelect, actions 
         <DropdownMenu>
           <DropdownMenuTrigger asChild><IconButton label={t('setup.pipe.actions')}><MoreHorizontal /></IconButton></DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
-            <DropdownMenuLabel className="truncate">{name} · {t('setup.pipe.deals', { count: deals })}</DropdownMenuLabel>
+            <DropdownMenuLabel className="truncate">{name} · {t(clients ? 'setup.pipe.clients' : 'setup.pipe.deals', { count: records })}</DropdownMenuLabel>
             <DropdownMenuItem onSelect={() => setDialog('rename')}><Pencil /> {t('setup.pipe.rename')}</DropdownMenuItem>
             {!current.is_default && <DropdownMenuItem onSelect={makeDefault}><Star /> {t('pipelines.makeDefault')}</DropdownMenuItem>}
             <DropdownMenuSeparator />

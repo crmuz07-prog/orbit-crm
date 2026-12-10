@@ -61,7 +61,7 @@ export const core: Locale<typeof en> = {
   },
   errors: {
     validation_error: 'Проверьте выделенные поля', signedOut: 'Вы вышли из системы', confirm_mismatch: 'Название компании не совпадает', meta_not_configured: 'Подключение через Facebook не настроено на этом сервере', meta_connect_failed: 'Facebook не завершил подключение. Попробуйте ещё раз', meta_pick_expired: 'Войдите в Facebook снова, чтобы выбрать аккаунт', instagram_in_use: 'Этот аккаунт Instagram уже подключён к другой компании', messaging_window_closed: 'Instagram разрешает отвечать только в течение 24 часов после последнего сообщения клиента', instagram_not_connected: 'Сначала подключите Instagram в настройках', not_instagram_contact: 'Этот контакт пришёл не из Instagram', instagram_send_failed: 'Instagram не принял сообщение', invalid_verify_token: 'Verify token не совпадает',
-    pipeline_has_deals: 'Сначала перенесите сделки из этой воронки', default_pipeline: 'Основную воронку удалить нельзя',
+    stage_kind: 'Этот этап относится к воронке другого типа', pipeline_has_contacts: 'Сначала перенесите клиентов из этой воронки', stage_has_contacts: 'Сначала перенесите клиентов из этого этапа', pipeline_has_deals: 'Сначала перенесите сделки из этой воронки', default_pipeline: 'Основную воронку удалить нельзя',
     subscription_expired: 'Подписка компании закончилась', company_blocked: 'Компания заблокирована администратором платформы', seat_limit_reached: 'Все оплаченные места заняты — запросите больше у администратора платформы',
     permission_denied: 'Недостаточно прав для этого действия', owner_out_of_scope: 'Нельзя назначить записи этому сотруднику', session_revoked: 'Сеанс завершён — войдите снова', payload_too_large: 'Слишком большой запрос', too_many_requests: 'Слишком много запросов. Подождите несколько минут и повторите', too_many_attempts: 'Слишком много неудачных попыток. Повторите через 15 минут', default_role: 'Роль по умолчанию нельзя удалить', name_taken: 'Это название уже занято',
     registration_disabled: 'Аккаунты создаёт администратор', account_disabled: 'Аккаунт отключён — обратитесь к администратору', self_lockout: 'Нельзя отключить себя или снять с себя права',
@@ -76,6 +76,7 @@ export const core: Locale<typeof en> = {
     pipeline: 'Воронка продаж', pipelineDesc: 'Этапы и вероятность выигрыша определяют взвешенный прогноз.', addStage: 'Добавить этап',
     newStage: 'Новый этап', stageSaved: 'Этап сохранён',
     dealCount_one: '{{count}} сделка', dealCount_few: '{{count}} сделки', dealCount_many: '{{count}} сделок', dealCount_other: '{{count}} сделки',
+    clientCount_one: '{{count}} клиент', clientCount_few: '{{count}} клиента', clientCount_many: '{{count}} клиентов', clientCount_other: '{{count}} клиента',
     wonStage: 'Этап выигрыша', lostStage: 'Этап проигрыша', moveUp: 'Выше', moveDown: 'Ниже', deleteStage: 'Удалить этап',
     appearance: 'Внешний вид', theme: 'Тема', light: 'Светлая', dark: 'Тёмная', language: 'Язык', data: 'Данные',
     sampleTitle: 'Загрузить демо-данные', sampleDesc: 'Добавляет 15 международных компаний с контактами, сделками, звонками и активностями.',

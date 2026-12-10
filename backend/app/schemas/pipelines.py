@@ -8,15 +8,20 @@ from app.schemas.base import Schema
 PipelineName = Field(min_length=1, max_length=80)
 
 
+PipelineKind = Literal["deals", "clients"]
+
+
 class PipelineOut(Schema):
     id: str
     name: str
     position: int
     is_default: bool
+    kind: str = "deals"
 
 
 class PipelineIn(Schema):
     name: str = PipelineName
+    kind: PipelineKind = "deals"
 
 
 class PipelinePatch(Schema):

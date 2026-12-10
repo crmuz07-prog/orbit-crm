@@ -18,7 +18,7 @@ def target_stage(db: Session, integration: InstagramIntegration) -> Stage | None
     stage = db.get(Stage, integration.stage_id) if integration.stage_id else None
     if stage and stage.workspace_id == integration.workspace_id:
         return stage
-    pipeline = db.scalar(select(Pipeline).where(Pipeline.workspace_id == integration.workspace_id).order_by(Pipeline.is_default.desc(), Pipeline.position))
+    pipeline = db.scalar(select(Pipeline).where(Pipeline.workspace_id == integration.workspace_id, Pipeline.kind == "deals").order_by(Pipeline.is_default.desc(), Pipeline.position))
     if pipeline is None:
         return None
     query = select(Stage).where(Stage.pipeline_id == pipeline.id, Stage.is_won.is_(False), Stage.is_lost.is_(False)).order_by(Stage.position)

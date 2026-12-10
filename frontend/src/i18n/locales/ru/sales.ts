@@ -72,11 +72,6 @@ export const sales: Locale<typeof en> = {
     colName: 'Имя', colTitle: 'Должность', colCompany: 'Компания', colPhone: 'Телефон', colOpen: 'Открытые сделки', colCreated: 'Создан',
     at: 'в', email: 'Email', call: 'Позвонить', about: 'О контакте', profile: 'Профиль', created: 'Создан',
     deleteTitle: 'Удалить {{name}}?', deleteDesc: 'Сделки и активности сохранятся, но будут отвязаны от человека.',
-    funnel: {
-      title: 'Воронка', list: 'Список', colStage: 'Этап', auto: 'Автоматически', count_one: '{{count}} клиент', count_few: '{{count}} клиента', count_many: '{{count}} клиентов', count_other: '{{count}} клиента',
-      autoHint: 'По сделкам автоматически: открытая сделка — Потенциальный, 1 выигранная — Клиент, 2+ — Постоянный. Перетащите в «Потенциальный», чтобы открыть сделку.',
-      emptyManual: 'Перетащите карточку сюда', emptyAuto: 'Заполняется по сделкам', moved: 'Перемещено в «{{stage}}»',
-      stages: { new: 'Новый', contacted: 'Связались', interested: 'Заинтересован', opportunity: 'Потенциальный', customer: 'Клиент', repeat: 'Постоянный клиент', unqualified: 'Не подходит' },
-    },
+    funnel: { title: 'Доска', list: 'Список', colStage: 'Этап' },
   },
 }

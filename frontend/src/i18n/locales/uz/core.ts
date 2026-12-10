@@ -61,7 +61,7 @@ export const core: Locale<typeof en> = {
   },
   errors: {
     validation_error: 'Belgilangan maydonlarni tekshiring', signedOut: 'Tizimdan chiqildi', confirm_mismatch: 'Kompaniya nomi mos kelmadi', meta_not_configured: 'Bu serverda Facebook orqali ulash sozlanmagan', meta_connect_failed: 'Facebook ulashni yakunlamadi. Qayta urinib koʻring', meta_pick_expired: 'Akkauntni tanlash uchun Facebookʼga qayta kiring', instagram_in_use: 'Bu Instagram akkaunt boshqa kompaniyaga ulangan', messaging_window_closed: 'Instagram mijozning oxirgi xabaridan keyin faqat 24 soat ichida javob berishga ruxsat beradi', instagram_not_connected: 'Avval Sozlamalarda Instagramʼni ulang', not_instagram_contact: 'Bu kontakt Instagramʼdan kelmagan', instagram_send_failed: 'Instagram xabarni qabul qilmadi', invalid_verify_token: 'Verify token mos kelmadi',
-    pipeline_has_deals: 'Avval bitimlarni bu voronkadan koʻchiring', default_pipeline: 'Asosiy voronkani oʻchirib boʻlmaydi',
+    stage_kind: 'Bu bosqich boshqa turdagi voronkaga tegishli', pipeline_has_contacts: 'Avval mijozlarni bu voronkadan koʻchiring', stage_has_contacts: 'Avval mijozlarni bu bosqichdan koʻchiring', pipeline_has_deals: 'Avval bitimlarni bu voronkadan koʻchiring', default_pipeline: 'Asosiy voronkani oʻchirib boʻlmaydi',
     subscription_expired: 'Kompaniya obunasi muddati tugagan', company_blocked: 'Kompaniya platforma administratori tomonidan bloklangan', seat_limit_reached: 'Barcha toʻlangan oʻrinlar band — qoʻshimcha oʻrin uchun platforma administratoriga murojaat qiling',
     permission_denied: 'Bu amal uchun huquqingiz yoʻq', owner_out_of_scope: 'Yozuvni bu xodimga biriktira olmaysiz', session_revoked: 'Sessiya yakunlandi — qaytadan kiring', payload_too_large: 'Soʻrov hajmi juda katta', too_many_requests: 'Soʻrovlar juda koʻp. Bir necha daqiqadan soʻng qayta urining', too_many_attempts: 'Juda koʻp xato urinish. 15 daqiqadan soʻng qayta urining', default_role: 'Standart rolni oʻchirib boʻlmaydi', name_taken: 'Bu nom allaqachon band',
     registration_disabled: 'Akkauntlarni administrator yaratadi', account_disabled: 'Bu akkaunt faolsizlantirilgan — administratorga murojaat qiling', self_lockout: 'Oʻzingizni faolsizlantira yoki huquqingizni tushira olmaysiz',
@@ -75,6 +75,7 @@ export const core: Locale<typeof en> = {
     title: 'Sozlamalar', description: 'Ish maydoni, pipeline va afzalliklar', profile: 'Profil',
     pipeline: 'Savdo pipeline', pipelineDesc: 'Bosqichlar va yutish ehtimoli vaznli prognozni belgilaydi.', addStage: 'Bosqich qoʻshish',
     newStage: 'Yangi bosqich', stageSaved: 'Bosqich saqlandi', dealCount_one: '{{count}} ta bitim', dealCount_other: '{{count}} ta bitim',
+    clientCount_one: '{{count}} ta mijoz', clientCount_other: '{{count}} ta mijoz',
     wonStage: 'Yutish bosqichi', lostStage: 'Yutqazish bosqichi', moveUp: 'Yuqoriga', moveDown: 'Pastga', deleteStage: 'Bosqichni oʻchirish',
     appearance: 'Koʻrinish', theme: 'Mavzu', light: 'Yorugʻ', dark: 'Qorongʻi', language: 'Til', data: 'Maʼlumotlar',
     sampleTitle: 'Namuna maʼlumot yuklash', sampleDesc: '15 ta xalqaro kompaniya, kontaktlar, bitimlar, qoʻngʻiroqlar va faoliyatlar qoʻshadi.',

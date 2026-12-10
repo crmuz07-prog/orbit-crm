@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/062-forms-today-no-domain-linkedin.md](docs/prompts/062-forms-today-no-domain-linkedin.md)
+Latest: [docs/prompts/063-client-pipelines.md](docs/prompts/063-client-pipelines.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -67,3 +67,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [060 — Confirm every change](docs/prompts/060-confirm-every-change.md)
 - [061 — Client funnel: manual qualification + automatic stages from deals](docs/prompts/061-client-funnel.md)
 - [062 — Dates default to today, no company domain, no LinkedIn](docs/prompts/062-forms-today-no-domain-linkedin.md)
+- [063 — Client pipelines managed like deal pipelines](docs/prompts/063-client-pipelines.md)

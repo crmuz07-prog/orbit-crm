@@ -4,7 +4,6 @@ import { Search } from 'lucide-react'
 import { CompanyLogo, PersonAvatar } from '@/components/common/avatars'
 import { DataTable, type Column, type Selection } from '@/components/common/data-table'
 import { EmptyState } from '@/components/common/states'
-import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { DealsCell, EmailCell, LastActivityCell, PhoneCell, TaskCell } from '@/features/people/cells'
 import type { Rollup } from '@/features/people/useDealRollups'
@@ -12,8 +11,10 @@ import { useOwnerColumn } from '@/features/team/OwnerField'
 import { useCrm } from '@/hooks/useData'
 import { useLastActivity, type NextTask } from '@/hooks/useNextTasks'
 import type { Contact } from '@/lib/types'
-import { fullName, shortDate } from '@/lib/utils'
-import { CLIENT_STAGES, STAGE_TONE, useClientStages } from './funnel'
+import { useLabels } from '@/hooks/useLabels'
+import { STAGE_COLORS } from '@/lib/constants'
+import { cn, fullName, shortDate } from '@/lib/utils'
+import { useClientStageOf } from './useClientBoard'
 
 interface Props {
   contacts: Contact[]
@@ -24,9 +25,11 @@ interface Props {
 
 function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTask'>): Column<Contact>[] {
   const owner = useOwnerColumn<Contact>()
-  const { companyById } = useCrm()
+  const { companyById, stageById } = useCrm()
   const last = useLastActivity('contact_id')
-  const stages = useClientStages()
+  const stageOf = useClientStageOf()
+  const labels = useLabels()
+  const stage = (c: Contact) => { const id = stageOf(c); return id ? stageById.get(id) : undefined }
   const { t } = useTranslation()
   const company = (c: Contact) => (c.company_id ? companyById.get(c.company_id) : undefined)
   return [
@@ -43,8 +46,8 @@ function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTas
       ),
     },
     {
-      key: 'stage', header: t('contacts.funnel.colStage'), sortValue: (c) => CLIENT_STAGES.indexOf(stages.of(c)),
-      cell: (c) => <Badge tone={STAGE_TONE[stages.of(c)]}>{t(`contacts.funnel.stages.${stages.of(c)}`)}</Badge>,
+      key: 'stage', header: t('contacts.funnel.colStage'), sortValue: (c) => stage(c)?.position ?? 999,
+      cell: (c) => { const s = stage(c); return s ? <span className="inline-flex items-center gap-1.5"><span className={cn('size-2 shrink-0 rounded-full', STAGE_COLORS[s.color].dot)} />{labels.stage(s.name)}</span> : '—' },
     },
     { key: 'phone', header: t('contacts.colPhone'), sortValue: (c) => c.phone ?? '', cell: (c) => <PhoneCell phone={c.phone} links={{ contact_id: c.id, ...(c.company_id ? { company_id: c.company_id } : {}) }} /> },
     { key: 'email', header: t('fields.email'), sortValue: (c) => c.email ?? '', cell: (c) => <EmailCell email={c.email} /> },

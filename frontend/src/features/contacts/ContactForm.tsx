@@ -33,6 +33,8 @@ export function ContactForm({ initial, onDone }: Props) {
       if (f.email && !EMAIL.test(f.email)) return t('validation.email')
       return {
         owner_id: f.owner_id || null,
+        // Added from a board column: the client starts in that stage.
+        ...(initial?.stage_id && !initial.id ? { stage_id: initial.stage_id } : {}),
         first_name: f.first_name.trim(),
         last_name: f.last_name.trim(),
         email: blankToNull(f.email),

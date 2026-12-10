@@ -17,7 +17,8 @@ def test_superadmin_creates_company_with_owner_login(client: TestClient, superad
     assert company["member_count"] == 1 and company["owners"] == ["aziz@silkroad.uz"]
     owner = client.post("/api/auth/login", json={"email": "aziz@silkroad.uz", "password": "temp-pass-123"}).json()
     assert owner["role"] == "owner" and owner["user"]["must_change_password"]
-    assert len(client.get("/api/stages", headers=bearer(owner)).json()) == 7  # default pipeline
+    # The default deal pipeline (7 stages) and the default client pipeline (7 stages).
+    assert len(client.get("/api/stages", headers=bearer(owner)).json()) == 14
 
 
 def test_superadmin_manages_users(client: TestClient, superadmin: Headers) -> None:

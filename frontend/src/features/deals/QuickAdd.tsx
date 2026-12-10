@@ -5,22 +5,28 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useCreateRow } from '@/hooks/useData'
-import type { Stage } from '@/lib/types'
+import type { PipelineKind, Stage } from '@/lib/types'
 
-/** amoCRM "Быстрое добавление": a deal straight into the first stage with just a name and an amount. */
-export function QuickAdd({ stage }: { stage: Stage }) {
+/**
+ * amoCRM "Быстрое добавление" at the top of a board's first column: a deal with a name and an amount, or a client with
+ * a name and a phone, straight into that stage.
+ */
+export function QuickAdd({ stage, kind = 'deals' }: { stage: Stage; kind?: PipelineKind }) {
   const { t } = useTranslation()
-  const create = useCreateRow('deals')
+  const createDeal = useCreateRow('deals')
+  const createContact = useCreateRow('contacts')
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState('')
-  const [amount, setAmount] = useState('')
+  const [extra, setExtra] = useState('')
+  const deals = kind === 'deals'
+  const busy = createDeal.isPending || createContact.isPending
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!title.trim()) return
-    create.mutate({ title: title.trim(), amount: Number(amount) || 0, stage_id: stage.id }, {
-      onSuccess: () => { toast.success(t('common.created', { entity: t('entity.deal') })); setTitle(''); setAmount(''); setOpen(false) },
-    })
+    const done = () => { toast.success(t('common.created', { entity: t(deals ? 'entity.deal' : 'entity.contact') })); setTitle(''); setExtra(''); setOpen(false) }
+    if (deals) createDeal.mutate({ title: title.trim(), amount: Number(extra) || 0, stage_id: stage.id }, { onSuccess: done })
+    else createContact.mutate({ first_name: title.trim(), phone: extra.trim() || null, stage_id: stage.id }, { onSuccess: done })
   }
 
   if (!open) {
@@ -32,11 +38,13 @@ export function QuickAdd({ stage }: { stage: Stage }) {
   }
   return (
     <form onSubmit={submit} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)} className="space-y-2 rounded-lg border border-primary/30 p-2">
-      <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('board.quickTitle')} className="h-8" />
-      <Input type="number" min={0} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={t('board.quickAmount')} className="h-8" />
+      <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t(deals ? 'board.quickTitle' : 'board.quickName')} className="h-8" />
+      {deals
+        ? <Input type="number" min={0} value={extra} onChange={(e) => setExtra(e.target.value)} placeholder={t('board.quickAmount')} className="h-8" />
+        : <Input type="tel" value={extra} onChange={(e) => setExtra(e.target.value)} placeholder={t('board.quickPhone')} className="h-8" />}
       <div className="flex justify-end gap-1.5">
         <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
-        <Button type="submit" size="sm" disabled={create.isPending}>{t('common.add')}</Button>
+        <Button type="submit" size="sm" disabled={busy}>{t('common.add')}</Button>
       </div>
     </form>
   )

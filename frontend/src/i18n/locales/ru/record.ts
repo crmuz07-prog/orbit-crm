@@ -11,6 +11,7 @@ export const record: Locale<typeof en> = {
   board: {
     header_one: '{{count}} сделка: {{sum}}', header_few: '{{count}} сделки: {{sum}}', header_many: '{{count}} сделок: {{sum}}', header_other: '{{count}} сделки: {{sum}}',
     quickAdd: 'Быстрое добавление', quickTitle: 'Название сделки', quickAmount: 'Сумма',
+    clients_one: '{{count}} клиент', clients_few: '{{count}} клиента', clients_many: '{{count}} клиентов', clients_other: '{{count}} клиента', addClient: 'Добавить клиента', quickName: 'Имя клиента', quickPhone: 'Телефон',
     inStage_one: '{{count}} день на этапе', inStage_few: '{{count}} дня на этапе', inStage_many: '{{count}} дней на этапе', inStage_other: '{{count}} дня на этапе',
     report: 'Отчёт по движению сделок',
   },

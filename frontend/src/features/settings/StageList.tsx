@@ -8,21 +8,23 @@ import { IconButton } from '@/components/common/icon-button'
 import { Badge } from '@/components/ui/badge'
 import { useLabels } from '@/hooks/useLabels'
 import { STAGE_COLORS } from '@/lib/constants'
-import type { Stage } from '@/lib/types'
+import type { PipelineKind, Stage } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { StageDeleteDialog } from './StageDeleteDialog'
 import { StageDialog } from './StageDialog'
 
 interface ItemProps {
+  kind: PipelineKind
   stage: Stage
   siblings: Stage[]
-  dealCount: number
+  /** Deals (deal pipelines) or clients (client pipelines) in the stage. */
+  recordCount: number
 }
 
 type Drag = ReturnType<typeof useSortable>
 
 /** One stage as a readable line — colour, name, what is set (chance, day limit, note), deals; edit opens the dialog. */
-function StageItem({ stage, siblings, dealCount, drag }: ItemProps & { drag?: Drag }) {
+function StageItem({ kind, stage, siblings, recordCount, drag }: ItemProps & { drag?: Drag }) {
   const { t } = useTranslation()
   const name = useLabels().stage(stage.name)
   const [dialog, setDialog] = useState<'edit' | 'delete' | null>(null)
@@ -42,16 +44,16 @@ function StageItem({ stage, siblings, dealCount, drag }: ItemProps & { drag?: Dr
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="truncate text-sm font-medium hover:underline">{name}</span>
           {closed && <Badge tone={stage.is_won ? 'green' : 'red'}>{stage.is_won ? t('settings.wonStage') : t('settings.lostStage')}</Badge>}
-          {!closed && <span className="text-xs tabular-nums text-muted-foreground">{t('setup.stage.chipChance', { n: stage.probability })}</span>}
+          {!closed && kind === 'deals' && <span className="text-xs tabular-nums text-muted-foreground">{t('setup.stage.chipChance', { n: stage.probability })}</span>}
           {stage.max_days && <span className="text-xs text-muted-foreground">· {t('setup.stage.chipDays', { n: stage.max_days })}</span>}
         </span>
         {stage.description && <span className="block truncate text-xs text-muted-foreground">{stage.description}</span>}
       </button>
-      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{t('settings.dealCount', { count: dealCount })}</span>
+      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{t(kind === 'deals' ? 'settings.dealCount' : 'settings.clientCount', { count: recordCount })}</span>
       <IconButton label={t('setup.stage.edit')} onClick={() => setDialog('edit')}><Pencil /></IconButton>
       <IconButton label={t('settings.deleteStage')} onClick={() => setDialog('delete')}><Trash2 /></IconButton>
-      {dialog === 'edit' && <StageDialog open onOpenChange={() => setDialog(null)} stage={stage} pipelineId={stage.pipeline_id} position={stage.position} />}
-      {dialog === 'delete' && <StageDeleteDialog open onOpenChange={() => setDialog(null)} stage={stage} siblings={siblings} dealCount={dealCount} />}
+      {dialog === 'edit' && <StageDialog kind={kind} open onOpenChange={() => setDialog(null)} stage={stage} pipelineId={stage.pipeline_id} position={stage.position} />}
+      {dialog === 'delete' && <StageDeleteDialog kind={kind} open onOpenChange={() => setDialog(null)} stage={stage} siblings={siblings} recordCount={recordCount} />}
     </li>
   )
 }
@@ -62,15 +64,16 @@ function SortableStageItem(props: ItemProps) {
 }
 
 interface Props {
+  kind: PipelineKind
   open: Stage[]
   closed: Stage[]
-  dealCount: (stage: Stage) => number
+  recordCount: (stage: Stage) => number
   /** New order of the working stages. */
   onReorder: (stages: Stage[]) => void
 }
 
 /** Working stages (drag to reorder, mouse or keyboard) and the final won / lost stages, each group explained. */
-export function StageList({ open, closed, dealCount, onReorder }: Props) {
+export function StageList({ kind, open, closed, recordCount, onReorder }: Props) {
   const { t } = useTranslation()
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
   const all = [...open, ...closed]
@@ -103,14 +106,15 @@ export function StageList({ open, closed, dealCount, onReorder }: Props) {
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={end} accessibility={accessibility}>
           <SortableContext items={open.map((s) => s.id)} strategy={verticalListSortingStrategy}>
             <ul className="divide-y divide-foreground/[0.06]">
-              {open.map((s) => <SortableStageItem key={s.id} stage={s} siblings={all} dealCount={dealCount(s)} />)}
+              {open.map((s) => <SortableStageItem key={s.id} kind={kind} stage={s} siblings={all} recordCount={recordCount(s)} />)}
             </ul>
           </SortableContext>
         </DndContext>
       )}
-      {heading(t('setup.closedStages'), t('setup.closedHint'))}
+      {/* Client pipelines have no won / lost stages. */}
+      {closed.length > 0 && heading(t('setup.closedStages'), t('setup.closedHint'))}
       <ul className="divide-y divide-foreground/[0.06]">
-        {closed.map((s) => <StageItem key={s.id} stage={s} siblings={all} dealCount={dealCount(s)} />)}
+        {closed.map((s) => <StageItem key={s.id} kind={kind} stage={s} siblings={all} recordCount={recordCount(s)} />)}
       </ul>
     </>
   )
