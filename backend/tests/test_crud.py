@@ -65,3 +65,11 @@ def test_a_completed_task_keeps_its_result(client: TestClient, auth: Headers) ->
     task = client.post("/api/activities", headers=auth, json={"type": "task", "subject": "Call back", "due_at": "2026-12-01T05:00:00Z"}).json()
     done = client.patch(f"/api/activities/{task['id']}", headers=auth, json={"done": True, "result": "Agreed on a demo"}).json()
     assert done["done"] is True and done["result"] == "Agreed on a demo"
+
+
+def test_contact_lead_status(client: TestClient, auth: Headers) -> None:
+    contact = client.post("/api/contacts", headers=auth, json={"first_name": "Lola"}).json()
+    assert contact["lead_status"] == "new"
+    moved = client.patch(f"/api/contacts/{contact['id']}", headers=auth, json={"lead_status": "contacted"})
+    assert moved.status_code == 200 and moved.json()["lead_status"] == "contacted"
+    assert client.patch(f"/api/contacts/{contact['id']}", headers=auth, json={"lead_status": "won"}).status_code == 422

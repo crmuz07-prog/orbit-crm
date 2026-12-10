@@ -69,6 +69,9 @@ class Contact(OwnedMixin, Base):
     # Instagram-scoped user id of a person who wrote to the company's account (Meta IGSID), and their handle.
     instagram_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
     instagram_username: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # Manual qualification before any deal (new | contacted | interested | unqualified); once deals exist the client
+    # funnel stage is derived from them instead.
+    lead_status: Mapped[str] = mapped_column(String(20), default="new", server_default="new")
 
 
 class Deal(OwnedMixin, Base):

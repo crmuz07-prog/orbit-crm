@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { CompanyLogo, PersonAvatar } from '@/components/common/avatars'
 import { DataTable, type Column, type Selection } from '@/components/common/data-table'
 import { EmptyState } from '@/components/common/states'
+import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { DealsCell, EmailCell, LastActivityCell, PhoneCell, TaskCell } from '@/features/people/cells'
 import type { Rollup } from '@/features/people/useDealRollups'
@@ -12,6 +13,7 @@ import { useCrm } from '@/hooks/useData'
 import { useLastActivity, type NextTask } from '@/hooks/useNextTasks'
 import type { Contact } from '@/lib/types'
 import { fullName, shortDate } from '@/lib/utils'
+import { CLIENT_STAGES, STAGE_TONE, useClientStages } from './funnel'
 
 interface Props {
   contacts: Contact[]
@@ -24,6 +26,7 @@ function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTas
   const owner = useOwnerColumn<Contact>()
   const { companyById } = useCrm()
   const last = useLastActivity('contact_id')
+  const stages = useClientStages()
   const { t } = useTranslation()
   const company = (c: Contact) => (c.company_id ? companyById.get(c.company_id) : undefined)
   return [
@@ -38,6 +41,10 @@ function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTas
           </div>
         </div>
       ),
+    },
+    {
+      key: 'stage', header: t('contacts.funnel.colStage'), sortValue: (c) => CLIENT_STAGES.indexOf(stages.of(c)),
+      cell: (c) => <Badge tone={STAGE_TONE[stages.of(c)]}>{t(`contacts.funnel.stages.${stages.of(c)}`)}</Badge>,
     },
     { key: 'phone', header: t('contacts.colPhone'), sortValue: (c) => c.phone ?? '', cell: (c) => <PhoneCell phone={c.phone} links={{ contact_id: c.id, ...(c.company_id ? { company_id: c.company_id } : {}) }} /> },
     { key: 'email', header: t('fields.email'), sortValue: (c) => c.email ?? '', cell: (c) => <EmailCell email={c.email} /> },

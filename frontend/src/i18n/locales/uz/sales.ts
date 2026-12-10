@@ -70,5 +70,11 @@ export const sales: Locale<typeof en> = {
     colName: 'Ism', colTitle: 'Lavozim', colCompany: 'Kompaniya', colPhone: 'Telefon', colOpen: 'Ochiq bitimlar', colCreated: 'Yaratilgan',
     at: '—', email: 'Email', call: 'Qoʻngʻiroq', about: 'Haqida', profile: 'Profil', created: 'Yaratilgan',
     deleteTitle: '{{name}} oʻchirilsinmi?', deleteDesc: 'Bitimlar va faoliyatlar saqlanadi, lekin bu kishidan uziladi.',
+    funnel: {
+      title: 'Varonka', list: 'Roʻyxat', colStage: 'Bosqich', auto: 'Avtomatik', count_one: '{{count}} ta', count_other: '{{count}} ta',
+      autoHint: 'Bitimlarga qarab avtomatik: ochiq bitim — Potentsial, 1 ta yutilgan — Mijoz, 2+ — Doimiy. Potentsialga tashlansa yangi bitim ochiladi.',
+      emptyManual: 'Kartani shu yerga torting', emptyAuto: 'Bitimlarga qarab toʻladi', moved: '«{{stage}}» bosqichiga oʻtkazildi',
+      stages: { new: 'Yangi', contacted: 'Bogʻlanildi', interested: 'Qiziqdi', opportunity: 'Potentsial', customer: 'Mijoz', repeat: 'Doimiy mijoz', unqualified: 'Mos emas' },
+    },
   },
 }
