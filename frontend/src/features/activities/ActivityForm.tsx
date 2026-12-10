@@ -5,7 +5,7 @@ import { useEntityForm } from '@/hooks/useEntityForm'
 import { ACTIVITY_TYPES } from '@/lib/constants'
 import { remindAt, reminderKeyFor } from '@/lib/reminders'
 import type { Activity, ActivityType } from '@/lib/types'
-import { blankToNull, fromLocalInput, fullName, toLocalInput } from '@/lib/utils'
+import { blankToNull, fromLocalInput, fullName, toLocalInput, todayTimeInput } from '@/lib/utils'
 import { ReminderSelect } from './ReminderSelect'
 
 type Props = { initial?: Partial<Activity>; onDone: (row?: Activity) => void }
@@ -22,7 +22,7 @@ export function ActivityForm({ initial, onDone }: Props) {
       type: a?.type ?? ('task' as ActivityType),
       subject: a?.subject ?? '',
       body: a?.body ?? '',
-      due_at: toLocalInput(a?.due_at),
+      due_at: a?.due_at !== undefined ? toLocalInput(a.due_at) : a?.id ? '' : todayTimeInput(),
       reminder: reminderKeyFor(a?.due_at ?? null, a?.remind_at ?? null),
       deal_id: a?.deal_id ?? '',
       company_id: a?.company_id ?? '',

@@ -52,7 +52,6 @@ export interface Contact extends Row, Owned {
   email: string | null
   phone: string | null
   title: string | null
-  linkedin_url: string | null
   /** Set when the person wrote to the company's Instagram (read-only). */
   instagram_id?: string | null
   instagram_username?: string | null

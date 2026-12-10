@@ -21,7 +21,6 @@ export function CompanyForm({ initial, onDone }: Props) {
     defaults: (c) => ({
       owner_id: c?.owner_id ?? (isNew(c) ? myId : ''),
       name: c?.name ?? '',
-      domain: c?.domain ?? '',
       industry: c?.industry ?? '',
       employees: c?.employees ?? '',
       country: c?.country ?? '',
@@ -35,7 +34,6 @@ export function CompanyForm({ initial, onDone }: Props) {
       return {
         owner_id: f.owner_id || null,
         name: f.name.trim(),
-        domain: blankToNull(f.domain.replace(/^https?:\/\//, '')),
         industry: blankToNull(f.industry),
         employees: blankToNull(f.employees),
         country: blankToNull(f.country),
@@ -50,7 +48,6 @@ export function CompanyForm({ initial, onDone }: Props) {
   return (
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.company')} busy={busy}>
       <TextField wide autoFocus label={t('fields.companyName')} value={form.name} onChange={(v) => set('name', v)} placeholder={t('examples.companyName')} />
-      <TextField label={t('fields.domain')} value={form.domain} onChange={(v) => set('domain', v)} placeholder={t('examples.domain')} />
       <SelectField label={t('fields.lifecycle')} value={form.lifecycle} onChange={(v) => set('lifecycle', v as Lifecycle)} options={LIFECYCLES.map((l) => ({ value: l.value, label: t(`enums.lifecycle.${l.value}`) }))} />
       <SelectField label={t('fields.industry')} emptyLabel="—" value={form.industry} onChange={(v) => set('industry', v)} options={labels.industryOptions} />
       <SelectField label={t('fields.employees')} emptyLabel="—" value={form.employees} onChange={(v) => set('employees', v)} options={toOptions(EMPLOYEE_RANGES)} />

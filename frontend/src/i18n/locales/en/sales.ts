@@ -2,10 +2,10 @@ export const sales = {
   fields: {
     dealName: 'Deal name *', amount: 'Amount', currency: 'Currency', stage: 'Stage', priority: 'Priority',
     company: 'Company', primaryContact: 'Primary contact', closeDate: 'Expected close date', source: 'Source',
-    companyName: 'Company name *', domain: 'Domain', lifecycle: 'Lifecycle stage', industry: 'Industry',
+    companyName: 'Company name *', lifecycle: 'Lifecycle stage', industry: 'Industry',
     employees: 'Employees', country: 'Country', city: 'City', revenue: 'Annual revenue (USD)', description: 'Description',
     firstName: 'First name *', lastName: 'Last name', email: 'Email', phone: 'Phone', jobTitle: 'Job title',
-    linkedin: 'LinkedIn URL', noCompany: 'No company', noContact: 'No contact',
+    noCompany: 'No company', noContact: 'No contact',
   },
   overview: {
     subtitle: 'What is happening today and what needs attention.',

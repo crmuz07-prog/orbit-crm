@@ -17,7 +17,7 @@ export function CompanyInfo({ company }: { company: Company }) {
   const { t } = useTranslation()
   const { save, readOnly } = useSaveField('companies')
   const labels = useLabels()
-  const text = (field: 'domain' | 'country' | 'city', label: string) => (
+  const text = (field: 'country' | 'city', label: string) => (
     <InlineField label={label} raw={company[field] ?? ''} editor={{ kind: 'text' }} readOnly={readOnly} toPatch={save(field)} />
   )
   return (
@@ -26,7 +26,6 @@ export function CompanyInfo({ company }: { company: Company }) {
       <OwnerRow module="companies" ownerId={company.owner_id} readOnly={readOnly} toPatch={save('owner_id')} />
       <InlineField label={t('feedFields.lifecycle')} raw={company.lifecycle} display={<LifecycleBadge value={company.lifecycle} />} readOnly={readOnly}
         editor={{ kind: 'select', options: LIFECYCLES.map((l) => ({ value: l.value, label: t(`enums.lifecycle.${l.value}`) })) }} toPatch={save('lifecycle')} />
-      {text('domain', t('feedFields.domain'))}
       <InlineField label={t('feedFields.industry')} raw={company.industry ?? ''} display={labels.industry(company.industry)} editor={{ kind: 'select', options: labels.industryOptions, emptyLabel: '—' }} readOnly={readOnly} toPatch={save('industry')} />
       <InlineField label={t('feedFields.employees')} raw={company.employees ?? ''} editor={{ kind: 'select', options: list(EMPLOYEE_RANGES), emptyLabel: '—' }} readOnly={readOnly} toPatch={save('employees')} />
       {text('country', t('feedFields.country'))}
@@ -44,7 +43,7 @@ export function ContactInfo({ contact }: { contact: Contact }) {
   const { t } = useTranslation()
   const { companies, companyById } = useCrm()
   const { save, readOnly } = useSaveField('contacts')
-  const row = (field: 'first_name' | 'last_name' | 'title' | 'email' | 'phone' | 'linkedin_url', label: string, kind: 'text' | 'email' | 'tel' = 'text') => (
+  const row = (field: 'first_name' | 'last_name' | 'title' | 'email' | 'phone', label: string, kind: 'text' | 'email' | 'tel' = 'text') => (
     <InlineField label={label} raw={contact[field] ?? ''} editor={{ kind }} readOnly={readOnly} toPatch={save(field)} />
   )
   return (
@@ -58,7 +57,6 @@ export function ContactInfo({ contact }: { contact: Contact }) {
       {row('title', t('feedFields.title_job'))}
       {row('first_name', t('feedFields.first_name'))}
       {row('last_name', t('feedFields.last_name'))}
-      {row('linkedin_url', t('feedFields.linkedin_url'))}
       <p className="mt-3 text-xs text-muted-foreground">{t('contacts.colCreated')}: {shortDate(contact.created_at)}</p>
     </InfoSection>
     </RecordDraftProvider>

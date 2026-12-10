@@ -7,7 +7,7 @@ import { useLabels } from '@/hooks/useLabels'
 import { stagesOf, useCurrentPipeline } from '@/hooks/usePipelines'
 import { CURRENCIES, PRIORITIES } from '@/lib/constants'
 import type { Deal, Priority, Stage } from '@/lib/types'
-import { fullName, DEFAULT_CURRENCY } from '@/lib/utils'
+import { fullName, DEFAULT_CURRENCY, todayInput } from '@/lib/utils'
 
 type Props = { initial?: Partial<Deal>; onDone: (row?: Deal) => void }
 
@@ -32,7 +32,7 @@ export function DealForm({ initial, onDone }: Props) {
       company_id: d?.company_id ?? '',
       contact_id: d?.contact_id ?? '',
       stage_id: d?.stage_id ?? firstOpen(current.stages)?.id ?? '',
-      expected_close_date: d?.expected_close_date ?? '',
+      expected_close_date: d?.expected_close_date ?? (isNew(d) ? todayInput() : ''),
       priority: d?.priority ?? ('medium' as Priority),
       source: d?.source ?? '',
     }),

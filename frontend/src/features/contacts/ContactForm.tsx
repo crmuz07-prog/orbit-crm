@@ -27,7 +27,6 @@ export function ContactForm({ initial, onDone }: Props) {
       phone: c?.phone ?? '',
       title: c?.title ?? '',
       company_id: c?.company_id ?? '',
-      linkedin_url: c?.linkedin_url ?? '',
     }),
     toPayload: (f) => {
       if (!f.first_name.trim()) return t('validation.firstName')
@@ -40,7 +39,6 @@ export function ContactForm({ initial, onDone }: Props) {
         phone: blankToNull(f.phone),
         title: blankToNull(f.title),
         company_id: f.company_id || null,
-        linkedin_url: blankToNull(f.linkedin_url),
       }
     },
   })
@@ -53,7 +51,6 @@ export function ContactForm({ initial, onDone }: Props) {
       <TextField label={t('fields.phone')} value={form.phone} onChange={(v) => set('phone', v)} />
       <TextField label={t('fields.jobTitle')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.jobTitle')} />
       <SelectField label={t('fields.company')} emptyLabel={t('fields.noCompany')} value={form.company_id} onChange={(v) => set('company_id', v)} options={companies.map((c) => ({ value: c.id, label: c.name }))} />
-      <TextField wide label={t('fields.linkedin')} value={form.linkedin_url} onChange={(v) => set('linkedin_url', v)} placeholder="https://linkedin.com/in/…" />
       <OwnerField module="contacts" value={form.owner_id} onChange={(v) => set('owner_id', v)} />
     </FormLayout>
   )

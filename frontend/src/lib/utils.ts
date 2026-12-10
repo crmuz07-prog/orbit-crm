@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
-import { format, formatDistanceToNowStrict, isToday, isTomorrow, isYesterday, parseISO, type Locale } from 'date-fns'
+import { addHours, format, formatDistanceToNowStrict, isSameDay, isToday, isTomorrow, isYesterday, parseISO, type Locale } from 'date-fns'
 import { enUS, ru, uz } from 'date-fns/locale'
 import i18n, { LANGUAGES } from '@/i18n'
 import { ApiError } from './http'
@@ -82,6 +82,15 @@ export const monthLabel = (date: Date) => format(date, 'LLL', { locale: dateLoca
 
 /** ISO → value for <input type="datetime-local"> */
 export const toLocalInput = (iso: string | null | undefined) => (iso ? format(new Date(iso), "yyyy-MM-dd'T'HH:mm") : '')
+
+/** New records start today: a date field shows today, a date-time field the next full hour (never past 23:59 today). */
+export const todayInput = () => format(new Date(), 'yyyy-MM-dd')
+export function todayTimeInput(): string {
+  const now = new Date()
+  const next = addHours(now, 1)
+  next.setMinutes(0, 0, 0)
+  return isSameDay(next, now) ? format(next, "yyyy-MM-dd'T'HH:mm") : `${todayInput()}T23:59`
+}
 
 export const fromLocalInput = (value: string) => (value ? new Date(value).toISOString() : null)
 

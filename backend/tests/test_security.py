@@ -61,10 +61,10 @@ def test_spreadsheet_formulas_are_kept_as_text() -> None:
 
 
 def test_links_must_be_web_addresses(client: TestClient, auth: Headers) -> None:
-    bad = client.post("/api/contacts", headers=auth, json={"first_name": "A", "linkedin_url": "javascript:alert(1)"})
-    assert bad.status_code == 422
-    good = client.post("/api/contacts", headers=auth, json={"first_name": "A", "linkedin_url": "https://linkedin.com/in/a"}).json()
-    assert client.patch(f"/api/contacts/{good['id']}", headers=auth, json={"linkedin_url": "data:text/html,x"}).status_code == 422
+    call = {"type": "call", "subject": "Call"}
+    assert client.post("/api/activities", headers=auth, json={**call, "recording_url": "javascript:alert(1)"}).status_code == 422
+    good = client.post("/api/activities", headers=auth, json={**call, "recording_url": "https://pbx.example.com/r.mp3"}).json()
+    assert client.patch(f"/api/activities/{good['id']}", headers=auth, json={"recording_url": "data:text/html,x"}).status_code == 422
     assert client.patch(f"/api/stages/{client.get('/api/stages', headers=auth).json()[0]['id']}", headers=auth, json={"probability": 500}).status_code == 422
 
 

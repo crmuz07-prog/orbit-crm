@@ -5,10 +5,10 @@ export const sales: Locale<typeof en> = {
   fields: {
     dealName: 'Bitim nomi *', amount: 'Summa', currency: 'Valyuta', stage: 'Bosqich', priority: 'Muhimlik',
     company: 'Kompaniya', primaryContact: 'Asosiy kontakt', closeDate: 'Kutilayotgan yopilish sanasi', source: 'Manba',
-    companyName: 'Kompaniya nomi *', domain: 'Domen', lifecycle: 'Hayot sikli bosqichi', industry: 'Soha',
+    companyName: 'Kompaniya nomi *', lifecycle: 'Hayot sikli bosqichi', industry: 'Soha',
     employees: 'Xodimlar', country: 'Mamlakat', city: 'Shahar', revenue: 'Yillik daromad (USD)', description: 'Tavsif',
     firstName: 'Ism *', lastName: 'Familiya', email: 'Email', phone: 'Telefon', jobTitle: 'Lavozim',
-    linkedin: 'LinkedIn havolasi', noCompany: 'Kompaniyasiz', noContact: 'Kontaktsiz',
+    noCompany: 'Kompaniyasiz', noContact: 'Kontaktsiz',
   },
   overview: {
     subtitle: 'Bugun nima boʻlyapti va nimaga eʼtibor berish kerak.',

@@ -16,7 +16,7 @@ export const labels: Locale<typeof en> = {
     },
   },
   examples: {
-    companyName: 'ООО «Шёлковый путь»', domain: 'silkway.uz', country: 'Узбекистан', city: 'Ташкент', jobTitle: 'Руководитель отдела закупок',
+    companyName: 'ООО «Шёлковый путь»', country: 'Узбекистан', city: 'Ташкент', jobTitle: 'Руководитель отдела закупок',
     dealName: 'Шёлковый путь — годовая лицензия', personName: 'Азиз Каримов', email: 'vy@kompaniya.uz',
   },
   datePicker: { placeholder: 'Выберите дату', clear: 'Очистить дату', time: 'Время', hour: 'Час', minute: 'Мин' },

@@ -5,10 +5,10 @@ export const sales: Locale<typeof en> = {
   fields: {
     dealName: 'Название сделки *', amount: 'Сумма', currency: 'Валюта', stage: 'Этап', priority: 'Приоритет',
     company: 'Компания', primaryContact: 'Основной контакт', closeDate: 'Ожидаемая дата закрытия', source: 'Источник',
-    companyName: 'Название компании *', domain: 'Домен', lifecycle: 'Стадия жизненного цикла', industry: 'Отрасль',
+    companyName: 'Название компании *', lifecycle: 'Стадия жизненного цикла', industry: 'Отрасль',
     employees: 'Сотрудники', country: 'Страна', city: 'Город', revenue: 'Годовая выручка (USD)', description: 'Описание',
     firstName: 'Имя *', lastName: 'Фамилия', email: 'Email', phone: 'Телефон', jobTitle: 'Должность',
-    linkedin: 'Ссылка на LinkedIn', noCompany: 'Без компании', noContact: 'Без контакта',
+    noCompany: 'Без компании', noContact: 'Без контакта',
   },
   overview: {
     subtitle: 'Что происходит сегодня и на что обратить внимание.',

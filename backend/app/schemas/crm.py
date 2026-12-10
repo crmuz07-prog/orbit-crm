@@ -18,7 +18,7 @@ Name = Field(min_length=1, max_length=200)
 
 
 def web_url(value: str | None) -> str | None:
-    """Links people click or play (LinkedIn, call recordings) must be web addresses — never `javascript:` or `data:`."""
+    """Links people click or play (call recordings) must be web addresses — never `javascript:` or `data:`."""
     if value and not value.lower().startswith(("https://", "http://")):
         raise ValueError("Must be an http(s) address")
     return value
@@ -60,7 +60,6 @@ class ContactIn(Schema):
     email: str | None = None
     phone: str | None = None
     title: str | None = None
-    linkedin_url: WebUrl = None
     lead_status: LeadStatus = "new"
 
 

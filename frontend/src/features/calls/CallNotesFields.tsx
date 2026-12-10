@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react'
-import { addDays, format, setHours, startOfHour } from 'date-fns'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { DateTimeField, TextField } from '@/components/common/form-fields'
@@ -9,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { ReminderSelect } from '@/features/activities/ReminderSelect'
 import { remindAt, type ReminderKey } from '@/lib/reminders'
 import type { CallLog } from '@/lib/types'
-import { fromLocalInput } from '@/lib/utils'
+import { fromLocalInput, todayTimeInput } from '@/lib/utils'
 
 export interface CallNotes {
   summary: string
@@ -19,12 +18,11 @@ export interface CallNotes {
   reminder: ReminderKey
 }
 
-const tomorrowAt10 = () => format(startOfHour(setHours(addDays(new Date(), 1), 10)), "yyyy-MM-dd'T'HH:mm")
 
 /** State for "what was discussed" + follow-up, shared by manual logging and post-call wrap-up. */
 export function useCallNotes(initial?: Partial<CallNotes>) {
   const { t } = useTranslation()
-  const [notes, setNotes] = useState<CallNotes>({ summary: '', nextSteps: '', followUp: true, followUpDue: tomorrowAt10(), reminder: 'min15', ...initial })
+  const [notes, setNotes] = useState<CallNotes>({ summary: '', nextSteps: '', followUp: true, followUpDue: todayTimeInput(), reminder: 'min15', ...initial })
   const patch = (p: Partial<CallNotes>) => setNotes((n) => ({ ...n, ...p }))
 
   const followUpTask = (name: string): CallLog['follow_up'] => {

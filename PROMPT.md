@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/061-client-funnel.md](docs/prompts/061-client-funnel.md)
+Latest: [docs/prompts/062-forms-today-no-domain-linkedin.md](docs/prompts/062-forms-today-no-domain-linkedin.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -66,3 +66,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [059 — Superadmin: delete a company completely](docs/prompts/059-superadmin-delete-company.md)
 - [060 — Confirm every change](docs/prompts/060-confirm-every-change.md)
 - [061 — Client funnel: manual qualification + automatic stages from deals](docs/prompts/061-client-funnel.md)
+- [062 — Dates default to today, no company domain, no LinkedIn](docs/prompts/062-forms-today-no-domain-linkedin.md)
