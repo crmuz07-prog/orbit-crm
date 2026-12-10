@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { adminApi } from '@/lib/api'
+import { approveWrites } from '@/lib/write-guard'
 import type { PlatformCompany, RecordCounts } from '@/lib/types'
 import type { AdminActions } from './useAdmin'
 
@@ -46,6 +47,7 @@ function WipeForm({ target: { company, mode }, onDone, actions }: { target: Wipe
     e.preventDefault()
     if (!matches) return
     const vars = { id: company.id, confirmName: name }
+    approveWrites()
     if (mode === 'remove') actions.deleteCompany.mutate(vars, { onSuccess: onDone })
     else actions.clearCompany.mutate(vars, { onSuccess: onDone })
   }

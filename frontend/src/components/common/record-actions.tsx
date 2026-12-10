@@ -8,10 +8,10 @@ import { TABLE_MODULE, useAccess } from '@/hooks/useAccess'
 import { useRemoveRow } from '@/hooks/useData'
 import { api } from '@/lib/api'
 import type { Module, TableName } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
 import { ConfirmDialog } from './confirm-dialog'
 import { EmptyState } from './states'
 import { IconButton } from '@/components/common/icon-button'
+import { notifyError } from '@/lib/notify'
 
 interface DeleteProps {
   table: TableName
@@ -74,7 +74,7 @@ export function ExportButton({ table }: { table: TableName }) {
   if (!can(TABLE_MODULE[table], 'export')) return null
   const run = () => {
     setBusy(true)
-    api.exportCsv(table).then(() => toast.success(t('exported')), (e) => toast.error(errorMessage(e))).finally(() => setBusy(false))
+    api.exportCsv(table).then(() => toast.success(t('exported')), (e) => notifyError(e)).finally(() => setBusy(false))
   }
   return <IconButton label={t('exportCsv')} variant="outline" className="size-9" disabled={busy} onClick={run}><Download /></IconButton>
 }

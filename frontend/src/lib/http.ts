@@ -1,4 +1,5 @@
 import type { RuleCode } from './validation'
+import { guardWrite } from './write-guard'
 
 const TOKEN_KEY = 'orbit:token'
 
@@ -69,6 +70,7 @@ async function fail(response: Response): Promise<never> {
 }
 
 export async function http<T>(method: string, path: string, body?: unknown): Promise<T> {
+  await guardWrite(method, path)
   const response = await send(method, path, body)
   if (!response.ok) return fail(response)
   if (response.status === 204) return undefined as T

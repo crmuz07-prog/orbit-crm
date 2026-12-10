@@ -11,9 +11,9 @@ import { useCustomFields } from '@/features/fields/useFields'
 import { useCurrentPipeline } from '@/hooks/usePipelines'
 import { importApi } from '@/lib/api'
 import type { ColumnMap, ImportPreview, ImportResult } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
 import { ColumnRow } from './ColumnRow'
 import { ImportSummary } from './ImportSummary'
+import { notifyError } from '@/lib/notify'
 
 type Picked = { name: string; content: string }
 
@@ -49,14 +49,14 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         const p = await importApi.preview(picked.name, picked.content)
         setPreview(p)
         setColumns(p.columns)
-      } catch (e) { toast.error(errorMessage(e)); reset() }
+      } catch (e) { notifyError(e); reset() }
     },
-    onError: (e) => toast.error(errorMessage(e)),
+    onError: (e) => notifyError(e),
   })
   const run = useMutation({
     mutationFn: () => importApi.run(file!.name, file!.content, pipelineId || pipeline!.id, columns, perContact && !hasCompanyColumn),
     onSuccess: (r) => { setResult(r); toast.success(t('importer.doneTitle')); void qc.invalidateQueries() },
-    onError: (e) => toast.error(errorMessage(e)),
+    onError: (e) => notifyError(e),
   })
   const close = (o: boolean) => { if (!o) reset(); onOpenChange(o) }
 

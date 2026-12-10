@@ -9,7 +9,8 @@ import { Label } from '@/components/ui/label'
 import { useLabels } from '@/hooks/useLabels'
 import { pipelinesApi } from '@/lib/api'
 import type { Stage } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
+import { approveWrites } from '@/lib/write-guard'
 
 const kindOf = (s: Stage) => (s.is_won ? 'won' : s.is_lost ? 'lost' : 'open')
 
@@ -45,7 +46,7 @@ export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChan
       toast.success(t('setup.stageDelete.done'))
       onOpenChange(false)
     },
-    onError: (e) => toast.error(errorMessage(e)),
+    onError: (e) => notifyError(e),
   })
   const kind = t(stage.is_won ? 'settings.wonStage' : 'settings.lostStage').toLocaleLowerCase()
 
@@ -68,7 +69,7 @@ export function StageDeleteDialog({ stage, siblings, dealCount, open, onOpenChan
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
           {!last && (
-            <Button variant="destructive" disabled={remove.isPending || (dealCount > 0 && !target)} onClick={() => remove.mutate()}>
+            <Button variant="destructive" disabled={remove.isPending || (dealCount > 0 && !target)} onClick={() => { approveWrites(); remove.mutate() }}>
               {dealCount ? t('setup.stageDelete.action') : t('common.delete')}
             </Button>
           )}

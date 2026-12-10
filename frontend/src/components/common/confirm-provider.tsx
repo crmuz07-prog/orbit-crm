@@ -1,4 +1,6 @@
-import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { setWriteConfirmer, type WriteKind } from '@/lib/write-guard'
 import { ConfirmDialog } from './confirm-dialog'
 
 export interface ConfirmOptions {
@@ -22,6 +24,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     setOptions(next)
     return new Promise<boolean>((resolve) => { resolver.current = resolve })
   }, [])
+  useWriteConfirmer(confirm)
   const settle = (ok: boolean) => {
     resolver.current(ok)
     setOptions(null)
@@ -33,6 +36,18 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         confirmLabel={options?.confirmLabel} tone={options?.tone} irreversible={options?.irreversible ?? false} onConfirm={() => settle(true)} />
     </ConfirmContext.Provider>
   )
+}
+
+/** Every data change asks through the same dialog (the HTTP client waits for the answer). */
+function useWriteConfirmer(confirm: (options: ConfirmOptions) => Promise<boolean>) {
+  const { t } = useTranslation()
+  useEffect(() => {
+    setWriteConfirmer((kind: WriteKind) => confirm({
+      title: t(`confirm.write.${kind}.title`), description: t('confirm.write.desc'), confirmLabel: t(`confirm.write.${kind}.action`),
+      tone: kind === 'delete' ? 'danger' : 'default', irreversible: kind === 'delete',
+    }))
+    return () => setWriteConfirmer(null)
+  }, [confirm, t])
 }
 
 export function useConfirm() {

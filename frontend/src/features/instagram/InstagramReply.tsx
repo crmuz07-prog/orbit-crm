@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { instagramApi } from '@/lib/api'
-import { errorMessage } from '@/lib/utils'
 import { IconButton } from '@/components/common/icon-button'
+import { notifyError } from '@/lib/notify'
 
 /** Reply box shown on records of people who came from Instagram; sends through Meta inside the 24-hour window. */
 export function InstagramReply({ contactId }: { contactId: string }) {
@@ -20,7 +20,7 @@ export function InstagramReply({ contactId }: { contactId: string }) {
       toast.success(t('igReply.sent'))
       return qc.invalidateQueries({ queryKey: ['activities'] })
     },
-    onError: (e) => toast.error(errorMessage(e)),
+    onError: (e) => notifyError(e),
   })
   const submit = (e: FormEvent) => {
     e.preventDefault()

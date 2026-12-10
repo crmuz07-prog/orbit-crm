@@ -40,6 +40,7 @@ export const core: Locale<typeof en> = {
     },
   },
   confirm: {
+    write: { create: { title: 'Сохранить?', action: 'Сохранить' }, update: { title: 'Сохранить изменения?', action: 'Сохранить' }, delete: { title: 'Удалить?', action: 'Удалить' }, desc: 'Данные в CRM изменятся.' },
     member: { accessRole: 'роль доступа', team: 'команда продаж', title: '{{name}}: {{what}} → {{value}}?', desc: 'Что пользователь видит и может делать, изменится сразу.', action: 'Изменить' },
     signOut: { title: 'Выйти из системы?', desc: 'Чтобы вернуться, понадобятся email и пароль.', action: 'Выйти' },
     won: { title: 'Отметить «{{name}}» как выигранную?', desc: 'Сделка перейдёт в этап «{{stage}}» и будет учтена как продажа в отчётах.', action: 'Выиграна' },

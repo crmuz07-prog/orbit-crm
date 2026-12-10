@@ -40,6 +40,7 @@ export const core: Locale<typeof en> = {
     },
   },
   confirm: {
+    write: { create: { title: 'Saqlansinmi?', action: 'Saqlash' }, update: { title: 'Oʻzgarishlar saqlansinmi?', action: 'Saqlash' }, delete: { title: 'Oʻchirilsinmi?', action: 'Oʻchirish' }, desc: 'CRMʼdagi maʼlumotlar oʻzgaradi.' },
     member: { accessRole: 'kirish roli', team: 'savdo jamoasi', title: '{{name}}: {{what}} → {{value}}?', desc: 'Nimalarni koʻra olishi va qila olishi darhol oʻzgaradi.', action: 'Oʻzgartirish' },
     signOut: { title: 'Tizimdan chiqasizmi?', desc: 'Qaytish uchun email va parolingiz kerak boʻladi.', action: 'Chiqish' },
     won: { title: '«{{name}}» yutildi deb belgilansinmi?', desc: 'Bitim «{{stage}}» bosqichiga oʻtadi va hisobotlarda sotuv sifatida hisoblanadi.', action: 'Yutildi' },

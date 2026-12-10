@@ -11,8 +11,8 @@ import { ImportDialog } from '@/features/import/ImportDialog'
 import { useCrm } from '@/hooks/useData'
 import { api } from '@/lib/api'
 import type { TableName } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
 import { useConfirm } from '@/components/common/confirm-provider'
+import { notifyError } from '@/lib/notify'
 
 const EXPORTS = ['deals', 'contacts', 'companies'] as const satisfies readonly TableName[]
 
@@ -49,7 +49,7 @@ export function DataCard() {
       await qc.invalidateQueries()
       toast.success(success)
     } catch (e) {
-      toast.error(errorMessage(e))
+      notifyError(e)
     } finally {
       setBusy(false)
     }

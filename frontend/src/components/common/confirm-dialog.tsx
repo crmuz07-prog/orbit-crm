@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { approveWrites } from '@/lib/write-guard'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@/components/ui/alert-dialog'
 
 interface ConfirmDialogProps {
@@ -27,7 +28,7 @@ export function ConfirmDialog({ open, onOpenChange, title, description, confirmL
         </div>
         <div className="flex justify-end gap-2">
           <AlertDialogCancel>{cancelLabel ?? t('common.cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} variant={tone === 'default' ? 'default' : 'destructive'}>{confirmLabel ?? t('common.delete')}</AlertDialogAction>
+          <AlertDialogAction onClick={() => { approveWrites(); onConfirm() }} variant={tone === 'default' ? 'default' : 'destructive'}>{confirmLabel ?? t('common.delete')}</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>

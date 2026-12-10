@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { instagramApi } from '@/lib/api'
 import type { InstagramPatch, InstagramSettings, SimulateKind } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 const KEY = ['instagram']
 // A simulated lead creates a contact, a deal and messages, and changes the analytics.
@@ -13,7 +13,7 @@ export function useInstagramSettings() {
   const { t } = useTranslation()
   const qc = useQueryClient()
   const store = (data: InstagramSettings) => qc.setQueryData(KEY, data)
-  const fail = (e: unknown) => toast.error(errorMessage(e))
+  const fail = notifyError
   return {
     settings: useQuery({ queryKey: KEY, queryFn: instagramApi.settings }).data,
     update: useMutation({ mutationFn: (patch: InstagramPatch) => instagramApi.update(patch), onSuccess: (d) => { store(d); toast.success(t('igSettings.saved')) }, onError: fail }),

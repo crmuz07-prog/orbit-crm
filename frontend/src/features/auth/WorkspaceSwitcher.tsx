@@ -8,7 +8,8 @@ import { CompanyLogo } from '@/components/common/avatars'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip } from '@/components/ui/tooltip'
 import { authApi } from '@/lib/api'
-import { cn, errorMessage } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 /** Slack / Linear-style switcher between the workspaces a user belongs to. */
 export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
@@ -25,7 +26,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
       navigate('/')
       toast.success(t('account.switched', { workspace: name }))
     } catch (e) {
-      toast.error(errorMessage(e))
+      notifyError(e)
     }
   }
 

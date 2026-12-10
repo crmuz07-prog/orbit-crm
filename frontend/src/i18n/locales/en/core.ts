@@ -37,6 +37,7 @@ export const core = {
     },
   },
   confirm: {
+    write: { create: { title: 'Save?', action: 'Save' }, update: { title: 'Save the changes?', action: 'Save' }, delete: { title: 'Delete?', action: 'Delete' }, desc: 'The data in the CRM will change.' },
     member: { accessRole: 'access role', team: 'sales team', title: '{{name}}: {{what}} → {{value}}?', desc: 'What they can see and do changes right away.', action: 'Change' },
     signOut: { title: 'Sign out?', desc: 'You will need your email and password to come back.', action: 'Sign out' },
     won: { title: 'Mark “{{name}}” as won?', desc: 'The deal moves to “{{stage}}” and counts as a sale in reports.', action: 'Mark won' },

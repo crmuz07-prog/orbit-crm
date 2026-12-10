@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/059-superadmin-delete-company.md](docs/prompts/059-superadmin-delete-company.md)
+Latest: [docs/prompts/060-confirm-every-change.md](docs/prompts/060-confirm-every-change.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -64,3 +64,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [057 — Instagram: connect in one click ("Connect with Facebook")](docs/prompts/057-instagram-one-click-connect.md)
 - [058 — Superadmin: clear a company's records](docs/prompts/058-superadmin-clear-company-records.md)
 - [059 — Superadmin: delete a company completely](docs/prompts/059-superadmin-delete-company.md)
+- [060 — Confirm every change](docs/prompts/060-confirm-every-change.md)

@@ -12,7 +12,7 @@ import { TABLE_MODULE, useAccess } from '@/hooks/useAccess'
 import { api } from '@/lib/api'
 import { useLabels } from '@/hooks/useLabels'
 import type { Stage, TableName } from '@/lib/types'
-import { errorMessage } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 interface Props {
   table: Extract<TableName, 'contacts' | 'companies' | 'deals'>
@@ -44,7 +44,7 @@ export function BulkBar({ table, selected, onClear, stages }: Props) {
       toast.success(done)
       onClear()
     } catch (e) {
-      toast.error(errorMessage(e))
+      notifyError(e)
     } finally {
       setBusy(false)
       void qc.invalidateQueries()

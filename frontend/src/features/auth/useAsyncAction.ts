@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { toast } from 'sonner'
-import { errorMessage } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 /**
  * Busy flag + error toast around async actions — shared by every auth form.
@@ -16,7 +15,7 @@ export function useAsyncAction(onFieldError?: (error: unknown) => boolean) {
       await action()
       return true
     } catch (e) {
-      if (!onFieldError?.(e)) toast.error(errorMessage(e))
+      if (!onFieldError?.(e)) notifyError(e)
       return false
     } finally {
       setBusy(false)

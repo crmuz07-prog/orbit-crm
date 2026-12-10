@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient, type QueryKey } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { errorMessage } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 /** A mutation that refetches the given queries and confirms (or reports the error) with a toast. */
 export function useToastMutation<A, R>(fn: (arg: A) => Promise<R>, success: string, invalidate: QueryKey[]) {
@@ -11,6 +11,6 @@ export function useToastMutation<A, R>(fn: (arg: A) => Promise<R>, success: stri
       toast.success(success)
       return Promise.all(invalidate.map((queryKey) => qc.invalidateQueries({ queryKey })))
     },
-    onError: (e) => toast.error(errorMessage(e)),
+    onError: (e) => notifyError(e),
   })
 }

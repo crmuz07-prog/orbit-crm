@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
 import { api, type Draft } from '@/lib/api'
 import type { Dashboard, TableMap, TableName } from '@/lib/types'
-import { byId, errorMessage } from '@/lib/utils'
+import { byId } from '@/lib/utils'
 import { TABLE_MODULE, useAccess } from './useAccess'
+import { notifyError } from '@/lib/notify'
 
 const DASHBOARD = ['dashboard'] as const
 
@@ -17,7 +17,6 @@ const HISTORY = [['events'], ['stage-times']]
 const refresh = (qc: QueryClient, table: TableName) =>
   Promise.all([[table], [...DASHBOARD], ...HISTORY, ...(DEPENDENTS[table] ?? [])].map((queryKey) => qc.invalidateQueries({ queryKey })))
 
-const notifyError = (e: unknown) => toast.error(errorMessage(e))
 
 /**
  * Fields added to the dashboard later get defaults: a copy restored from the offline cache (or an API one deploy

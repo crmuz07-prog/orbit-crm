@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PhoneCall, PhoneOff } from 'lucide-react'
-import { toast } from 'sonner'
 import { SelectField, TextField } from '@/components/common/form-fields'
 import { Button } from '@/components/ui/button'
 import { DirectionPicker } from '@/features/calls/CallPickers'
@@ -9,7 +8,8 @@ import { Section } from '@/features/calls/CallNotesFields'
 import { useCrm } from '@/hooks/useData'
 import { telephonyApi } from '@/lib/api'
 import type { CallDirection, ProviderStatus } from '@/lib/types'
-import { errorMessage, fullName } from '@/lib/utils'
+import { fullName } from '@/lib/utils'
+import { notifyError } from '@/lib/notify'
 
 const STATUSES: { value: ProviderStatus; outcome: 'connected' | 'no_answer' | 'busy' | 'voicemail' | 'wrong_number' }[] = [
   { value: 'answered', outcome: 'connected' },
@@ -32,7 +32,7 @@ export function CallSimulator() {
     try {
       await fn()
     } catch (e) {
-      toast.error(errorMessage(e))
+      notifyError(e)
     }
   }
 
