@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/057-instagram-one-click-connect.md](docs/prompts/057-instagram-one-click-connect.md)
+Latest: [docs/prompts/058-superadmin-clear-company-records.md](docs/prompts/058-superadmin-clear-company-records.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -62,3 +62,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [055 — One Clients section](docs/prompts/055-one-clients-section.md)
 - [056 — Meta-ready legal pages, contact deletion erases channel data, product named "CRM"](docs/prompts/056-meta-legal-pages-and-crm-name.md)
 - [057 — Instagram: connect in one click ("Connect with Facebook")](docs/prompts/057-instagram-one-click-connect.md)
+- [058 — Superadmin: clear a company's records](docs/prompts/058-superadmin-clear-company-records.md)

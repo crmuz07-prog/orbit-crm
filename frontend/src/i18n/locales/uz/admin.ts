@@ -11,6 +11,12 @@ export const admin: Locale<typeof en> = {
     superadmin: 'Superadmin', activate: 'Faollashtirish', deactivate: 'Faolsizlantirish', makeSuperadmin: 'Superadmin qilish', removeSuperadmin: 'Superadminlikni olish',
     updated: 'Foydalanuvchi yangilandi', addToCompany: 'Kompaniyaga qoʻshish', removeFromCompany: '{{company}} dan chiqarish', membershipAdded: 'Kompaniyaga qoʻshildi',
     membershipRemoved: 'Kompaniyadan chiqarildi', emptyUsers: 'Hozircha foydalanuvchi yoʻq', emptyCompanies: 'Hozircha kompaniya yoʻq', actions: 'Amallar', status: 'Holat',
+    clear: {
+      action: 'Maʼlumotlarni tozalash', title: '{{name}} maʼlumotlarini tozalash', done: 'Kompaniya maʼlumotlari oʻchirildi',
+      deletes: 'Oʻchiriladi', keeps: 'Oʻz holicha qoladi', keepsList: 'kompaniyaning oʻzi, obunasi va toʻlovlari, foydalanuvchilar, parollar va aʼzoliklar, voronka va bosqichlar, maydonlar, yoʻqotish sabablari, rollar, jamoalar va integratsiyalar',
+      contacts: 'Kontaktlar', companies: 'Mijoz kompaniyalar', deals: 'Bitimlar', activities: 'Vazifalar, qoʻngʻiroqlar va izohlar', leads: 'Instagram lidlari', events: 'Tarix yozuvlari',
+      typeName: 'Tasdiqlash uchun kompaniya nomini yozing', nothing: 'Bu kompaniyada maʼlumot yoʻq.',
+    },
   },
   gate: {
     title: 'Oʻz parolingizni oʻrnating', subtitle: 'Administrator sizga vaqtinchalik parol bergan. Davom etish uchun yangi parol tanlang.',

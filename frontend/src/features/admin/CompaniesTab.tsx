@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Building2, CreditCard, Pencil, Plus, Search } from 'lucide-react'
+import { Building2, CreditCard, Eraser, Pencil, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { CompanyLogo } from '@/components/common/avatars'
 import { DataTable, type Column } from '@/components/common/data-table'
@@ -12,11 +12,14 @@ import type { PlatformCompany } from '@/lib/types'
 import { shortDate } from '@/lib/utils'
 import { CompanyBillingDialog } from './billing/CompanyBillingDialog'
 import { CompanyStatusBadge, PaidUntil } from './billing/CompanyStatusBadge'
+import { ClearCompanyDialog } from './ClearCompanyDialog'
 import { CreateCompanyDialog, RenameCompanyDialog } from './CompanyDialogs'
 import type { AdminActions } from './useAdmin'
 import { IconButton } from '@/components/common/icon-button'
 
-function useColumns(onRename: (c: PlatformCompany) => void, onBilling: (c: PlatformCompany) => void): Column<PlatformCompany>[] {
+interface RowActions { onRename: (c: PlatformCompany) => void; onBilling: (c: PlatformCompany) => void; onClear: (c: PlatformCompany) => void }
+
+function useColumns({ onRename, onBilling, onClear }: RowActions): Column<PlatformCompany>[] {
   const { t } = useTranslation()
   return [
     {
@@ -43,6 +46,7 @@ function useColumns(onRename: (c: PlatformCompany) => void, onBilling: (c: Platf
         <div className="flex justify-end gap-0.5">
           <IconButton label={t('billing.manage')} onClick={() => onBilling(c)}><CreditCard /></IconButton>
           <IconButton label={t('admin.rename')} onClick={() => onRename(c)}><Pencil /></IconButton>
+          <IconButton label={t('admin.clear.action')} onClick={() => onClear(c)}><Eraser /></IconButton>
         </div>
       ),
     },
@@ -55,7 +59,8 @@ export function CompaniesTab({ actions }: { actions: AdminActions }) {
   const [creating, setCreating] = useState(false)
   const [renaming, setRenaming] = useState<PlatformCompany | null>(null)
   const [billing, setBilling] = useState<string | null>(null)
-  const columns = useColumns(setRenaming, (c) => setBilling(c.id))
+  const [clearing, setClearing] = useState<PlatformCompany | null>(null)
+  const columns = useColumns({ onRename: setRenaming, onBilling: (c) => setBilling(c.id), onClear: setClearing })
   const companies = (actions.companies.data ?? []).filter((c) => matches(query, c.name, ...c.owners))
 
   return (
@@ -73,6 +78,7 @@ export function CompaniesTab({ actions }: { actions: AdminActions }) {
       </Card>
       <CreateCompanyDialog open={creating} onOpenChange={setCreating} create={actions.createCompany} />
       <RenameCompanyDialog company={renaming} onClose={() => setRenaming(null)} rename={actions.renameCompany} />
+      <ClearCompanyDialog company={clearing} onClose={() => setClearing(null)} clear={actions.clearCompany} />
       <CompanyBillingDialog companyId={billing} onClose={() => setBilling(null)} actions={actions} />
     </>
   )

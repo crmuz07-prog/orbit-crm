@@ -20,6 +20,16 @@ export interface PlatformCompany {
   price_paid: number
 }
 
+/** A company's CRM records by kind: what clearing the company deletes. */
+export interface RecordCounts {
+  contacts: number
+  companies: number
+  deals: number
+  activities: number
+  leads: number
+  events: number
+}
+
 export interface CompanyPatch {
   name?: string
   status?: 'active' | 'blocked'

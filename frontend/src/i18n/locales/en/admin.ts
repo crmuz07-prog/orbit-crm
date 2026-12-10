@@ -8,6 +8,12 @@ export const admin = {
     superadmin: 'Superadmin', activate: 'Activate', deactivate: 'Deactivate', makeSuperadmin: 'Make superadmin', removeSuperadmin: 'Remove superadmin',
     updated: 'User updated', addToCompany: 'Add to company', removeFromCompany: 'Remove from {{company}}', membershipAdded: 'Added to company',
     membershipRemoved: 'Removed from company', emptyUsers: 'No users yet', emptyCompanies: 'No companies yet', actions: 'Actions', status: 'Status',
+    clear: {
+      action: 'Clear records', title: 'Clear the records of {{name}}', done: 'Company records deleted',
+      deletes: 'Will be deleted', keeps: 'Stays as it is', keepsList: 'the company, its subscription and payments, users, passwords and memberships, pipelines and stages, fields, lost reasons, roles, teams and integrations',
+      contacts: 'Contacts', companies: 'Client companies', deals: 'Deals', activities: 'Tasks, calls and notes', leads: 'Instagram leads', events: 'History entries',
+      typeName: 'Type the company name to confirm', nothing: 'This company has no records.',
+    },
   },
   gate: {
     title: 'Set your own password', subtitle: 'Your administrator gave you a temporary password. Choose a new one to continue.',

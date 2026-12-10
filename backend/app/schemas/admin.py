@@ -114,3 +114,18 @@ class LoginAttemptOut(Schema):
     ip: str | None
     success: bool
     created_at: datetime
+
+
+class RecordCounts(Schema):
+    """A company's CRM records, by kind (what clearing the company deletes)."""
+
+    contacts: int
+    companies: int
+    deals: int
+    activities: int
+    leads: int
+    events: int
+
+
+class ClearRecordsIn(Schema):
+    confirm_name: str = Field(min_length=1, max_length=200)

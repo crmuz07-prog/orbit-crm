@@ -2,10 +2,11 @@ from fastapi import APIRouter, status
 
 from app.api.deps import SuperCtx
 from app.schemas.admin import (
-    AdminUserIn, AdminUserOut, AdminUserPatch, CompanyIn, CompanyOut, CompanyPatch, LoginAttemptOut, MembershipIn, PaymentIn, PaymentOut,
+    AdminUserIn, AdminUserOut, AdminUserPatch, ClearRecordsIn, CompanyIn, CompanyOut, CompanyPatch, LoginAttemptOut, MembershipIn, PaymentIn, PaymentOut,
+    RecordCounts,
 )
 from app.schemas.team import SetPasswordIn
-from app.services import admin, login_guard
+from app.services import admin, login_guard, workspace_purge
 
 router = APIRouter(prefix="/admin", tags=["superadmin"])
 
@@ -24,6 +25,17 @@ def create_company(payload: CompanyIn, ctx: SuperCtx) -> CompanyOut:
 def update_company(workspace_id: str, payload: CompanyPatch, ctx: SuperCtx) -> CompanyOut:
     admin.update_company(ctx.db, workspace_id, payload.model_dump(exclude_unset=True))
     return admin.company(ctx.db, workspace_id)
+
+
+@router.get("/companies/{workspace_id}/records", response_model=RecordCounts)
+def company_records(workspace_id: str, ctx: SuperCtx) -> RecordCounts:
+    return workspace_purge.record_counts(ctx.db, workspace_id)
+
+
+@router.post("/companies/{workspace_id}/clear", response_model=RecordCounts)
+def clear_company(workspace_id: str, payload: ClearRecordsIn, ctx: SuperCtx) -> RecordCounts:
+    """Deletes the company's CRM records; the company, its logins, memberships, payments and settings stay."""
+    return workspace_purge.clear_records(ctx.db, workspace_id, payload.confirm_name)
 
 
 @router.get("/companies/{workspace_id}/payments", response_model=list[PaymentOut])

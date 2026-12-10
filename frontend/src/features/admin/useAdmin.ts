@@ -18,6 +18,7 @@ export function useAdmin() {
     createCompany: useToastMutation((v: { name: string; owner: NewLogin }) => adminApi.createCompany(v.name, v.owner), t('admin.companyCreated'), ALL),
     renameCompany: useToastMutation((v: { id: string; name: string }) => adminApi.updateCompany(v.id, { name: v.name }), t('admin.renamed'), ALL),
     updateCompany: useToastMutation((v: { id: string; patch: CompanyPatch }) => adminApi.updateCompany(v.id, v.patch), t('billing.saved'), ALL),
+    clearCompany: useToastMutation((v: { id: string; confirmName: string }) => adminApi.clearCompany(v.id, v.confirmName), t('admin.clear.done'), [...ALL, ['admin', 'records']]),
     recordPayment: useToastMutation((v: { id: string; draft: PaymentDraft }) => adminApi.recordPayment(v.id, v.draft), t('billing.paymentRecorded'), ALL),
     createUser: useToastMutation((v: NewLogin & { workspace_id: string | null; role: Role }) => adminApi.createUser(v), t('admin.userCreated'), ALL),
     updateUser: useToastMutation((v: { id: string; patch: Partial<Pick<AdminUser, 'is_active' | 'is_superadmin'>> }) => adminApi.updateUser(v.id, v.patch), t('admin.updated'), ALL),
