@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/063-client-pipelines.md](docs/prompts/063-client-pipelines.md)
+Latest: [docs/prompts/064-client-pipeline-visibility.md](docs/prompts/064-client-pipeline-visibility.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -68,3 +68,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [061 — Client funnel: manual qualification + automatic stages from deals](docs/prompts/061-client-funnel.md)
 - [062 — Dates default to today, no company domain, no LinkedIn](docs/prompts/062-forms-today-no-domain-linkedin.md)
 - [063 — Client pipelines managed like deal pipelines](docs/prompts/063-client-pipelines.md)
+- [064 — Client pipeline: choose it when adding a client, see it everywhere](docs/prompts/064-client-pipeline-visibility.md)

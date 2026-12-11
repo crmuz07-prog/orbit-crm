@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'New deals and leads land in this pipeline', delete: 'Delete pipeline',
       cantDeleteDefault: 'The default pipeline cannot be deleted — make another one the default first', cantDeleteDeals: 'Move its deals to another pipeline first',
       deals_one: '{{count}} deal', deals_other: '{{count}} deals',
-      cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
+      setUp: 'Set up pipelines', cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
     },
     stage: {
       add: 'Add stage', dragHint: 'Drag ⋮⋮ to change the order', reorder: 'Drag to reorder', edit: 'Edit',

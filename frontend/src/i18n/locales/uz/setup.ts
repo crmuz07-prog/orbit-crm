@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'Yangi bitimlar va lidlar shu voronkaga tushadi', delete: 'Voronkani oʻchirish',
       cantDeleteDefault: 'Asosiy voronkani oʻchirib boʻlmaydi — avval boshqasini asosiy qiling', cantDeleteDeals: 'Avval bitimlarni boshqa voronkaga oʻtkazing',
       deals_one: '{{count}} ta bitim', deals_other: '{{count}} ta bitim',
-      cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
+      setUp: 'Varonkalarni sozlash', cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
     },
     stage: {
       add: 'Bosqich qoʻshish', dragHint: 'Tartibni oʻzgartirish uchun ⋮⋮ belgisidan sudrang', reorder: 'Sudrab tartiblash', edit: 'Tahrirlash',

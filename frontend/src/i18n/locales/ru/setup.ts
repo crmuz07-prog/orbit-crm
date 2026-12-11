@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'Новые сделки и лиды попадают в эту воронку', delete: 'Удалить воронку',
       cantDeleteDefault: 'Основную воронку удалить нельзя — сначала сделайте основной другую', cantDeleteDeals: 'Сначала перенесите сделки в другую воронку',
       deals_one: '{{count}} сделка', deals_few: '{{count}} сделки', deals_many: '{{count}} сделок', deals_other: '{{count}} сделки',
-      cantDeleteClients: 'Сначала перенесите клиентов в другую воронку', clients_one: '{{count}} клиент', clients_few: '{{count}} клиента', clients_many: '{{count}} клиентов', clients_other: '{{count}} клиента',
+      setUp: 'Настроить воронки', cantDeleteClients: 'Сначала перенесите клиентов в другую воронку', clients_one: '{{count}} клиент', clients_few: '{{count}} клиента', clients_many: '{{count}} клиентов', clients_other: '{{count}} клиента',
     },
     stage: {
       add: 'Добавить этап', dragHint: 'Перетащите за ⋮⋮, чтобы изменить порядок', reorder: 'Перетащить', edit: 'Изменить',

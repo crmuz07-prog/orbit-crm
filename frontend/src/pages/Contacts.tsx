@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { KanbanSquare, List, Plus, Users } from 'lucide-react'
+import { KanbanSquare, List, Plus, Settings2, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { IconButton } from '@/components/common/icon-button'
+import { useWorkspaceSession } from '@/auth/AuthProvider'
 import { useTranslation } from 'react-i18next'
 import { SelectBox } from '@/components/common/form-fields'
 import { Page } from '@/components/common/page'
@@ -31,8 +34,10 @@ export default function ContactsPage() {
   const { t } = useTranslation()
   const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '')
   const [companyId, setCompanyId] = useState('')
-  const [view, setView] = usePersistentState('orbit:contacts-view', 'list', VIEWS)
+  const [view, setView] = usePersistentState('orbit:clients-view', 'board', VIEWS)
   const board = useClientBoard()
+  // Pipelines are workspace settings: owners and admins only, like deal pipelines.
+  const canSetUp = useWorkspaceSession().role !== 'member'
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const rollup = useDealRollups('contact_id')
   const filters = usePeopleFilters<Contact>('contact_id', (c) => rollup(c.id).open, companyId ? 1 : 0)
@@ -50,6 +55,9 @@ export default function ContactsPage() {
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <PeopleTabs />
         {view === 'board' && <PipelineSwitcher pipelines={board.pipelines} current={board.pipeline} onChange={board.setPipeline} />}
+        {view === 'board' && canSetUp && (
+          <IconButton label={t('setup.pipe.setUp')} variant="outline" asChild><Link to="/settings?s=clientPipelines"><Settings2 /></Link></IconButton>
+        )}
         <SearchInput value={query} onChange={setQuery} placeholder={t('contacts.search')} />
         <SelectBox value={companyId} onChange={setCompanyId} emptyLabel={t('contacts.allCompanies')} options={companies.map((c) => ({ value: c.id, label: c.name }))} className="w-48" />
         {controls.owner}

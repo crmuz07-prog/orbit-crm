@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useCrm, useUpdateRow } from '@/hooks/useData'
 import { stagesOf, useCurrentPipeline, usePipelines } from '@/hooks/usePipelines'
 import { useClientStageOf } from '@/features/contacts/useClientBoard'
@@ -38,8 +39,11 @@ export function StageEditor({ kind = 'deals' }: { kind?: PipelineKind }) {
     <Card>
       <CardHeader title={t(kind === 'deals' ? 'setup.nav.pipelines' : 'setup.nav.clientPipelines')} description={t(kind === 'deals' ? 'setup.pipe.desc' : 'setup.pipe.clientDesc')}
         action={pipeline && <Button size="sm" onClick={() => setAdding(true)}><Plus /> {t('setup.stage.add')}</Button>} />
+      {/* A cold API can take a while: show where the pipelines will be, never a false "no stages yet". */}
+      {actions.isLoading ? <div className="space-y-2 px-4 py-3" aria-busy="true">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-9 rounded-lg" />)}</div> : <>
       <PipelineTabs pipelines={pipelines} current={pipeline} recordCount={pipelineRecords} onSelect={setPipeline} actions={actions} />
       <StageList kind={kind} open={open} closed={closed} recordCount={recordCount} onReorder={(list) => persistOrder([...list, ...closed])} />
+      </>}
       {adding && pipeline && (
         <StageDialog kind={kind} open onOpenChange={setAdding} pipelineId={pipeline.id} position={open.length}
           onCreated={(created) => persistOrder([...open, created, ...closed])} />

@@ -5,6 +5,7 @@ import { useLabels } from '@/hooks/useLabels'
 import { EMPLOYEE_RANGES, LIFECYCLES } from '@/lib/constants'
 import type { Company, Contact } from '@/lib/types'
 import { money, shortDate } from '@/lib/utils'
+import { useClientStageOf, useClientStageOptions } from '@/features/contacts/useClientBoard'
 import { InlineField } from './InlineField'
 import { OwnerRow } from './OwnerRow'
 import { InfoSection } from './RecordCard'
@@ -43,6 +44,8 @@ export function ContactInfo({ contact }: { contact: Contact }) {
   const { t } = useTranslation()
   const { companies, companyById } = useCrm()
   const { save, readOnly } = useSaveField('contacts')
+  const stageOf = useClientStageOf()
+  const stageOptions = useClientStageOptions()
   const row = (field: 'first_name' | 'last_name' | 'title' | 'email' | 'phone', label: string, kind: 'text' | 'email' | 'tel' = 'text') => (
     <InlineField label={label} raw={contact[field] ?? ''} editor={{ kind }} readOnly={readOnly} toPatch={save(field)} />
   )
@@ -50,6 +53,8 @@ export function ContactInfo({ contact }: { contact: Contact }) {
     <RecordDraftProvider table="contacts" record={contact}>
     <InfoSection title={t('card.main')}>
       <OwnerRow module="contacts" ownerId={contact.owner_id} readOnly={readOnly} toPatch={save('owner_id')} />
+      <InlineField label={t('fields.stage')} raw={stageOf(contact) ?? ''} display={stageOptions.find((o) => o.value === stageOf(contact))?.label}
+        editor={{ kind: 'select', options: stageOptions }} readOnly={readOnly} toPatch={save('stage_id')} />
       {row('phone', t('feedFields.phone'), 'tel')}
       {row('email', t('feedFields.email'), 'email')}
       <InlineField label={t('feedFields.company_id')} raw={contact.company_id ?? ''} display={contact.company_id && companyById.get(contact.company_id)?.name} readOnly={readOnly}

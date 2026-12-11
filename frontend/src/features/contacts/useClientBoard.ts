@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useCrm } from '@/hooks/useData'
+import { useLabels } from '@/hooks/useLabels'
 import { stagesOf, useCurrentPipeline, usePipelines } from '@/hooks/usePipelines'
 import type { Contact } from '@/lib/types'
 
@@ -17,4 +18,14 @@ export function useClientStageOf() {
 export function useClientBoard() {
   const current = useCurrentPipeline('clients')
   return { ...current, stageOf: useClientStageOf() }
+}
+
+/** Every client stage as "Pipeline · Stage", for pickers that span all client pipelines (the contact card). */
+export function useClientStageOptions() {
+  const { stages } = useCrm()
+  const { pipelines } = usePipelines('clients')
+  const labels = useLabels()
+  return useMemo(() => pipelines.flatMap((p) => stagesOf(stages, p.id).map((s) => ({
+    value: s.id, label: pipelines.length > 1 ? `${labels.pipeline(p.name)} · ${labels.stage(s.name)}` : labels.stage(s.name),
+  }))), [pipelines, stages, labels])
 }
