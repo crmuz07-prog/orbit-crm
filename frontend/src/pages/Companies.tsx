@@ -8,7 +8,7 @@ import { matches, SearchInput } from '@/components/common/search-input'
 import { EmptyState, PageLoading } from '@/components/common/states'
 import { Card } from '@/components/ui/card'
 import { ClientBoard } from '@/features/clients/ClientBoard'
-import { CLIENT_VIEWS, ClientViewBar } from '@/features/clients/ClientViewBar'
+import { CLIENT_VIEWS, ClientPipelineBar, ClientViewTabs } from '@/features/clients/ClientViewBar'
 import { useClientBoard } from '@/features/clients/useClientBoard'
 import { CompaniesTable } from '@/features/companies/CompaniesTable'
 import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
@@ -59,12 +59,13 @@ export default function CompaniesPage() {
   return (
     <Page title={t('people.section')} description={t('people.shown', { shown: filtered.length, total: companies.length })} actions={<><ExportButton table="companies" />{newCompany}</>}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
+        {view === 'board' && <ClientPipelineBar board={board} />}
         <PeopleTabs />
         <SearchInput value={query} onChange={setQuery} placeholder={t('companies.search')} />
         <SelectBox value={industry} onChange={setIndustry} emptyLabel={t('companies.allIndustries')} options={industries.map((i) => ({ value: i, label: labels.industry(i) }))} className="w-36" />
         {controls.owner}
         {controls.reset}
-        <ClientViewBar view={view} onView={setView} board={board} />
+        <ClientViewTabs view={view} onView={setView} />
       </div>
       <div className="mb-3">{controls.chips}</div>
       <LoosePeopleHint query={query} />
