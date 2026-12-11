@@ -3,8 +3,10 @@ import { FormLayout, SelectField, TextareaField, TextField, toOptions } from '@/
 import { isNew, OwnerField, useMyId } from '@/features/team/OwnerField'
 import { useEntityForm } from '@/hooks/useEntityForm'
 import { useLabels } from '@/hooks/useLabels'
-import { EMPLOYEE_RANGES, LIFECYCLES } from '@/lib/constants'
-import type { Company, Lifecycle } from '@/lib/types'
+import { ClientStageFields } from '@/features/clients/ClientStageFields'
+import { useClientBoard } from '@/features/clients/useClientBoard'
+import { EMPLOYEE_RANGES } from '@/lib/constants'
+import type { Company } from '@/lib/types'
 import { blankToNull } from '@/lib/utils'
 
 type Props = { initial?: Partial<Company>; onDone: (row?: Company) => void }
@@ -13,6 +15,8 @@ export function CompanyForm({ initial, onDone }: Props) {
   const { t } = useTranslation()
   const labels = useLabels()
   const myId = useMyId()
+  // A new client starts in the first stage of the client pipeline on screen (or the board column it was added from).
+  const board = useClientBoard()
   const { form, set, submit, isEdit, busy } = useEntityForm({
     table: 'companies',
     label: t('entity.company'),
@@ -26,7 +30,7 @@ export function CompanyForm({ initial, onDone }: Props) {
       country: c?.country ?? '',
       city: c?.city ?? '',
       annual_revenue: c?.annual_revenue?.toString() ?? '',
-      lifecycle: c?.lifecycle ?? ('lead' as Lifecycle),
+      stage_id: c?.stage_id ?? (c?.id ? board.stageOf(c) : board.stages[0]?.id) ?? '',
       description: c?.description ?? '',
     }),
     toPayload: (f) => {
@@ -39,7 +43,7 @@ export function CompanyForm({ initial, onDone }: Props) {
         country: blankToNull(f.country),
         city: blankToNull(f.city),
         annual_revenue: f.annual_revenue ? Number(f.annual_revenue) : null,
-        lifecycle: f.lifecycle,
+        stage_id: f.stage_id || null,
         description: blankToNull(f.description),
       }
     },
@@ -48,7 +52,7 @@ export function CompanyForm({ initial, onDone }: Props) {
   return (
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.company')} busy={busy}>
       <TextField wide autoFocus label={t('fields.companyName')} value={form.name} onChange={(v) => set('name', v)} placeholder={t('examples.companyName')} />
-      <SelectField label={t('fields.lifecycle')} value={form.lifecycle} onChange={(v) => set('lifecycle', v as Lifecycle)} options={LIFECYCLES.map((l) => ({ value: l.value, label: t(`enums.lifecycle.${l.value}`) }))} />
+      <ClientStageFields value={form.stage_id} onChange={(v) => set('stage_id', v)} />
       <SelectField label={t('fields.industry')} emptyLabel="—" value={form.industry} onChange={(v) => set('industry', v)} options={labels.industryOptions} />
       <SelectField label={t('fields.employees')} emptyLabel="—" value={form.employees} onChange={(v) => set('employees', v)} options={toOptions(EMPLOYEE_RANGES)} />
       <TextField label={t('fields.country')} value={form.country} onChange={(v) => set('country', v)} placeholder={t('examples.country')} />

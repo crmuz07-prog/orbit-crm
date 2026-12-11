@@ -7,7 +7,7 @@ export const record = {
   },
   board: {
     header_one: '{{count}} deal: {{sum}}', header_other: '{{count}} deals: {{sum}}', quickAdd: 'Quick add', quickTitle: 'Deal name', quickAmount: 'Amount',
-    clients_one: '{{count}} client', clients_other: '{{count}} clients', addClient: 'Add client', quickName: 'Client name', quickPhone: 'Phone',
+    openDeals_one: '{{count}} open deal · {{sum}}', openDeals_other: '{{count}} open deals · {{sum}}', clients_one: '{{count}} client', clients_other: '{{count}} clients', addClient: 'Add client', quickName: 'Client name', quickPhone: 'Phone',
     inStage_one: '{{count}} day in stage', inStage_other: '{{count}} days in stage', report: 'Deal movement report',
   },
   report: {

@@ -6,7 +6,7 @@ import { Card, CardHeader } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useCrm, useUpdateRow } from '@/hooks/useData'
 import { stagesOf, useCurrentPipeline, usePipelines } from '@/hooks/usePipelines'
-import { useClientStageOf } from '@/features/contacts/useClientBoard'
+import { useClientStageOf } from '@/features/clients/useClientBoard'
 import type { PipelineKind, Stage } from '@/lib/types'
 import { PipelineTabs } from './PipelineTabs'
 import { StageDialog } from './StageDialog'
@@ -18,7 +18,7 @@ import { StageList } from './StageList'
  */
 export function StageEditor({ kind = 'deals' }: { kind?: PipelineKind }) {
   const { t } = useTranslation()
-  const { stages, deals, contacts, stageById } = useCrm()
+  const { stages, deals, companies, stageById } = useCrm()
   const { pipeline, pipelines, setPipeline } = useCurrentPipeline(kind)
   const actions = usePipelines(kind)
   const clientStageOf = useClientStageOf()
@@ -27,8 +27,8 @@ export function StageEditor({ kind = 'deals' }: { kind?: PipelineKind }) {
   const ordered = stagesOf(stages, pipeline?.id)
   const open = ordered.filter((s) => !s.is_won && !s.is_lost)
   const closed = ordered.filter((s) => s.is_won || s.is_lost)
-  // Deals on deal pipelines, contacts on client pipelines — the editor counts what lives in each stage.
-  const stageIds = kind === 'deals' ? deals.map((d) => d.stage_id) : contacts.map((c) => clientStageOf(c))
+  // Deals on deal pipelines, client companies on client pipelines — the editor counts what lives in each stage.
+  const stageIds = kind === 'deals' ? deals.map((d) => d.stage_id) : companies.map((c) => clientStageOf(c))
   const recordCount = (s: Stage) => stageIds.filter((id) => id === s.id).length
   const pipelineRecords = (id: string) => stageIds.filter((sid) => sid && stageById.get(sid)?.pipeline_id === id).length
 

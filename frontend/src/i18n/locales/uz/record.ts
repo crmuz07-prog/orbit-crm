@@ -10,7 +10,7 @@ export const record: Locale<typeof en> = {
   },
   board: {
     header_one: '{{count}} ta bitim: {{sum}}', header_other: '{{count}} ta bitim: {{sum}}', quickAdd: 'Tezkor qoʻshish', quickTitle: 'Bitim nomi', quickAmount: 'Summa',
-    clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz', addClient: 'Mijoz qoʻshish', quickName: 'Mijoz ismi', quickPhone: 'Telefon',
+    openDeals_one: '{{count}} ta ochiq bitim · {{sum}}', openDeals_other: '{{count}} ta ochiq bitim · {{sum}}', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz', addClient: 'Mijoz qoʻshish', quickName: 'Mijoz ismi', quickPhone: 'Telefon',
     inStage_one: 'Bosqichda {{count}} kun', inStage_other: 'Bosqichda {{count}} kun', report: 'Bitimlar harakati hisoboti',
   },
   report: {

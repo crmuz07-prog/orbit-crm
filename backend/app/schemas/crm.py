@@ -49,6 +49,7 @@ class CompanyIn(Schema):
     annual_revenue: float | None = Field(default=None, ge=0)
     lifecycle: Lifecycle = "lead"
     description: str | None = None
+    stage_id: str | None = None
 
 
 class ContactIn(Schema):
@@ -59,7 +60,6 @@ class ContactIn(Schema):
     email: str | None = None
     phone: str | None = None
     title: str | None = None
-    stage_id: str | None = None
 
 
 class DealIn(Schema):

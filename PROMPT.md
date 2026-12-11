@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/065-one-pipelines-page.md](docs/prompts/065-one-pipelines-page.md)
+Latest: [docs/prompts/066-client-funnel-on-companies.md](docs/prompts/066-client-funnel-on-companies.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -70,3 +70,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [063 — Client pipelines managed like deal pipelines](docs/prompts/063-client-pipelines.md)
 - [064 — Client pipeline: choose it when adding a client, see it everywhere](docs/prompts/064-client-pipeline-visibility.md)
 - [065 — One "Pipelines and stages" page with a section filter](docs/prompts/065-one-pipelines-page.md)
+- [066 — The client funnel belongs to companies, not contacts](docs/prompts/066-client-funnel-on-companies.md)

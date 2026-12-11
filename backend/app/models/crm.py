@@ -55,6 +55,8 @@ class Company(OwnedMixin, Base):
     city: Mapped[str | None] = mapped_column(String(80))
     annual_revenue: Mapped[float | None]
     lifecycle: Mapped[str] = mapped_column(String(20), default="lead")
+    # Stage on the Clients board (a stage of a `clients` pipeline); empty = first stage of the default client pipeline.
+    stage_id: Mapped[str | None] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="SET NULL"), index=True, nullable=True)
     description: Mapped[str | None] = mapped_column(Text)
 
 
@@ -71,8 +73,6 @@ class Contact(OwnedMixin, Base):
     # Instagram-scoped user id of a person who wrote to the company's account (Meta IGSID), and their handle.
     instagram_id: Mapped[str | None] = mapped_column(String(64), index=True, nullable=True)
     instagram_username: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    # Stage on the Clients board (a stage of a `clients` pipeline); empty = first stage of the default client pipeline.
-    stage_id: Mapped[str | None] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="SET NULL"), index=True, nullable=True)
 
 
 class Deal(OwnedMixin, Base):

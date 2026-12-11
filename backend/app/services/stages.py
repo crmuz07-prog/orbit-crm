@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import BadRequest, Conflict
-from app.models import Contact, Deal, Stage
+from app.models import Company, Deal, Stage
 from app.services import crud, history
 from app.services.rules import apply_deal_stage_rules, ensure_not_last_closed
 
@@ -32,13 +32,13 @@ def _move(db: Session, deal: Deal, source: Stage, target: Stage, actor_id: str) 
 def delete_stage(db: Session, workspace_id: str, stage_id: str, move_to: str | None, actor_id: str) -> None:
     stage = crud.get_row(db, Stage, workspace_id, stage_id)
     ensure_not_last_closed(db, stage)
-    contacts = list(db.scalars(select(Contact).where(Contact.workspace_id == workspace_id, Contact.stage_id == stage.id)))
-    if contacts and not move_to:
+    clients = list(db.scalars(select(Company).where(Company.workspace_id == workspace_id, Company.stage_id == stage.id)))
+    if clients and not move_to:
         raise Conflict("Move the clients out of this stage before deleting it", "stage_has_contacts")
-    if contacts and move_to:
+    if clients and move_to:
         target = _target(db, stage, move_to)
-        for contact in contacts:
-            contact.stage_id = target.id
+        for company in clients:
+            company.stage_id = target.id
     deals = list(db.scalars(select(Deal).where(Deal.workspace_id == workspace_id, Deal.stage_id == stage.id)))
     if deals and not move_to:
         raise Conflict("Move the deals out of this stage before deleting it", "stage_has_deals")

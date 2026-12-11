@@ -31,24 +31,26 @@ def test_stage_kind_is_enforced(client: TestClient, auth: Headers) -> None:
     _, client_stages = _clients(client, auth)
     deal_stage = client.get("/api/stages", headers=auth).json()
     deal_stage = next(s for s in deal_stage if s["pipeline_id"] == client.get("/api/pipelines", headers=auth).json()[0]["id"])
-    contact = client.post("/api/contacts", headers=auth, json={"first_name": "Ali"}).json()
-    assert contact["stage_id"] is None
-    assert client.patch(f"/api/contacts/{contact['id']}", headers=auth, json={"stage_id": client_stages[2]["id"]}).json()["stage_id"] == client_stages[2]["id"]
-    assert client.patch(f"/api/contacts/{contact['id']}", headers=auth, json={"stage_id": deal_stage["id"]}).json()["code"] == "stage_kind"
+    company = client.post("/api/companies", headers=auth, json={"name": "Ali savdo"}).json()
+    assert company["stage_id"] is None
+    assert client.patch(f"/api/companies/{company['id']}", headers=auth, json={"stage_id": client_stages[2]["id"]}).json()["stage_id"] == client_stages[2]["id"]
+    assert client.patch(f"/api/companies/{company['id']}", headers=auth, json={"stage_id": deal_stage["id"]}).json()["code"] == "stage_kind"
+    # People have no funnel of their own.
+    assert "stage_id" not in client.post("/api/contacts", headers=auth, json={"first_name": "Ali"}).json()
     bad_deal = client.post("/api/deals", headers=auth, json={"title": "X", "stage_id": client_stages[0]["id"]})
     assert bad_deal.status_code == 400 and bad_deal.json()["code"] == "stage_kind"
 
 
 def test_deleting_a_client_stage_moves_its_clients(client: TestClient, auth: Headers) -> None:
     pipeline, stages = _clients(client, auth)
-    contact = client.post("/api/contacts", headers=auth, json={"first_name": "Ali", "stage_id": stages[1]["id"]}).json()
+    contact = client.post("/api/companies", headers=auth, json={"name": "Ali savdo", "stage_id": stages[1]["id"]}).json()
     assert client.delete(f"/api/pipelines/stages/{stages[1]['id']}", headers=auth).json()["code"] == "stage_has_contacts"
     assert client.delete(f"/api/pipelines/stages/{stages[1]['id']}?move_to={stages[3]['id']}", headers=auth).status_code == 204
-    assert client.get(f"/api/contacts/{contact['id']}", headers=auth).json()["stage_id"] == stages[3]["id"]
+    assert client.get(f"/api/companies/{contact['id']}", headers=auth).json()["stage_id"] == stages[3]["id"]
 
     other = client.post("/api/pipelines", headers=auth, json={"name": "Retail", "kind": "clients"}).json()
     _, other_stages = (other, [s for s in client.get("/api/stages", headers=auth).json() if s["pipeline_id"] == other["id"]])
-    client.patch(f"/api/contacts/{contact['id']}", headers=auth, json={"stage_id": other_stages[0]["id"]})
+    client.patch(f"/api/companies/{contact['id']}", headers=auth, json={"stage_id": other_stages[0]["id"]})
     assert client.delete(f"/api/pipelines/{other['id']}", headers=auth).json()["code"] == "pipeline_has_contacts"
     assert client.delete(f"/api/pipelines/{pipeline['id']}", headers=auth).json()["code"] == "default_pipeline"
 
@@ -67,14 +69,18 @@ def test_migration_places_contacts_where_the_funnel_showed_them(tmp_path) -> Non
         for sid, won, lost in (("open", 0, 0), ("won", 1, 0)):
             c.execute(text(f"INSERT INTO pipeline_stages (id, workspace_id, pipeline_id, name, position, probability, is_won, is_lost, color, created_at, updated_at) "
                            f"VALUES ('{sid}', 'w', 'p', '{sid}', 0, 0, {won}, {lost}, 'blue', {stamp}, {stamp})"))
-        for cid, status in (("a", "contacted"), ("b", "new"), ("c", "new"), ("d", "unqualified")):
-            c.execute(text(f"INSERT INTO contacts (id, workspace_id, first_name, last_name, lead_status, created_at, updated_at) VALUES ('{cid}', 'w', '{cid}', '', '{status}', {stamp}, {stamp})"))
+        c.execute(text(f"INSERT INTO companies (id, workspace_id, name, lifecycle, created_at, updated_at) VALUES ('co', 'w', 'Co', 'lead', {stamp}, {stamp})"))
+        for cid, status, company in (("a", "contacted", "co"), ("b", "new", "co"), ("c", "new", None), ("d", "unqualified", None)):
+            c.execute(text(f"INSERT INTO contacts (id, workspace_id, company_id, first_name, last_name, lead_status, created_at, updated_at) "
+                           f"VALUES ('{cid}', 'w', :co, '{cid}', '', '{status}', {stamp}, {stamp})"), {"co": company})
         for did, cid, sid in (("d1", "b", "open"), ("d2", "c", "won"), ("d3", "c", "won")):
             c.execute(text(f"INSERT INTO deals (id, workspace_id, title, contact_id, stage_id, amount, currency, priority, custom, created_at, updated_at) "
                            f"VALUES ('{did}', 'w', 'T', '{cid}', '{sid}', 0, 'UZS', 'medium', '{{}}', {stamp}, {stamp})"))
+    # 0013 places people as 061 showed them (a Contacted, b Opportunity); 0014 gives the company the most advanced one.
     migrate(engine)
     with engine.connect() as c:
-        rows = dict(c.execute(text("SELECT c.id, s.name FROM contacts c JOIN pipeline_stages s ON s.id = c.stage_id")).fetchall())
+        stage = c.execute(text("SELECT s.name FROM companies co JOIN pipeline_stages s ON s.id = co.stage_id")).scalar()
         kinds = dict(c.execute(text("SELECT name, kind FROM pipelines")).fetchall())
-    assert rows == {"a": "Contacted", "b": "Opportunity", "c": "Repeat customer", "d": "Not a fit"}
+        contact_columns = {row[1] for row in c.execute(text("PRAGMA table_info(contacts)"))}
+    assert stage == "Opportunity" and "stage_id" not in contact_columns
     assert kinds == {"Sales": "deals", "Clients": "clients"}

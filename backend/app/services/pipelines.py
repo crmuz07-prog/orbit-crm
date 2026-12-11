@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
 from app.core.errors import Conflict, NotFound
-from app.models import Contact, Deal, Pipeline, RecordEvent, Stage
+from app.models import Company, Deal, Pipeline, RecordEvent, Stage
 from app.schemas.pipelines import StageMovementOut
 from app.services.history import stage_segments
 from app.services.onboarding import client_pipeline, client_stages, default_stages
@@ -65,8 +65,8 @@ def delete(db: Session, workspace_id: str, pipeline_id: str) -> None:
     deals = db.scalar(select(func.count()).select_from(Deal).join(Stage, Stage.id == Deal.stage_id).where(Stage.pipeline_id == pipeline.id))
     if deals:
         raise Conflict("Move the deals out of this pipeline before deleting it", "pipeline_has_deals")
-    contacts = db.scalar(select(func.count()).select_from(Contact).join(Stage, Stage.id == Contact.stage_id).where(Stage.pipeline_id == pipeline.id))
-    if contacts:
+    clients = db.scalar(select(func.count()).select_from(Company).join(Stage, Stage.id == Company.stage_id).where(Stage.pipeline_id == pipeline.id))
+    if clients:
         raise Conflict("Move the clients out of this pipeline before deleting it", "pipeline_has_contacts")
     db.delete(pipeline)
     db.commit()

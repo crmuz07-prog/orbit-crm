@@ -10,9 +10,10 @@ const LAST_TAB = 'orbit:people-tab'
 /** The Clients tab opened last, so the sidebar's "Clients" returns to it. */
 export function lastPeopleTab(): '/contacts' | '/companies' {
   try {
-    return localStorage.getItem(LAST_TAB) === '/companies' ? '/companies' : '/contacts'
+    // Companies are the clients (they carry the funnel), so the section opens there unless people were opened last.
+    return localStorage.getItem(LAST_TAB) === '/contacts' ? '/contacts' : '/companies'
   } catch {
-    return '/contacts'
+    return '/companies'
   }
 }
 

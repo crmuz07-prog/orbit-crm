@@ -11,10 +11,7 @@ import { useOwnerColumn } from '@/features/team/OwnerField'
 import { useCrm } from '@/hooks/useData'
 import { useLastActivity, type NextTask } from '@/hooks/useNextTasks'
 import type { Contact } from '@/lib/types'
-import { useLabels } from '@/hooks/useLabels'
-import { STAGE_COLORS } from '@/lib/constants'
-import { cn, fullName, shortDate } from '@/lib/utils'
-import { useClientStageOf } from './useClientBoard'
+import { fullName, shortDate } from '@/lib/utils'
 
 interface Props {
   contacts: Contact[]
@@ -25,11 +22,8 @@ interface Props {
 
 function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTask'>): Column<Contact>[] {
   const owner = useOwnerColumn<Contact>()
-  const { companyById, stageById } = useCrm()
+  const { companyById } = useCrm()
   const last = useLastActivity('contact_id')
-  const stageOf = useClientStageOf()
-  const labels = useLabels()
-  const stage = (c: Contact) => { const id = stageOf(c); return id ? stageById.get(id) : undefined }
   const { t } = useTranslation()
   const company = (c: Contact) => (c.company_id ? companyById.get(c.company_id) : undefined)
   return [
@@ -44,10 +38,6 @@ function useContactColumns({ rollup, nextTask }: Pick<Props, 'rollup' | 'nextTas
           </div>
         </div>
       ),
-    },
-    {
-      key: 'stage', header: t('contacts.funnel.colStage'), sortValue: (c) => stage(c)?.position ?? 999,
-      cell: (c) => { const s = stage(c); return s ? <span className="inline-flex items-center gap-1.5"><span className={cn('size-2 shrink-0 rounded-full', STAGE_COLORS[s.color].dot)} />{labels.stage(s.name)}</span> : '—' },
     },
     { key: 'phone', header: t('contacts.colPhone'), sortValue: (c) => c.phone ?? '', cell: (c) => <PhoneCell phone={c.phone} links={{ contact_id: c.id, ...(c.company_id ? { company_id: c.company_id } : {}) }} /> },
     { key: 'email', header: t('fields.email'), sortValue: (c) => c.email ?? '', cell: (c) => <EmailCell email={c.email} /> },

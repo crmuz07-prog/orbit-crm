@@ -41,6 +41,8 @@ export interface Company extends Row, Owned {
   annual_revenue: number | null
   lifecycle: Lifecycle
   description: string | null
+  /** Stage on the Clients board; null = the first stage of the default client pipeline. */
+  stage_id: string | null
 }
 
 export interface Contact extends Row, Owned {
@@ -53,8 +55,6 @@ export interface Contact extends Row, Owned {
   /** Set when the person wrote to the company's Instagram (read-only). */
   instagram_id?: string | null
   instagram_username?: string | null
-  /** Stage on the Clients board; null = the first stage of the default client pipeline. */
-  stage_id: string | null
 }
 
 export interface Deal extends Row, Owned {

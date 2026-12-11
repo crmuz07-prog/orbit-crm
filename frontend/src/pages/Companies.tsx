@@ -7,6 +7,9 @@ import { CreateButton, ExportButton } from '@/components/common/record-actions'
 import { matches, SearchInput } from '@/components/common/search-input'
 import { EmptyState, PageLoading } from '@/components/common/states'
 import { Card } from '@/components/ui/card'
+import { ClientBoard } from '@/features/clients/ClientBoard'
+import { CLIENT_VIEWS, ClientViewBar } from '@/features/clients/ClientViewBar'
+import { useClientBoard } from '@/features/clients/useClientBoard'
 import { CompaniesTable } from '@/features/companies/CompaniesTable'
 import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
 import { BulkBar } from '@/features/people/BulkBar'
@@ -15,8 +18,8 @@ import { PeopleTabs } from '@/features/people/PeopleTabs'
 import { useDealRollups } from '@/features/people/useDealRollups'
 import { usePeopleFilters } from '@/features/people/usePeopleFilters'
 import { useCrm } from '@/hooks/useData'
+import { usePersistentState } from '@/hooks/usePersistentState'
 import { useLabels } from '@/hooks/useLabels'
-import { LIFECYCLES } from '@/lib/constants'
 import type { Company, Contact } from '@/lib/types'
 import { fullName } from '@/lib/utils'
 
@@ -26,11 +29,13 @@ export default function CompaniesPage() {
   const { t } = useTranslation()
   const labels = useLabels()
   const [query, setQuery] = useState('')
-  const [lifecycle, setLifecycle] = useState('')
   const [industry, setIndustry] = useState('')
   const [selected, setSelected] = useState<Set<string>>(new Set())
+  // Clients open on the funnel (like Deals); the choice is remembered per browser.
+  const [view, setView] = usePersistentState('orbit:clients-view', 'board', CLIENT_VIEWS)
+  const board = useClientBoard()
   const rollup = useDealRollups('company_id')
-  const filters = usePeopleFilters<Company>('company_id', (c) => rollup(c.id).open, lifecycle || industry ? 1 : 0)
+  const filters = usePeopleFilters<Company>('company_id', (c) => rollup(c.id).open, industry ? 1 : 0)
 
   const people = useMemo(() => {
     const map = new Map<string, Contact[]>()
@@ -43,10 +48,10 @@ export default function CompaniesPage() {
   const industries = [...new Set(companies.map((c) => c.industry).filter((i): i is string => !!i))].sort()
   // Search and the company filters first; the chips count within that, then narrow it.
   const searched = companies.filter(
-    (c) => (!lifecycle || c.lifecycle === lifecycle) && (!industry || c.industry === industry) && (matches(query, c.name, c.domain, c.city, c.country) || !!matchedPerson(c)),
+    (c) => (!industry || c.industry === industry) && (matches(query, c.name, c.domain, c.city, c.country) || !!matchedPerson(c)),
   )
   const filtered = searched.filter(filters.apply)
-  const controls = filters.controls(searched, () => { setLifecycle(''); setIndustry('') })
+  const controls = filters.controls(searched, () => setIndustry(''))
   const newCompany = <CreateButton module="companies" onClick={() => openModal({ kind: 'company' })}><Plus /> {t('companies.newCompany')}</CreateButton>
 
   if (isLoading) return <PageLoading title={t('companies.title')} />
@@ -56,17 +61,17 @@ export default function CompaniesPage() {
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <PeopleTabs />
         <SearchInput value={query} onChange={setQuery} placeholder={t('companies.search')} />
-        <SelectBox value={lifecycle} onChange={setLifecycle} emptyLabel={t('companies.allLifecycle')} options={LIFECYCLES.map((l) => ({ value: l.value, label: t(`enums.lifecycle.${l.value}`) }))} className="w-36" />
         <SelectBox value={industry} onChange={setIndustry} emptyLabel={t('companies.allIndustries')} options={industries.map((i) => ({ value: i, label: labels.industry(i) }))} className="w-36" />
         {controls.owner}
         {controls.reset}
+        <ClientViewBar view={view} onView={setView} board={board} />
       </div>
       <div className="mb-3">{controls.chips}</div>
       <LoosePeopleHint query={query} />
-      <BulkBar table="companies" selected={selected} onClear={() => setSelected(new Set())} />
+      {view === 'list' && <BulkBar table="companies" selected={selected} onClear={() => setSelected(new Set())} />}
       {companies.length === 0 ? (
         <Card><EmptyState icon={Building2} title={t('companies.empty')} description={t('companies.emptyDesc')} action={newCompany} /></Card>
-      ) : <CompaniesTable companies={filtered} matchedPerson={matchedPerson} rollup={rollup} nextTask={filters.nextTask} selection={{ selected, onChange: setSelected }} />}
+      ) : view === 'board' ? <ClientBoard companies={filtered} stages={board.stages} stageOf={board.stageOf} /> : <CompaniesTable companies={filtered} matchedPerson={matchedPerson} rollup={rollup} nextTask={filters.nextTask} selection={{ selected, onChange: setSelected }} />}
     </Page>
   )
 }

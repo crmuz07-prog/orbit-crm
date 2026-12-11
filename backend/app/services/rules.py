@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
 from app.core.errors import BadRequest, Conflict
-from app.models import Contact, Deal, Pipeline, Stage
+from app.models import Company, Deal, Pipeline, Stage
 from app.services.crud import count_rows
 from app.services.custom_fields import clean_custom
 
@@ -28,7 +28,7 @@ def apply_deal_stage_rules(db: Session, deal: Deal, changed: set[str]) -> None:
 
 
 def ensure_stage_kind(db: Session, stage_id: str | None, kind: str) -> None:
-    """Deals live on deal pipelines and contacts on client pipelines — a stage id from the other board is refused."""
+    """Deals live on deal pipelines and client companies on client pipelines — a stage id from the other board is refused."""
     if stage_id is None:
         return
     actual = db.scalar(select(Pipeline.kind).join(Stage, Stage.pipeline_id == Pipeline.id).where(Stage.id == stage_id))
@@ -36,9 +36,9 @@ def ensure_stage_kind(db: Session, stage_id: str | None, kind: str) -> None:
         raise BadRequest("This stage belongs to another kind of pipeline", "stage_kind")
 
 
-def before_contact_save(db: Session, contact: Contact, changed: set[str]) -> None:
+def before_company_save(db: Session, company: Company, changed: set[str]) -> None:
     if "stage_id" in changed:
-        ensure_stage_kind(db, contact.stage_id, "clients")
+        ensure_stage_kind(db, company.stage_id, "clients")
 
 
 def before_deal_save(db: Session, deal: Deal, changed: set[str]) -> None:

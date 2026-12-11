@@ -9,24 +9,29 @@ import type { PipelineKind, Stage } from '@/lib/types'
 
 /**
  * amoCRM "Быстрое добавление" at the top of a board's first column: a deal with a name and an amount, or a client with
- * a name and a phone, straight into that stage.
+ * a name and a phone (the company and its first person), straight into that stage.
  */
 export function QuickAdd({ stage, kind = 'deals' }: { stage: Stage; kind?: PipelineKind }) {
   const { t } = useTranslation()
   const createDeal = useCreateRow('deals')
+  const createCompany = useCreateRow('companies')
   const createContact = useCreateRow('contacts')
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [extra, setExtra] = useState('')
   const deals = kind === 'deals'
-  const busy = createDeal.isPending || createContact.isPending
+  const busy = createDeal.isPending || createCompany.isPending || createContact.isPending
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!title.trim()) return
-    const done = () => { toast.success(t('common.created', { entity: t(deals ? 'entity.deal' : 'entity.contact') })); setTitle(''); setExtra(''); setOpen(false) }
-    if (deals) createDeal.mutate({ title: title.trim(), amount: Number(extra) || 0, stage_id: stage.id }, { onSuccess: done })
-    else createContact.mutate({ first_name: title.trim(), phone: extra.trim() || null, stage_id: stage.id }, { onSuccess: done })
+    const done = () => { toast.success(t('common.created', { entity: t(deals ? 'entity.deal' : 'entity.company') })); setTitle(''); setExtra(''); setOpen(false) }
+    if (deals) return void createDeal.mutate({ title: title.trim(), amount: Number(extra) || 0, stage_id: stage.id }, { onSuccess: done })
+    // A client is a company; a phone given here becomes its first person (the confirmed write covers both).
+    const name = title.trim(), phone = extra.trim()
+    createCompany.mutate({ name, stage_id: stage.id }, {
+      onSuccess: (company) => { if (phone) createContact.mutate({ first_name: name, phone, company_id: company.id }); done() },
+    })
   }
 
   if (!open) {

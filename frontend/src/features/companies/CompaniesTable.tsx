@@ -10,10 +10,11 @@ import type { Rollup } from '@/features/people/useDealRollups'
 import { useOwnerColumn } from '@/features/team/OwnerField'
 import { useLabels } from '@/hooks/useLabels'
 import { useLastActivity, type NextTask } from '@/hooks/useNextTasks'
-import { LIFECYCLES } from '@/lib/constants'
+import { useClientStageOf } from '@/features/clients/useClientBoard'
+import { useCrm } from '@/hooks/useData'
+import { STAGE_COLORS } from '@/lib/constants'
 import type { Company, Contact } from '@/lib/types'
-import { fullName, money } from '@/lib/utils'
-import { LifecycleBadge } from './LifecycleBadge'
+import { cn, fullName, money } from '@/lib/utils'
 
 interface Props {
   companies: Company[]
@@ -29,6 +30,9 @@ function useCompanyColumns({ rollup, nextTask, matchedPerson }: Pick<Props, 'rol
   const last = useLastActivity('company_id')
   const { t } = useTranslation()
   const labels = useLabels()
+  const { stageById } = useCrm()
+  const stageOf = useClientStageOf()
+  const stage = (c: Company) => { const id = stageOf(c); return id ? stageById.get(id) : undefined }
   return [
     {
       key: 'name', header: t('companies.colCompany'), sortValue: (c) => c.name,
@@ -43,7 +47,10 @@ function useCompanyColumns({ rollup, nextTask, matchedPerson }: Pick<Props, 'rol
         </div>
       ),
     },
-    { key: 'lifecycle', header: t('fields.lifecycle'), sortValue: (c) => LIFECYCLES.findIndex((l) => l.value === c.lifecycle), cell: (c) => <LifecycleBadge value={c.lifecycle} /> },
+    {
+      key: 'stage', header: t('contacts.funnel.colStage'), sortValue: (c) => stage(c)?.position ?? 999,
+      cell: (c) => { const s = stage(c); return s ? <span className="inline-flex items-center gap-1.5"><span className={cn('size-2 shrink-0 rounded-full', STAGE_COLORS[s.color].dot)} />{labels.stage(s.name)}</span> : '—' },
+    },
     { key: 'industry', header: t('fields.industry'), sortValue: (c) => c.industry ?? '', cell: (c) => labels.industry(c.industry) || '—' },
     { key: 'contacts', header: t('companies.colContacts'), align: 'right', sortValue: (c) => rollup(c.id).contacts, cell: (c) => rollup(c.id).contacts || '—' },
     { key: 'deals', header: t('companies.colOpen'), align: 'right', sortValue: (c) => rollup(c.id).openAmount, cell: (c) => <DealsCell count={rollup(c.id).open} amount={rollup(c.id).openAmount} /> },
