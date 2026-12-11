@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Personal', team: 'Team', sales: 'Sales', integrations: 'Integrations', data: 'Data' },
     nav: {
       profile: 'Profile', members: 'Users', roles: 'Roles and access', teams: 'Sales teams',
-      clientPipelines: 'Client pipelines', pipelines: 'Pipelines and stages', fields: 'Deal fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', data: 'Import and export',
+      pipelines: 'Pipelines and stages', fields: 'Deal fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', data: 'Import and export',
     },
     hideSections: 'Hide sections', showSections: 'Show sections', navLabel: 'Settings sections',
     profile: { email: 'Login (email)', emailHint: 'You sign in with it — ask an administrator to change it.', passwordHint: 'At least {{min}} characters.' },
@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'New deals and leads land in this pipeline', delete: 'Delete pipeline',
       cantDeleteDefault: 'The default pipeline cannot be deleted — make another one the default first', cantDeleteDeals: 'Move its deals to another pipeline first',
       deals_one: '{{count}} deal', deals_other: '{{count}} deals',
-      setUp: 'Set up pipelines', cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
+      board: 'Section', boards: { deals: 'Deals', clients: 'Clients' }, setUp: 'Set up pipelines', cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
     },
     stage: {
       add: 'Add stage', dragHint: 'Drag ⋮⋮ to change the order', reorder: 'Drag to reorder', edit: 'Edit',

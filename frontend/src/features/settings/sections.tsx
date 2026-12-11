@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import {
-  Ban, Database, Instagram, KanbanSquare, ListChecks, Phone, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
+  Ban, Database, Instagram, ListChecks, Phone, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
 } from 'lucide-react'
 import { AccessRolesCard } from '@/features/access/AccessRolesCard'
 import { SalesTeamsCard } from '@/features/access/SalesTeamsCard'
@@ -12,7 +12,7 @@ import { TeamCard } from '@/features/team/TeamCard'
 import { TelephonyCard } from '@/features/telephony/TelephonyCard'
 import { ProfileSection } from './ProfileSection'
 import { DataCard } from './DataCard'
-import { StageEditor } from './StageEditor'
+import { PipelineSettings } from './PipelineSettings'
 import type { setup } from '@/i18n/locales/en/setup'
 
 export const GROUPS = ['personal', 'team', 'sales', 'integrations', 'data'] as const
@@ -49,8 +49,7 @@ export const SECTIONS: Section[] = [
   { id: 'members', group: 'team', icon: Users, render: (isAdmin) => <Members isAdmin={isAdmin} /> },
   { id: 'roles', group: 'team', icon: ShieldCheck, admin: true, render: () => <Roles /> },
   { id: 'teams', group: 'team', icon: UsersRound, admin: true, render: () => <Teams /> },
-  { id: 'pipelines', group: 'sales', icon: SlidersHorizontal, admin: true, render: () => <StageEditor /> },
-  { id: 'clientPipelines', group: 'sales', icon: KanbanSquare, admin: true, render: () => <StageEditor key="clients" kind="clients" /> },
+  { id: 'pipelines', group: 'sales', icon: SlidersHorizontal, admin: true, render: () => <PipelineSettings /> },
   { id: 'fields', group: 'sales', icon: ListChecks, admin: true, render: () => <CustomFieldsCard /> },
   { id: 'lostReasons', group: 'sales', icon: Ban, admin: true, render: () => <LostReasonsCard /> },
   { id: 'telephony', group: 'integrations', icon: Phone, admin: true, render: () => <TelephonyCard /> },

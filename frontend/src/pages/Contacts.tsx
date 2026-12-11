@@ -56,7 +56,7 @@ export default function ContactsPage() {
         <PeopleTabs />
         {view === 'board' && <PipelineSwitcher pipelines={board.pipelines} current={board.pipeline} onChange={board.setPipeline} />}
         {view === 'board' && canSetUp && (
-          <IconButton label={t('setup.pipe.setUp')} variant="outline" asChild><Link to="/settings?s=clientPipelines"><Settings2 /></Link></IconButton>
+          <IconButton label={t('setup.pipe.setUp')} variant="outline" asChild><Link to="/settings?s=pipelines&board=clients"><Settings2 /></Link></IconButton>
         )}
         <SearchInput value={query} onChange={setQuery} placeholder={t('contacts.search')} />
         <SelectBox value={companyId} onChange={setCompanyId} emptyLabel={t('contacts.allCompanies')} options={companies.map((c) => ({ value: c.id, label: c.name }))} className="w-48" />

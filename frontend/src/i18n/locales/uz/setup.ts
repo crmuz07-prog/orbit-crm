@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Shaxsiy', team: 'Jamoa', sales: 'Savdo', integrations: 'Integratsiyalar', data: 'Maʼlumotlar' },
     nav: {
       profile: 'Profil', members: 'Foydalanuvchilar', roles: 'Rollar va huquqlar', teams: 'Savdo jamoalari',
-      clientPipelines: 'Mijozlar voronkalari', pipelines: 'Voronkalar va bosqichlar', fields: 'Bitim maydonlari', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', data: 'Import va eksport',
+      pipelines: 'Voronkalar va bosqichlar', fields: 'Bitim maydonlari', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', data: 'Import va eksport',
     },
     hideSections: 'Boʻlimlarni yashirish', showSections: 'Boʻlimlarni koʻrsatish', navLabel: 'Sozlamalar boʻlimlari',
     profile: { email: 'Login (email)', emailHint: 'Login bilan tizimga kirasiz — oʻzgartirish uchun administratorga murojaat qiling.', passwordHint: 'Kamida {{min}} ta belgi.' },
@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'Yangi bitimlar va lidlar shu voronkaga tushadi', delete: 'Voronkani oʻchirish',
       cantDeleteDefault: 'Asosiy voronkani oʻchirib boʻlmaydi — avval boshqasini asosiy qiling', cantDeleteDeals: 'Avval bitimlarni boshqa voronkaga oʻtkazing',
       deals_one: '{{count}} ta bitim', deals_other: '{{count}} ta bitim',
-      setUp: 'Varonkalarni sozlash', cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
+      board: 'Boʻlim', boards: { deals: 'Bitimlar', clients: 'Mijozlar' }, setUp: 'Varonkalarni sozlash', cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
     },
     stage: {
       add: 'Bosqich qoʻshish', dragHint: 'Tartibni oʻzgartirish uchun ⋮⋮ belgisidan sudrang', reorder: 'Sudrab tartiblash', edit: 'Tahrirlash',

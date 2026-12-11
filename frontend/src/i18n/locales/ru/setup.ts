@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Личное', team: 'Команда', sales: 'Продажи', integrations: 'Интеграции', data: 'Данные' },
     nav: {
       profile: 'Профиль', members: 'Пользователи', roles: 'Роли и доступ', teams: 'Отделы продаж',
-      clientPipelines: 'Воронки клиентов', pipelines: 'Воронки и этапы', fields: 'Поля сделки', lostReasons: 'Причины отказа', telephony: 'Телефония', instagram: 'Instagram', data: 'Импорт и экспорт',
+      pipelines: 'Воронки и этапы', fields: 'Поля сделки', lostReasons: 'Причины отказа', telephony: 'Телефония', instagram: 'Instagram', data: 'Импорт и экспорт',
     },
     hideSections: 'Скрыть разделы', showSections: 'Показать разделы', navLabel: 'Разделы настроек',
     profile: { email: 'Логин (email)', emailHint: 'По нему вы входите в систему — чтобы изменить, обратитесь к администратору.', passwordHint: 'Не короче {{min}} символов.' },
@@ -17,7 +17,7 @@ export const setup = {
       defaultHint: 'Новые сделки и лиды попадают в эту воронку', delete: 'Удалить воронку',
       cantDeleteDefault: 'Основную воронку удалить нельзя — сначала сделайте основной другую', cantDeleteDeals: 'Сначала перенесите сделки в другую воронку',
       deals_one: '{{count}} сделка', deals_few: '{{count}} сделки', deals_many: '{{count}} сделок', deals_other: '{{count}} сделки',
-      setUp: 'Настроить воронки', cantDeleteClients: 'Сначала перенесите клиентов в другую воронку', clients_one: '{{count}} клиент', clients_few: '{{count}} клиента', clients_many: '{{count}} клиентов', clients_other: '{{count}} клиента',
+      board: 'Раздел', boards: { deals: 'Сделки', clients: 'Клиенты' }, setUp: 'Настроить воронки', cantDeleteClients: 'Сначала перенесите клиентов в другую воронку', clients_one: '{{count}} клиент', clients_few: '{{count}} клиента', clients_many: '{{count}} клиентов', clients_other: '{{count}} клиента',
     },
     stage: {
       add: 'Добавить этап', dragHint: 'Перетащите за ⋮⋮, чтобы изменить порядок', reorder: 'Перетащить', edit: 'Изменить',

@@ -37,7 +37,7 @@ export function StageEditor({ kind = 'deals' }: { kind?: PipelineKind }) {
 
   return (
     <Card>
-      <CardHeader title={t(kind === 'deals' ? 'setup.nav.pipelines' : 'setup.nav.clientPipelines')} description={t(kind === 'deals' ? 'setup.pipe.desc' : 'setup.pipe.clientDesc')}
+      <CardHeader title={t('setup.nav.pipelines')} description={t(kind === 'deals' ? 'setup.pipe.desc' : 'setup.pipe.clientDesc')}
         action={pipeline && <Button size="sm" onClick={() => setAdding(true)}><Plus /> {t('setup.stage.add')}</Button>} />
       {/* A cold API can take a while: show where the pipelines will be, never a false "no stages yet". */}
       {actions.isLoading ? <div className="space-y-2 px-4 py-3" aria-busy="true">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-9 rounded-lg" />)}</div> : <>
