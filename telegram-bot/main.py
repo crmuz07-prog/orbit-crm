@@ -1,7 +1,7 @@
 """Telegram guruhdagi lid xabarlarini o'qib CRM'ga tushiruvchi userbot.
 
 Ishga tushirish:
-    python main.py                 # doimiy tinglash
+    python main.py                 # birinchi marta: avvalgi barcha lidlar, keyin doimiy tinglash
     python main.py --chats         # guruh ID sini topish uchun chatlar ro'yxati
     python main.py --backfill 50   # oxirgi 50 ta xabarni qayta ishlash (takrorlar o'tkazib yuboriladi)
 """
@@ -163,16 +163,18 @@ async def main() -> None:
         msgs = [m async for m in client.iter_messages(chat, limit=args.backfill)]
         for m in reversed(msgs):
             await handle(m)
-    elif (last_id := db.get_last_id(state_key)) is not None:
-        # Bot o'chiq turgan paytda kelgan xabarlarni olish
+    else:
+        # Birinchi ishga tushirishda guruhning butun tarixi (avvaldan bor lidlar), keyin esa bot o'chiq turgan
+        # paytda kelganlari olinadi. CRM bir xabarni ikki marta yaratmaydi, shuning uchun qayta o'qish xavfsiz.
+        last_id = db.get_last_id(state_key)
         count = 0
-        async for m in client.iter_messages(chat, min_id=last_id, reverse=True):
+        async for m in client.iter_messages(chat, min_id=last_id or 0, reverse=True):
             await handle(m)
             count += 1
-        log.info("Bot o'chiq paytida kelgan %s ta xabar tekshirildi", count)
-    else:
-        log.info("Birinchi ishga tushirish: faqat yangi xabarlar olinadi "
-                 "(eski lidlar uchun --from \"DD.MM.YYYY HH:MM\" ishlating)")
+        if last_id is None:
+            log.info("Birinchi ishga tushirish: guruh tarixidagi %s ta xabar tekshirildi", count)
+        else:
+            log.info("Bot o'chiq paytida kelgan %s ta xabar tekshirildi", count)
 
     log.info("Tinglanmoqda: %s (DRY_RUN=%s)", getattr(chat, "title", chat), settings.dry_run)
     try:

@@ -26,9 +26,13 @@ cp .env.example .env   # keyin .env ni to'ldiring
 ## Ishga tushirish
 
 ```bash
-.venv/bin/python main.py                            # tinglash (o'chiq paytda kelganlarni ham oladi)
+.venv/bin/python main.py                            # tinglash
 .venv/bin/python main.py --from "14.12.2026 09:00"  # shu vaqtdan beri kelgan lidlarni CRM'ga tushirish
 .venv/bin/python main.py --backfill 50              # oxirgi 50 ta xabar
 ```
+
+Birinchi ishga tushirishda bot guruhdagi **avvaldan bor barcha lidlarni** CRM'ga qo'shadi, keyin faqat yangilarini oladi
+(o'chiq turgan paytda kelganlari ham qo'shiladi). Qaysi xabargacha o'qilgani `leads.db` da saqlanadi; test (`DRY_RUN=true`)
+va haqiqiy rejim alohida hisoblanadi, shuning uchun test qilingan lidlar ham haqiqiy rejimda qo'shiladi.
 
 `.env`, `*.session`, `leads.db`, `bot.log` git'ga tushmaydi. Testlar: `make bot-test` (loyiha ildizidan).
