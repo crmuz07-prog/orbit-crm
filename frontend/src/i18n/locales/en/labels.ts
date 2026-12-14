@@ -1,7 +1,5 @@
 export const labels = {
   defaults: {
-    stage: { leadIn: 'Lead In', qualified: 'Qualified', discovery: 'Discovery / Demo', proposal: 'Proposal', negotiation: 'Negotiation', won: 'Closed Won', lost: 'Closed Lost', new: 'New', contacted: 'Contacted', interested: 'Interested', opportunity: 'Opportunity', customer: 'Customer', repeat: 'Repeat customer', notFit: 'Not a fit' },
-    pipeline: { sales: 'Sales pipeline', clients: 'Clients' },
     role: { salesRep: 'Sales rep', teamLead: 'Team lead', viewer: 'Viewer' },
   },
   options: {

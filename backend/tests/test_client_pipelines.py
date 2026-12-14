@@ -17,7 +17,7 @@ def test_client_pipelines_are_separate_from_deal_pipelines(client: TestClient, a
     deals = client.get("/api/pipelines", headers=auth).json()
     pipeline, stages = _clients(client, auth)
     assert all(p["kind"] == "deals" for p in deals) and pipeline["kind"] == "clients" and pipeline["is_default"]
-    assert [s["name"] for s in stages][:2] == ["New", "Contacted"] and not any(s["is_won"] or s["is_lost"] for s in stages)
+    assert [s["name"] for s in stages][:2] == ["Yangi", "Bogʻlanildi"] and not any(s["is_won"] or s["is_lost"] for s in stages)
 
     created = client.post("/api/pipelines", headers=auth, json={"name": "Wholesale", "kind": "clients"}).json()
     assert created["kind"] == "clients" and len(client.get("/api/pipelines?kind=clients", headers=auth).json()) == 2
@@ -76,11 +76,12 @@ def test_migration_places_contacts_where_the_funnel_showed_them(tmp_path) -> Non
         for did, cid, sid in (("d1", "b", "open"), ("d2", "c", "won"), ("d3", "c", "won")):
             c.execute(text(f"INSERT INTO deals (id, workspace_id, title, contact_id, stage_id, amount, currency, priority, custom, created_at, updated_at) "
                            f"VALUES ('{did}', 'w', 'T', '{cid}', '{sid}', 0, 'UZS', 'medium', '{{}}', {stamp}, {stamp})"))
-    # 0013 places people as 061 showed them (a Contacted, b Opportunity); 0014 gives the company the most advanced one.
+    # 0013 places people as 061 showed them (a Contacted, b Opportunity); 0014 gives the company the most advanced one;
+    # 0015 stores the built-in names in Uzbek (the team's own "Sales" stays as typed).
     migrate(engine)
     with engine.connect() as c:
         stage = c.execute(text("SELECT s.name FROM companies co JOIN pipeline_stages s ON s.id = co.stage_id")).scalar()
         kinds = dict(c.execute(text("SELECT name, kind FROM pipelines")).fetchall())
         contact_columns = {row[1] for row in c.execute(text("PRAGMA table_info(contacts)"))}
-    assert stage == "Opportunity" and "stage_id" not in contact_columns
-    assert kinds == {"Sales": "deals", "Clients": "clients"}
+    assert stage == "Potentsial" and "stage_id" not in contact_columns
+    assert kinds == {"Sales": "deals", "Mijozlar voronkasi": "clients"}

@@ -1,4 +1,4 @@
-"""Security hardening: stream tickets, headers, production guards, rate limits, CSV escaping, URL schemes, zip bombs."""
+"""Security hardening: stream tickets, headers, production guards, rate limits, CSV escaping, URL schemes, zip bombs, images."""
 
 import io
 import zipfile
@@ -74,3 +74,14 @@ def test_zip_bombs_are_refused_before_parsing() -> None:
         archive.writestr("xl/worksheets/sheet1.xml", b"0" * (90 * 1024 * 1024))
     with pytest.raises(BadRequest):
         ensure_reasonable_zip(out.getvalue())
+
+
+def test_deal_images_are_small_raster_data_urls(client: TestClient, auth: Headers) -> None:
+    stage = client.get("/api/stages", headers=auth).json()[0]["id"]
+    deal = {"title": "Pic", "stage_id": stage}
+    png = "data:image/png;base64,iVBORw0KGgo="
+    created = client.post("/api/deals", headers=auth, json={**deal, "image": png}).json()
+    assert created["image"] == png
+    for bad in ("data:image/svg+xml;base64,PHN2Zz4=", "https://x.example/a.png", "data:image/png;base64," + "A" * 200_000):
+        assert client.patch(f"/api/deals/{created['id']}", headers=auth, json={"image": bad}).status_code == 422
+    assert client.patch(f"/api/deals/{created['id']}", headers=auth, json={"image": None}).json()["image"] is None

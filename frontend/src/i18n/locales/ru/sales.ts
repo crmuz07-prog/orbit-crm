@@ -9,6 +9,7 @@ export const sales: Locale<typeof en> = {
     employees: 'Сотрудники', country: 'Страна', city: 'Город', revenue: 'Годовая выручка (USD)', description: 'Описание',
     firstName: 'Имя *', lastName: 'Фамилия', email: 'Email', phone: 'Телефон', jobTitle: 'Должность',
     noCompany: 'Без компании', noContact: 'Без контакта',
+    companyRequired: 'Компания *', chooseCompany: 'Выберите компанию', image: 'Изображение', addImage: 'Добавить изображение', changeImage: 'Заменить', removeImage: 'Убрать изображение',
   },
   overview: {
     subtitle: 'Что происходит сегодня и на что обратить внимание.',

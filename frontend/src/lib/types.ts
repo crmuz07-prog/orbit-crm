@@ -68,6 +68,8 @@ export interface Deal extends Row, Owned {
   priority: Priority
   source: string | null
   lost_reason: string | null
+  /** Small picture shown on the board card (JPEG data URL). */
+  image: string | null
   closed_at: string | null
   stage_entered_at: string | null
   /** Values of the workspace's custom fields, by field key. */

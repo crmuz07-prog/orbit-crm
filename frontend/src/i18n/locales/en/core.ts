@@ -54,6 +54,7 @@ export const core = {
   validation: {
     rules: { required: 'Fill in this field', email: 'Enter a valid email, e.g. name@company.uz', too_short: 'At least {{min}} characters', too_long: 'At most {{max}} characters', mismatch: 'Passwords do not match', invalid: 'Check this value', wrong_password: 'The current password is incorrect', range: 'Enter a whole number from {{min}} to {{max}}', min_value: 'Enter a whole number, at least {{min}}' },
     dealName: 'Deal name is required', stage: 'Pick a pipeline stage', companyName: 'Company name is required',
+    company: 'Choose the company this person belongs to', image: 'This file could not be read as an image',
     firstName: 'First name is required', email: 'Email looks invalid', subject: 'Subject is required', writeSomething: 'Write something first',
   },
   errors: {

@@ -88,6 +88,8 @@ class Deal(OwnedMixin, Base):
     priority: Mapped[str] = mapped_column(String(10), default="medium")
     source: Mapped[str | None] = mapped_column(String(40))
     lost_reason: Mapped[str | None] = mapped_column(Text)
+    # A small picture (data URL, downsized in the browser) shown on the board card.
+    image: Mapped[str | None] = mapped_column(Text)
     closed_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     stage_entered_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     # Values of the workspace's custom fields, by field key.

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { ImageField } from '@/components/common/image-field'
 import { DateField, FormLayout, SelectField, TextField, toOptions } from '@/components/common/form-fields'
 import { isNew, OwnerField, useMyId } from '@/features/team/OwnerField'
 import { useCrm } from '@/hooks/useData'
@@ -35,6 +36,7 @@ export function DealForm({ initial, onDone }: Props) {
       expected_close_date: d?.expected_close_date ?? (isNew(d) ? todayInput() : ''),
       priority: d?.priority ?? ('medium' as Priority),
       source: d?.source ?? '',
+      image: d?.image ?? '',
     }),
     toPayload: (f) => {
       if (!f.title.trim()) return t('validation.dealName')
@@ -48,6 +50,7 @@ export function DealForm({ initial, onDone }: Props) {
         contact_id: f.contact_id || null,
         expected_close_date: f.expected_close_date || null,
         source: f.source || null,
+        image: f.image || null,
       }
     },
   })
@@ -59,6 +62,7 @@ export function DealForm({ initial, onDone }: Props) {
   return (
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.deal')} busy={busy}>
       <TextField wide autoFocus label={t('fields.dealName')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.dealName')} />
+      <ImageField wide label={t('fields.image')} value={form.image} onChange={(v) => set('image', v)} />
       <TextField label={t('fields.amount')} type="number" min={0} step={100} value={form.amount} onChange={(v) => set('amount', v)} placeholder="50000" />
       <SelectField label={t('fields.currency')} value={form.currency} onChange={(v) => set('currency', v)} options={toOptions(CURRENCIES)} />
       <SelectField

@@ -6,6 +6,7 @@ export const sales = {
     employees: 'Employees', country: 'Country', city: 'City', revenue: 'Annual revenue (USD)', description: 'Description',
     firstName: 'First name *', lastName: 'Last name', email: 'Email', phone: 'Phone', jobTitle: 'Job title',
     noCompany: 'No company', noContact: 'No contact',
+    companyRequired: 'Company *', chooseCompany: 'Choose a company', image: 'Image', addImage: 'Add image', changeImage: 'Change', removeImage: 'Remove image',
   },
   overview: {
     subtitle: 'What is happening today and what needs attention.',

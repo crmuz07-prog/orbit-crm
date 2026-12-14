@@ -25,6 +25,19 @@ def web_url(value: str | None) -> str | None:
 
 WebUrl = Annotated[str | None, AfterValidator(web_url)]
 
+IMAGE_PREFIXES = ("data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,")
+IMAGE_MAX = 200_000
+
+
+def inline_image(value: str | None) -> str | None:
+    """A small picture stored inline (the browser downsizes it first); raster types only — SVG can carry script."""
+    if value and (not value.startswith(IMAGE_PREFIXES) or len(value) > IMAGE_MAX):
+        raise ValueError("Must be a PNG, JPEG or WebP image under 200 KB")
+    return value
+
+
+InlineImage = Annotated[str | None, AfterValidator(inline_image)]
+
 
 class StageIn(Schema):
     pipeline_id: str
@@ -74,6 +87,7 @@ class DealIn(Schema):
     priority: Priority = "medium"
     source: str | None = None
     lost_reason: str | None = None
+    image: InlineImage = None
     custom: dict[str, CustomValue] = Field(default_factory=dict)
 
 

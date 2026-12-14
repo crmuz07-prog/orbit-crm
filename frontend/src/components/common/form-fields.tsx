@@ -97,17 +97,19 @@ interface SelectBoxProps {
   onChange: (value: string) => void
   options: Option[]
   emptyLabel?: string
+  /** Shown while nothing is picked when "nothing" is not a choice (a required select). */
+  placeholder?: string
   className?: string
   /** Name for screen readers when no visible label sits next to it (rows in a table). */
   ariaLabel?: string
 }
 
 /** Select whose empty value is `""`; pass `emptyLabel` to make "nothing selected" a choice. */
-export function SelectBox({ value, onChange, options, emptyLabel, className, ariaLabel }: SelectBoxProps) {
+export function SelectBox({ value, onChange, options, emptyLabel, placeholder, className, ariaLabel }: SelectBoxProps) {
   return (
     <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? '' : v)}>
       <SelectTrigger className={className} aria-label={ariaLabel} title={ariaLabel}>
-        <SelectValue placeholder={emptyLabel ?? '—'} />
+        <SelectValue placeholder={emptyLabel ?? placeholder ?? '—'} />
       </SelectTrigger>
       <SelectContent>
         {emptyLabel && <SelectItem value={NONE}>{emptyLabel}</SelectItem>}

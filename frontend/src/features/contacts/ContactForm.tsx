@@ -30,6 +30,8 @@ export function ContactForm({ initial, onDone }: Props) {
     }),
     toPayload: (f) => {
       if (!f.first_name.trim()) return t('validation.firstName')
+      // People live inside a company: the company, not the person, moves through the client funnel.
+      if (!f.company_id) return t('validation.company')
       if (f.email && !EMAIL.test(f.email)) return t('validation.email')
       return {
         owner_id: f.owner_id || null,
@@ -38,7 +40,7 @@ export function ContactForm({ initial, onDone }: Props) {
         email: blankToNull(f.email),
         phone: blankToNull(f.phone),
         title: blankToNull(f.title),
-        company_id: f.company_id || null,
+        company_id: f.company_id,
       }
     },
   })
@@ -50,7 +52,7 @@ export function ContactForm({ initial, onDone }: Props) {
       <TextField label={t('fields.email')} type="email" value={form.email} onChange={(v) => set('email', v)} placeholder={t('examples.email')} />
       <TextField label={t('fields.phone')} value={form.phone} onChange={(v) => set('phone', v)} />
       <TextField label={t('fields.jobTitle')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.jobTitle')} />
-      <SelectField label={t('fields.company')} emptyLabel={t('fields.noCompany')} value={form.company_id} onChange={(v) => set('company_id', v)} options={companies.map((c) => ({ value: c.id, label: c.name }))} />
+      <SelectField label={t('fields.companyRequired')} placeholder={t('fields.chooseCompany')} value={form.company_id} onChange={(v) => set('company_id', v)} options={companies.map((c) => ({ value: c.id, label: c.name }))} />
       <OwnerField module="contacts" value={form.owner_id} onChange={(v) => set('owner_id', v)} />
     </FormLayout>
   )

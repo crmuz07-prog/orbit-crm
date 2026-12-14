@@ -41,6 +41,18 @@ function CardMeta({ deal }: { deal: Deal }) {
   )
 }
 
+/** The primary contact, unless the name only repeats the deal title or company (leads are often named after them). */
+function ContactTag({ name, repeats }: { name: string; repeats: (string | undefined)[] }) {
+  const same = (other?: string) => other?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase()
+  if (repeats.some(same)) return null
+  return (
+    <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
+      <span className="truncate">{name}</span>
+      <PersonAvatar name={name} size="xs" />
+    </span>
+  )
+}
+
 export function DealCardBody({ deal, overlay }: { deal: Deal; overlay?: boolean }) {
   const { companyById, contactById, stageById } = useCrm()
   const fields = useCustomFields()
@@ -76,13 +88,8 @@ export function DealCardBody({ deal, overlay }: { deal: Deal; overlay?: boolean 
       <div className="mt-2 flex items-center justify-between gap-2">
         {deal.amount > 0 ? <span className="text-[13px] font-semibold tabular-nums">{money(deal.amount, deal.currency)}</span>
           : !closed ? <NextTaskBadge next={nextTask} className="min-w-0" /> : <span />}
-        {contact && (
-          <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
-            {/* Leads are often named after the person; repeating the name adds nothing. */}
-            {fullName(contact) !== deal.title && <span className="truncate">{fullName(contact)}</span>}
-            <PersonAvatar name={fullName(contact)} size="xs" />
-          </span>
-        )}
+        {deal.image ? <img src={deal.image} alt="" className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-foreground/10" />
+          : contact && <ContactTag name={fullName(contact)} repeats={[deal.title, company?.name]} />}
       </div>
       {deal.amount > 0 && !closed && <NextTaskBadge next={nextTask} className="mt-1.5" />}
       <CardMeta deal={deal} />

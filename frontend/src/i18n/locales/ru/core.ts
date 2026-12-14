@@ -57,6 +57,7 @@ export const core: Locale<typeof en> = {
   validation: {
     rules: { required: 'Заполните это поле', email: 'Введите корректный email, например name@company.uz', too_short: 'Минимум {{min}} символов', too_long: 'Максимум {{max}} символов', mismatch: 'Пароли не совпадают', invalid: 'Проверьте значение', wrong_password: 'Неверный текущий пароль', range: 'Введите целое число от {{min}} до {{max}}', min_value: 'Введите целое число не меньше {{min}}' },
     dealName: 'Укажите название сделки', stage: 'Выберите этап воронки', companyName: 'Укажите название компании',
+    company: 'Выберите компанию, к которой относится контакт', image: 'Не удалось прочитать файл как изображение',
     firstName: 'Укажите имя', email: 'Похоже, email указан неверно', subject: 'Укажите тему', writeSomething: 'Сначала напишите что-нибудь',
   },
   errors: {

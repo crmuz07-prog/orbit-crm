@@ -57,6 +57,7 @@ export const core: Locale<typeof en> = {
   validation: {
     rules: { required: 'Bu maydonni toʻldiring', email: 'Toʻgʻri email kiriting, masalan name@kompaniya.uz', too_short: 'Kamida {{min}} ta belgi', too_long: 'Koʻpi bilan {{max}} ta belgi', mismatch: 'Parollar mos kelmadi', invalid: 'Qiymatni tekshiring', wrong_password: 'Joriy parol notoʻgʻri', range: '{{min}} dan {{max}} gacha butun son kiriting', min_value: 'Kamida {{min}} boʻlgan butun son kiriting' },
     dealName: 'Bitim nomi majburiy', stage: 'Pipeline bosqichini tanlang', companyName: 'Kompaniya nomi majburiy',
+    company: 'Kontakt qaysi kompaniyaga tegishli ekanini tanlang', image: 'Bu faylni rasm sifatida oʻqib boʻlmadi',
     firstName: 'Ism majburiy', email: 'Email notoʻgʻri koʻrinadi', subject: 'Mavzu majburiy', writeSomething: 'Avval biror narsa yozing',
   },
   errors: {

@@ -9,6 +9,7 @@ export const sales: Locale<typeof en> = {
     employees: 'Xodimlar', country: 'Mamlakat', city: 'Shahar', revenue: 'Yillik daromad (USD)', description: 'Tavsif',
     firstName: 'Ism *', lastName: 'Familiya', email: 'Email', phone: 'Telefon', jobTitle: 'Lavozim',
     noCompany: 'Kompaniyasiz', noContact: 'Kontaktsiz',
+    companyRequired: 'Kompaniya *', chooseCompany: 'Kompaniyani tanlang', image: 'Rasm', addImage: 'Rasm qoʻshish', changeImage: 'Almashtirish', removeImage: 'Rasmni olib tashlash',
   },
   overview: {
     subtitle: 'Bugun nima boʻlyapti va nimaga eʼtibor berish kerak.',
