@@ -10,6 +10,7 @@ import { useCrm } from '@/hooks/useData'
 import type { Activity } from '@/lib/types'
 import { cn, duration, fullName, timeOf, toDate } from '@/lib/utils'
 import { needsSummary, OutcomeBadge } from './CallDetails'
+import { displayPhone } from '@/lib/phone'
 
 /** Inbound green, outbound blue, a call that did not connect red — readable before reading anything. */
 function DirectionIcon({ call }: { call: Activity }) {
@@ -35,7 +36,7 @@ export function CallRow({ call }: { call: Activity }) {
   const [playing, setPlaying] = useState(false)
   const contact = call.contact_id ? contactById.get(call.contact_id) : undefined
   const deal = call.deal_id ? dealById.get(call.deal_id) : undefined
-  const who = contact ? fullName(contact) : call.phone || t('calls.list.unknown')
+  const who = contact ? fullName(contact) : displayPhone(call.phone) || t('calls.list.unknown')
   const at = toDate(call.due_at ?? call.created_at)
   const note = call.body || call.next_steps
 
@@ -47,7 +48,7 @@ export function CallRow({ call }: { call: Activity }) {
           <span className="flex min-w-0 items-center gap-2">
             <span className="truncate text-sm font-medium">{who}</span>
             {/* Callers the PBX created are named after their number — no need to print it twice. */}
-            {contact && call.phone && call.phone !== who && <span className="hidden truncate text-xs tabular-nums text-muted-foreground sm:inline">{call.phone}</span>}
+            {contact && call.phone && displayPhone(call.phone) !== who && <span className="hidden truncate text-xs tabular-nums text-muted-foreground sm:inline">{displayPhone(call.phone)}</span>}
             {call.auto_logged && <Zap className="size-3 shrink-0 text-violet-500" aria-label={t('telephony.auto')} />}
           </span>
           <span className="block truncate text-xs text-muted-foreground">

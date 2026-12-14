@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from app.core.config import get_settings
+from app.core.phones import normalize_phone
 from app.services.importer.reader import Cell, preview_cell
 
 PLATFORMS = {"ig": "instagram", "fb": "facebook", "an": "audience_network", "msg": "messenger", "wa": "whatsapp"}
@@ -31,12 +32,7 @@ def answer(value: Cell) -> str | None:
 
 
 def phone(value: Cell) -> str | None:
-    raw = text(value).removeprefix("p:").strip()
-    digits = re.sub(r"\D", "", raw)
-    if len(digits) < 7:
-        return None
-    # A bare 9-digit Uzbek number gets its country code, so calls and matching work.
-    return f"+998{digits}" if len(digits) == 9 else ("+" + digits if not raw.startswith("+") else raw)
+    return normalize_phone(text(value).removeprefix("p:"))
 
 
 def when(value: Cell) -> datetime | None:

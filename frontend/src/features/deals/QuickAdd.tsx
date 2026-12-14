@@ -4,7 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { MaskedInput } from '@/components/common/masked-input'
 import { useCreateRow } from '@/hooks/useData'
+import { parseNumberInput } from '@/lib/number-input'
+import { normalizePhone } from '@/lib/phone'
 import type { PipelineKind, Stage } from '@/lib/types'
 
 /**
@@ -26,9 +29,10 @@ export function QuickAdd({ stage, kind = 'deals' }: { stage: Stage; kind?: Pipel
     e.preventDefault()
     if (!title.trim()) return
     const done = () => { toast.success(t('common.created', { entity: t(deals ? 'entity.deal' : 'entity.company') })); setTitle(''); setExtra(''); setOpen(false) }
-    if (deals) return void createDeal.mutate({ title: title.trim(), amount: Number(extra) || 0, stage_id: stage.id }, { onSuccess: done })
+    if (deals) return void createDeal.mutate({ title: title.trim(), amount: parseNumberInput(extra) ?? 0, stage_id: stage.id }, { onSuccess: done })
     // A client is a company; a phone given here becomes its first person (the confirmed write covers both).
-    const name = title.trim(), phone = extra.trim()
+    const name = title.trim(), phone = extra.trim() ? normalizePhone(extra) : null
+    if (extra.trim() && !phone) return void toast.error(t('validation.phone'))
     createCompany.mutate({ name, stage_id: stage.id }, {
       onSuccess: (company) => { if (phone) createContact.mutate({ first_name: name, phone, company_id: company.id }); done() },
     })
@@ -45,8 +49,8 @@ export function QuickAdd({ stage, kind = 'deals' }: { stage: Stage; kind?: Pipel
     <form onSubmit={submit} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)} className="space-y-2 rounded-lg border border-primary/30 p-2">
       <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t(deals ? 'board.quickTitle' : 'board.quickName')} className="h-8" />
       {deals
-        ? <Input type="number" min={0} value={extra} onChange={(e) => setExtra(e.target.value)} placeholder={t('board.quickAmount')} className="h-8" />
-        : <Input type="tel" value={extra} onChange={(e) => setExtra(e.target.value)} placeholder={t('board.quickPhone')} className="h-8" />}
+        ? <MaskedInput mask="number" value={extra} onChange={setExtra} placeholder={t('board.quickAmount')} className="h-8 tabular-nums" />
+        : <MaskedInput mask="phone" value={extra} onChange={setExtra} placeholder={t('board.quickPhone')} className="h-8" />}
       <div className="flex justify-end gap-1.5">
         <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>{t('common.cancel')}</Button>
         <Button type="submit" size="sm" disabled={busy}>{t('common.add')}</Button>

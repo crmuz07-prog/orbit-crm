@@ -6,6 +6,7 @@ import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
 import { CALL_OUTCOMES } from '@/lib/constants'
 import type { Activity, CallOutcome } from '@/lib/types'
 import { duration } from '@/lib/utils'
+import { displayPhone } from '@/lib/phone'
 
 export function OutcomeBadge({ outcome }: { outcome: CallOutcome }) {
   const { t } = useTranslation()
@@ -30,7 +31,7 @@ export function CallDetails({ activity: a, showWrapUp = true }: { activity: Acti
         {a.call_outcome && <OutcomeBadge outcome={a.call_outcome} />}
         {a.call_direction && <span className="inline-flex items-center gap-1"><Direction className="size-3" /> {t(`enums.direction.${a.call_direction}`)}</span>}
         {a.duration_seconds !== null && <span className="inline-flex items-center gap-1 tabular-nums"><Clock className="size-3" /> {duration(a.duration_seconds)}</span>}
-        {a.phone && <span className="tabular-nums">{a.phone}</span>}
+        {a.phone && <span className="tabular-nums">{displayPhone(a.phone)}</span>}
       </div>
       {a.next_steps && (
         <p className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">

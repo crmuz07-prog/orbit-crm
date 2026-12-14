@@ -3,6 +3,7 @@ import { useCrm } from '@/hooks/useData'
 import { useLabels } from '@/hooks/useLabels'
 import { EMPLOYEE_RANGES } from '@/lib/constants'
 import type { Company, Contact } from '@/lib/types'
+import { displayPhone } from '@/lib/phone'
 import { money, shortDate } from '@/lib/utils'
 import { useClientStageOf, useClientStageOptions } from '@/features/clients/useClientBoard'
 import { InlineField } from './InlineField'
@@ -46,7 +47,7 @@ export function ContactInfo({ contact }: { contact: Contact }) {
   const { companies, companyById } = useCrm()
   const { save, readOnly } = useSaveField('contacts')
   const row = (field: 'first_name' | 'last_name' | 'title' | 'email' | 'phone', label: string, kind: 'text' | 'email' | 'tel' = 'text') => (
-    <InlineField label={label} raw={contact[field] ?? ''} editor={{ kind }} readOnly={readOnly} toPatch={save(field)} />
+    <InlineField label={label} raw={contact[field] ?? ''} display={kind === 'tel' ? displayPhone(contact[field]) : undefined} editor={{ kind }} readOnly={readOnly} toPatch={save(field)} />
   )
   return (
     <RecordDraftProvider table="contacts" record={contact}>
@@ -55,7 +56,7 @@ export function ContactInfo({ contact }: { contact: Contact }) {
       {row('phone', t('feedFields.phone'), 'tel')}
       {row('email', t('feedFields.email'), 'email')}
       <InlineField label={t('feedFields.company_id')} raw={contact.company_id ?? ''} display={contact.company_id && companyById.get(contact.company_id)?.name} readOnly={readOnly}
-        editor={{ kind: 'select', options: companies.map((c) => ({ value: c.id, label: c.name })), emptyLabel: '—' }} toPatch={save('company_id')} />
+        editor={{ kind: 'select', options: companies.map((c) => ({ value: c.id, label: c.name })) }} toPatch={save('company_id')} />
       {row('title', t('feedFields.title_job'))}
       {row('first_name', t('feedFields.first_name'))}
       {row('last_name', t('feedFields.last_name'))}

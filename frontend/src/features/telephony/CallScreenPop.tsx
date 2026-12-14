@@ -11,6 +11,7 @@ import { spring } from '@/lib/motion'
 import { cn, duration } from '@/lib/utils'
 import { useCallEvents, type LiveCall } from './CallEventsProvider'
 import { IconButton } from '@/components/common/icon-button'
+import { displayPhone } from '@/lib/phone'
 
 function useElapsed(since?: number) {
   const [now, setNow] = useState(Date.now())
@@ -47,7 +48,7 @@ function CallCard({ live }: { live: LiveCall }) {
   const { t } = useTranslation()
   const { dismiss } = useCallEvents()
   const { call } = live
-  const name = live.contact_name ?? call.phone ?? t('telephony.unknown')
+  const name = live.contact_name ?? (displayPhone(call.phone) || t('telephony.unknown'))
   const Icon = call.call_direction === 'inbound' ? PhoneIncoming : PhoneOutgoing
   const ringing = live.type === 'ringing'
 
@@ -63,7 +64,7 @@ function CallCard({ live }: { live: LiveCall }) {
         <div className="min-w-0 flex-1">
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{call.call_direction === 'inbound' ? t('telephony.incoming') : t('telephony.outgoing')}</p>
           <p className="truncate font-semibold">{name}</p>
-          <p className="truncate text-xs text-muted-foreground">{[live.company_name, live.deal_title].filter(Boolean).join(' · ') || call.phone}</p>
+          <p className="truncate text-xs text-muted-foreground">{[live.company_name, live.deal_title].filter(Boolean).join(' · ') || displayPhone(call.phone)}</p>
         </div>
         <IconButton label={t('telephony.dismiss')} onClick={() => dismiss(call.id)}><X /></IconButton>
       </div>

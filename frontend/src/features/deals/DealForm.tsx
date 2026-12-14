@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ImageField } from '@/components/common/image-field'
+import { NumberField } from '@/components/common/masked-input'
 import { DateField, FormLayout, SelectField, TextField, toOptions } from '@/components/common/form-fields'
 import { isNew, OwnerField, useMyId } from '@/features/team/OwnerField'
 import { useCrm } from '@/hooks/useData'
@@ -8,6 +9,7 @@ import { useLabels } from '@/hooks/useLabels'
 import { stagesOf, useCurrentPipeline } from '@/hooks/usePipelines'
 import { CURRENCIES, PRIORITIES } from '@/lib/constants'
 import type { Deal, Priority, Stage } from '@/lib/types'
+import { numberToInput, parseNumberInput } from '@/lib/number-input'
 import { fullName, DEFAULT_CURRENCY, todayInput } from '@/lib/utils'
 
 type Props = { initial?: Partial<Deal>; onDone: (row?: Deal) => void }
@@ -28,7 +30,7 @@ export function DealForm({ initial, onDone }: Props) {
     defaults: (d) => ({
       owner_id: d?.owner_id ?? (isNew(d) ? myId : ''),
       title: d?.title ?? '',
-      amount: d?.amount?.toString() ?? '',
+      amount: numberToInput(d?.amount),
       currency: d?.currency ?? DEFAULT_CURRENCY,
       company_id: d?.company_id ?? '',
       contact_id: d?.contact_id ?? '',
@@ -45,7 +47,7 @@ export function DealForm({ initial, onDone }: Props) {
         ...f,
         owner_id: f.owner_id || null,
         title: f.title.trim(),
-        amount: Number(f.amount) || 0,
+        amount: parseNumberInput(f.amount) ?? 0,
         company_id: f.company_id || null,
         contact_id: f.contact_id || null,
         expected_close_date: f.expected_close_date || null,
@@ -63,7 +65,7 @@ export function DealForm({ initial, onDone }: Props) {
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.deal')} busy={busy}>
       <TextField wide autoFocus label={t('fields.dealName')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.dealName')} />
       <ImageField wide label={t('fields.image')} value={form.image} onChange={(v) => set('image', v)} />
-      <TextField label={t('fields.amount')} type="number" min={0} step={100} value={form.amount} onChange={(v) => set('amount', v)} placeholder="50000" />
+      <NumberField label={t('fields.amount')} value={form.amount} onChange={(v) => set('amount', v)} placeholder="50 000" />
       <SelectField label={t('fields.currency')} value={form.currency} onChange={(v) => set('currency', v)} options={toOptions(CURRENCIES)} />
       <SelectField
         label={t('pipelines.select')}

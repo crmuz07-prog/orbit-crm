@@ -56,7 +56,7 @@ def test_missed_call_creates_contact_and_one_callback_reminder(client: TestClien
     for _ in range(2):  # providers retry webhooks: the second delivery must be a no-op
         send(client, settings, event("call.missed", phone="+44 20 7946 0958"))
     contacts = client.get("/api/contacts", headers=auth).json()
-    assert [c["phone"] for c in contacts] == ["+44 20 7946 0958"]
+    assert [c["phone"] for c in contacts] == ["+442079460958"]
     reminders = client.get("/api/reminders", headers=auth).json()
     assert len(reminders) == 1 and reminders[0]["subject"].startswith("Call back")
 

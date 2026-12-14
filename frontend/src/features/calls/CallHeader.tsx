@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import type { Contact } from '@/lib/types'
 import { duration, fullName } from '@/lib/utils'
 import type { useCallTimer } from './useCallTimer'
+import { displayPhone, telHref } from '@/lib/phone'
 
 type Timer = ReturnType<typeof useCallTimer>
 
@@ -29,7 +30,7 @@ export function CallHeader({ contact, companyName, timer }: { contact?: Contact;
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium">{contact ? fullName(contact) : t('calls.dialogTitleBlank')}</p>
         <p className="truncate text-xs text-muted-foreground">{[contact?.title, companyName].filter(Boolean).join(' · ') || t('calls.noPhone')}</p>
-        {phone && <a href={`tel:${phone}`} className="mt-1 inline-flex items-center gap-1 text-sm font-medium tabular-nums text-primary hover:underline"><Phone className="size-3.5" /> {phone}</a>}
+        {phone && <a href={telHref(phone)} className="mt-1 inline-flex items-center gap-1 text-sm font-medium tabular-nums text-primary hover:underline"><Phone className="size-3.5" /> {displayPhone(phone)}</a>}
       </div>
       <div className="flex items-center gap-3">
         <div className="text-right">
@@ -42,7 +43,7 @@ export function CallHeader({ contact, companyName, timer }: { contact?: Contact;
           <Button variant="destructive" onClick={timer.stop}><PhoneOff /> {t('calls.end')}</Button>
         ) : (
           <Button variant="success" asChild={!!phone} onClick={timer.start}>
-            {phone ? <a href={`tel:${phone}`}><Play /> {t('calls.start')}</a> : <><Play /> {t('calls.start')}</>}
+            {phone ? <a href={telHref(phone)}><Play /> {t('calls.start')}</a> : <><Play /> {t('calls.start')}</>}
           </Button>
         )}
       </div>

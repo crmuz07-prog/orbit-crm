@@ -13,6 +13,10 @@ from app.services import sample_data as data
 from app.services.onboarding import default_pipeline
 
 
+# Uzbek mobile operator codes, so demo phones look like the ones teams actually store.
+OPERATORS = ("90", "91", "93", "94", "97", "99", "33", "88")
+
+
 def ensure_stages(db: Session, workspace_id: str) -> list[Stage]:
     """Stages of the default pipeline (created if the workspace has none)."""
     pipeline = db.scalar(select(Pipeline).where(Pipeline.workspace_id == workspace_id, Pipeline.kind == "deals").order_by(Pipeline.is_default.desc(), Pipeline.position))
@@ -46,7 +50,7 @@ def build_contacts(companies: list[Company], rng: random.Random) -> list[Contact
             contacts.append(Contact(
                 workspace_id=company.workspace_id, company_id=company.id, first_name=first, last_name=last,
                 title=rng.choice(data.TITLES), email=f"{handle}@{company.domain}",
-                phone=f"+{rng.randint(1, 99)} {rng.randint(100, 999)} {rng.randint(100, 999)} {rng.randint(1000, 9999)}",
+                phone=f"+998{rng.choice(OPERATORS)}{rng.randint(1_000_000, 9_999_999)}",
                 created_at=company.created_at,
             ))
     return contacts

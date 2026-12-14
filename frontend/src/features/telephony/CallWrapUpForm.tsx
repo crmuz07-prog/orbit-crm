@@ -9,6 +9,7 @@ import { OutcomePicker } from '@/features/calls/CallPickers'
 import { useCreateRow, useCrm, useUpdateRow } from '@/hooks/useData'
 import type { Activity, CallOutcome } from '@/lib/types'
 import { fullName } from '@/lib/utils'
+import { displayPhone } from '@/lib/phone'
 
 type Props = { initial: Activity; onDone: () => void }
 
@@ -22,7 +23,7 @@ export function CallWrapUpForm({ initial: call, onDone }: Props) {
   const { notes, patch, followUpTask } = useCallNotes({ summary: call.body ?? '', nextSteps: call.next_steps ?? '' })
   const [outcome, setOutcome] = useState<CallOutcome>(call.call_outcome ?? 'connected')
   const contact = call.contact_id ? contactById.get(call.contact_id) : undefined
-  const name = contact ? fullName(contact) : call.phone ?? ''
+  const name = contact ? fullName(contact) : displayPhone(call.phone)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()

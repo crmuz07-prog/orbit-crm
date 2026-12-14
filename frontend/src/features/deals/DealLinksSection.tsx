@@ -10,6 +10,7 @@ import { useCrm } from '@/hooks/useData'
 import { useLabels } from '@/hooks/useLabels'
 import type { Deal } from '@/lib/types'
 import { fullName } from '@/lib/utils'
+import { displayPhone } from '@/lib/phone'
 
 /** One linked record as a line: avatar, name · detail (opens it), quick actions on the right. */
 function LinkedLine({ to, media, name, detail, actions }: { to: string; media: ReactNode; name: string; detail?: string | null; actions?: ReactNode }) {
@@ -43,7 +44,7 @@ export function DealLinksSection({ deal }: { deal: Deal }) {
     <section className="border-t border-foreground/[0.06] py-2.5">
       <SectionHeading title={t('card.linked')} className="px-4" />
       {contact && (
-        <LinkedLine to={`/contacts/${contact.id}`} media={<PersonAvatar name={fullName(contact)} size="xs" />} name={fullName(contact)} detail={contact.title ?? contact.phone}
+        <LinkedLine to={`/contacts/${contact.id}`} media={<PersonAvatar name={fullName(contact)} size="xs" />} name={fullName(contact)} detail={contact.title ?? displayPhone(contact.phone)}
           actions={
             <>
               {contact.email && <IconButton label={t('contacts.email')} className="size-7" asChild><a href={`mailto:${contact.email}`}><Mail /></a></IconButton>}

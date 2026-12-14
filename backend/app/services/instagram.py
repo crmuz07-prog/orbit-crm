@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
 from app.core.errors import Conflict, NotFound, Unauthorized
+from app.core.phones import normalize_phone
 from app.models import Activity, Contact, InstagramIntegration, Workspace
 from app.models.instagram import new_token
 from app.services import billing, instagram_graph as graph
@@ -99,7 +100,7 @@ def handle_lead(db: Session, integration: InstagramIntegration, value: dict[str,
     detail = value if "field_data" in value else (graph.fetch_lead(integration.access_token, leadgen_id) if integration.access_token else None) or {}
     answers = {f["name"]: (f.get("values") or [""])[0] for f in detail.get("field_data", [])}
     name = answers.get("full_name") or " ".join(filter(None, [answers.get("first_name"), answers.get("last_name")])) or "Instagram lead"
-    phone, email = answers.get("phone_number"), (answers.get("email") or "").lower() or None
+    phone, email = normalize_phone(answers.get("phone_number")), (answers.get("email") or "").lower() or None
     contact = matching_contact(db, integration, phone, email)
     if contact is None:
         first, _, last = name.partition(" ")

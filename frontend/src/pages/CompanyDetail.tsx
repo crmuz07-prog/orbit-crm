@@ -13,6 +13,7 @@ import { InfoHeader, RecordCard } from '@/features/record/RecordCard'
 import { useCrm } from '@/hooks/useData'
 import { fullName } from '@/lib/utils'
 import { IconButton } from '@/components/common/icon-button'
+import { displayPhone } from '@/lib/phone'
 
 /** Everything associated with a company: its people, deals and their activity roll-up. */
 function useCompanyRecord(id: string) {
@@ -68,7 +69,7 @@ export default function CompanyDetailPage() {
                 <PersonAvatar name={fullName(c)} size="xs" />
                 <span className="min-w-0 flex-1 truncate text-[13px]">
                   <span className="font-medium">{fullName(c)}</span>
-                  {(c.title ?? c.phone ?? c.email) && <span className="text-muted-foreground"> · {c.title ?? c.phone ?? c.email}</span>}
+                  {(c.title ?? c.phone ?? c.email) && <span className="text-muted-foreground"> · {c.title ?? (c.phone ? displayPhone(c.phone) : c.email)}</span>}
                 </span>
               </RowLink>
             )}

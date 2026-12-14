@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, Field
 
+from app.core.phones import normalize_phone
 from app.schemas.base import RowRead, Schema, partial
 from app.schemas.fields import CustomValue
 
@@ -39,6 +40,18 @@ def inline_image(value: str | None) -> str | None:
 InlineImage = Annotated[str | None, AfterValidator(inline_image)]
 
 
+def contact_phone(value: str | None) -> str | None:
+    """Blank clears the phone; anything else is stored in its canonical form or refused."""
+    if not value or not value.strip():
+        return None
+    if (phone := normalize_phone(value)) is None:
+        raise ValueError("Must be a phone number (7-15 digits)")
+    return phone
+
+
+Phone = Annotated[str | None, AfterValidator(contact_phone)]
+
+
 class StageIn(Schema):
     pipeline_id: str
     name: str = Name
@@ -71,7 +84,7 @@ class ContactIn(Schema):
     first_name: str = Field(min_length=1, max_length=80)
     last_name: str = ""
     email: str | None = None
-    phone: str | None = None
+    phone: Phone = None
     title: str | None = None
 
 

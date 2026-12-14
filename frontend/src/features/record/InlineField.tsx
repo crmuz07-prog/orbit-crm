@@ -1,9 +1,12 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SelectBox, type Option } from '@/components/common/form-fields'
+import { MaskedInput } from '@/components/common/masked-input'
 import { DatePicker } from '@/components/ui/date-picker'
 import { Input, Textarea } from '@/components/ui/input'
 import { MultiPicker } from '@/features/fields/MultiPicker'
+import { formatNumberInput, parseNumberInput } from '@/lib/number-input'
+import { displayPhone, formatPhone, normalizePhone } from '@/lib/phone'
 import { cn, shortDate } from '@/lib/utils'
 import { useRecordDraft, type Patch } from './RecordDraft'
 
@@ -35,7 +38,25 @@ function stagedText(editor: Editor, value: string): ReactNode {
   if (!value) return ''
   if (editor.kind === 'select') return editor.options.find((o) => o.value === value)?.label ?? value
   if (editor.kind === 'multiselect') return value.split(MULTI_SEPARATOR).join(', ')
+  if (editor.kind === 'number') return formatNumberInput(value)
+  if (editor.kind === 'tel') return displayPhone(value)
   return editor.kind === 'date' ? shortDate(value) : value
+}
+
+/** What the editor shows for a stored value: numbers grouped, phones dialable. */
+function toEditor(editor: Editor, stored: string): string {
+  if (editor.kind === 'number') return formatNumberInput(stored)
+  if (editor.kind === 'tel') return stored ? formatPhone(normalizePhone(stored) ?? stored) : ''
+  return stored
+}
+
+/** The stored form of what was typed; null when it is not a valid value of that kind. */
+function fromEditor(editor: Editor, text: string): string | null {
+  const value = text.trim()
+  if (!value || (editor.kind !== 'number' && editor.kind !== 'tel')) return value
+  if (editor.kind === 'tel') return normalizePhone(value)
+  const n = parseNumberInput(value)
+  return n === null ? null : String(n)
 }
 
 /**
@@ -50,15 +71,18 @@ export function InlineField({ label, name, raw, display, editor, toPatch, readOn
   const current = staged?.value ?? raw
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState(current)
+  const [invalid, setInvalid] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
-  const start = () => { if (!readOnly) { setValue(current); setEditing(true) } }
+  const start = () => { if (!readOnly) { setValue(toEditor(editor, current)); setInvalid(false); setEditing(true) } }
   const change = (next: string) => {
     setValue(next)
-    const patch = next.trim() === raw ? null : toPatch(next.trim())
-    draft.stage(key, patch ? { value: next.trim(), patch } : null)
+    const stored = fromEditor(editor, next)
+    setInvalid(stored === null)
+    const patch = stored === null || stored === raw ? null : toPatch(stored)
+    draft.stage(key, patch && stored !== null ? { value: stored, patch } : null)
   }
-  const restore = () => { draft.stage(key, null); setEditing(false) }
+  const restore = () => { draft.stage(key, null); setInvalid(false); setEditing(false) }
   const keys = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') restore()
     if (e.key === 'Enter' && editor.kind !== 'textarea' && editor.kind !== 'multiselect') { e.preventDefault(); setEditing(false) }
@@ -78,7 +102,10 @@ export function InlineField({ label, name, raw, display, editor, toPatch, readOn
         ? <DatePicker autoFocus value={value} onChange={(v) => { change(v); setEditing(false) }} onDismiss={() => setEditing(false)} aria-label={label} />
         : editor.kind === 'textarea'
           ? <Textarea autoFocus value={value} onChange={(e) => change(e.target.value)} className="min-h-[72px] text-sm" />
-          : <Input autoFocus type={editor.kind} value={value} onChange={(e) => change(e.target.value)} className="h-8" />
+          : editor.kind === 'number' || editor.kind === 'tel'
+            ? <MaskedInput autoFocus mask={editor.kind === 'tel' ? 'phone' : 'number'} value={value} onChange={change} aria-invalid={invalid || undefined}
+                className={cn('h-8', invalid && 'border-rose-500/70 focus-visible:ring-rose-500/30')} />
+            : <Input autoFocus type={editor.kind} value={value} onChange={(e) => change(e.target.value)} className="h-8" />
 
   const shown = staged ? stagedText(editor, staged.value) : raw || display ? (display ?? raw) : ''
   return (

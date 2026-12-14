@@ -5,6 +5,7 @@ import { NextTaskBadge } from '@/features/deals/NextTaskBadge'
 import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
 import type { NextTask } from '@/hooks/useNextTasks'
 import { money, timeAgo } from '@/lib/utils'
+import { displayPhone, telHref } from '@/lib/phone'
 
 /** Phone with a one-click "log a call" (amoCRM click-to-call); the row itself still opens the card. */
 export function PhoneCell({ phone, links }: { phone: string | null; links: { contact_id?: string; company_id?: string } }) {
@@ -13,7 +14,7 @@ export function PhoneCell({ phone, links }: { phone: string | null; links: { con
   if (!phone) return <span className="text-muted-foreground">—</span>
   return (
     <span className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-      <a href={`tel:${phone}`} className="tabular-nums hover:text-primary hover:underline">{phone}</a>
+      <a href={telHref(phone)} className="tabular-nums hover:text-primary hover:underline">{displayPhone(phone)}</a>
       <IconButton label={t('calls.logCall')} className="size-6 text-emerald-600" onClick={() => openModal({ kind: 'call', initial: links })}><Phone /></IconButton>
     </span>
   )
