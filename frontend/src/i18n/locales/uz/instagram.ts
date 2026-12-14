@@ -23,6 +23,8 @@ export const instagram: Locale<typeof en> = {
     step4: 'App secret va sahifa access tokenini shu yerga kiriting. Oʻz akkauntingiz uchun Development rejimi App Reviewʼsiz ishlaydi.',
     rotate: 'Tokenlarni yangilash', rotated: 'Yangi callback URL va verify token berildi',
     rotateConfirm: 'Yangi callback URL berilsinmi?', rotateDesc: 'Eski manzil ishlamay qoladi; uni Meta ilovasida yangilang.',
+    botTitle: 'Telegram bot (Convers)', botHint: 'Lid bot Telegram guruhingizdagi Convers xabarlarini oʻqib, shu yerga yuboradi. Bularni uning .env fayliga CRM_API_URL va CRM_API_TOKEN sifatida yozing; yuqoridagi tokenlar yangilansa, bu ham oʻzgaradi.',
+    botUrl: 'Bot manzili (CRM_API_URL)', botToken: 'Bot tokeni (CRM_API_TOKEN)',
   },
   igConnect: {
     button: 'Facebook orqali ulash', buttonHint: 'Sahifangizni boshqaradigan Facebook akkauntga kiring va uni tanlang.', redirecting: 'Facebook ochilmoqda…',

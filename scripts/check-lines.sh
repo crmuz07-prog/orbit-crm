@@ -4,7 +4,7 @@ set -euo pipefail
 LIMIT=${LIMIT:-250}
 cd "$(dirname "$0")/.."
 
-over=$(find frontend/src backend/app backend/tests infra scripts -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.py' -o -name '*.css' \) \
+over=$(find frontend/src backend/app backend/tests infra scripts telegram-bot -path telegram-bot/.venv -prune -o -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.py' -o -name '*.css' \) \
   -exec wc -l {} + | awk -v limit="$LIMIT" '$2 != "total" && $1 > limit { print "  " $1 "  " $2 }')
 
 if [[ -n "$over" ]]; then

@@ -8,11 +8,11 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import PlainTextResponse
 
 from app.api.deps import DB, AdminCtx, Ctx
-from app.core.errors import DomainError, Forbidden
+from app.core.errors import DomainError, Forbidden, Unauthorized
 from app.models import Contact, InstagramIntegration, Stage
 from app.schemas.crm import ActivityOut
-from app.schemas.instagram import InstagramSettingsOut, InstagramSettingsPatch, InstagramStats, PageOption, ReplyIn, SimulateIn
-from app.services import crud, instagram, instagram_connect, instagram_stats
+from app.schemas.instagram import BotLeadIn, InstagramSettingsOut, InstagramSettingsPatch, InstagramStats, PageOption, ReplyIn, SimulateIn
+from app.services import crud, instagram, instagram_bot, instagram_connect, instagram_stats
 from app.services.visibility import ensure_visible, workspace_user_ids
 from app.services.workspaces import require_role
 
@@ -24,7 +24,7 @@ def settings_out(i: InstagramIntegration) -> InstagramSettingsOut:
         webhook_path=f"/api/instagram/webhook/{i.webhook_token}", verify_token=i.verify_token, ig_account_id=i.ig_account_id,
         stage_id=i.stage_id, owner_id=i.owner_id, has_app_secret=bool(i.app_secret), has_access_token=bool(i.access_token),
         last_event_at=i.last_event_at, oauth_available=instagram_connect.available(), page_id=i.page_id, page_name=i.page_name,
-        ig_username=i.ig_username, pending_pages=[PageOption(**p) for p in instagram_connect.pending(i)],
+        ig_username=i.ig_username, pending_pages=[PageOption(**p) for p in instagram_connect.pending(i)], bot_token=i.webhook_token,
     )
 
 
@@ -76,6 +76,16 @@ async def webhook(token: str, request: Request, db: DB, x_hub_signature_256: str
     except ValueError as error:
         raise DomainError("Body is not JSON", "invalid_payload") from error
     return {"received": await run_in_threadpool(instagram.ingest, db, integration, payload)}
+
+
+@router.post("/bot-leads")
+def bot_lead(payload: BotLeadIn, db: DB, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    """The Telegram lead bot (telegram-bot/); its Bearer token is the workspace's webhook token."""
+    token = (authorization or "").removeprefix("Bearer ").strip()
+    if not token:
+        raise Unauthorized("Missing bot token", "invalid_token")
+    record_id, created = instagram_bot.ingest(db, instagram.integration_by_token(db, token), payload)
+    return {"id": record_id, "created": created}
 
 
 @router.post("/simulate")

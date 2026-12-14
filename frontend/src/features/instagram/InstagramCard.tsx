@@ -11,6 +11,7 @@ import { useLabels } from '@/hooks/useLabels'
 import { stagesOf, usePipelines } from '@/hooks/usePipelines'
 import { timeAgo } from '@/lib/utils'
 import { InstagramConnect } from './InstagramConnect'
+import { BotSetup } from './BotSetup'
 import { ManualSetup } from './ManualSetup'
 import { useInstagramSettings } from './useInstagram'
 
@@ -41,6 +42,7 @@ export function InstagramCard() {
           <SelectField label={t('igSettings.owner')} value={settings.owner_id ?? ''} emptyLabel={t('owner.unassigned')}
             options={members.map((m) => ({ value: m.user_id, label: m.full_name }))} onChange={(v) => update.mutate({ owner_id: v || null })} />
         </div>
+        <BotSetup settings={settings} />
         <div className="flex flex-wrap items-center gap-2 border-t border-foreground/[0.06] pt-3">
           <Button variant="outline" size="sm" disabled={simulate.isPending} onClick={() => simulate.mutate('message')}><FlaskConical /> {t('instagram.simulateMessage')}</Button>
           <Button variant="outline" size="sm" disabled={simulate.isPending} onClick={() => simulate.mutate('lead_form')}><FlaskConical /> {t('instagram.simulateLead')}</Button>

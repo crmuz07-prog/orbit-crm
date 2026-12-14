@@ -18,6 +18,8 @@ export interface InstagramSettings {
   ig_username: string | null
   /** Pages to pick from after signing in to Facebook (no tokens). */
   pending_pages: PageOption[]
+  /** Bearer token of the Telegram lead bot (POST /api/instagram/bot-leads). */
+  bot_token: string
 }
 
 export interface PageOption { id: string; name: string; ig_username: string }

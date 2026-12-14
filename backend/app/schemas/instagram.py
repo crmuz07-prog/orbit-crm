@@ -22,6 +22,8 @@ class InstagramSettingsOut(Schema):
     page_name: str | None = None
     ig_username: str | None = None
     pending_pages: list["PageOption"] = []
+    # The Telegram lead bot posts to /api/instagram/bot-leads with this as its Bearer token (same secret as the webhook).
+    bot_token: str = ""
 
 
 class PageOption(Schema):
@@ -55,6 +57,20 @@ class SimulateIn(Schema):
     phone: str | None = Field(default=None, max_length=40)
     email: str | None = Field(default=None, max_length=200)
     ad_id: str | None = Field(default=None, max_length=64)
+
+
+class BotLeadIn(Schema):
+    """A lead the Telegram bot read from the Convers group (an Instagram conversation Convers summarised)."""
+
+    external_id: str = Field(min_length=1, max_length=100)
+    instagram_username: str | None = Field(default=None, max_length=100)
+    name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=40)
+    telegram_username: str | None = Field(default=None, max_length=100)
+    comment: str | None = Field(default=None, max_length=4000)
+    ad: str | None = Field(default=None, max_length=200)
+    tags: list[str] = Field(default_factory=list, max_length=20)
+    time: datetime | None = None
 
 
 class DayStat(Schema):

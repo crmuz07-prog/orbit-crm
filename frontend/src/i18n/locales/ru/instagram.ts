@@ -23,6 +23,8 @@ export const instagram: Locale<typeof en> = {
     step4: 'Скопируйте сюда app secret и токен доступа страницы. Для своего аккаунта режим Development работает без App Review.',
     rotate: 'Обновить токены', rotated: 'Выданы новый callback URL и verify token',
     rotateConfirm: 'Выдать новый callback URL?', rotateDesc: 'Старый адрес перестанет работать; обновите его в приложении Meta.',
+    botTitle: 'Telegram-бот (Convers)', botHint: 'Бот читает сообщения Convers в вашей Telegram-группе и отправляет лиды сюда. Укажите это в его .env как CRM_API_URL и CRM_API_TOKEN; при обновлении токенов выше этот тоже сменится.',
+    botUrl: 'Адрес для бота (CRM_API_URL)', botToken: 'Токен бота (CRM_API_TOKEN)',
   },
   igConnect: {
     button: 'Подключить через Facebook', buttonHint: 'Войдите в аккаунт Facebook, который управляет вашей страницей, и выберите её.', redirecting: 'Открываем Facebook…',

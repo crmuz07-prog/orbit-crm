@@ -20,6 +20,8 @@ export const instagram = {
     step4: 'Copy the app secret and the Page access token here. Development mode works for your own account without App Review.',
     rotate: 'Rotate tokens', rotated: 'New callback URL and verify token issued',
     rotateConfirm: 'Issue a new callback URL?', rotateDesc: 'The old URL stops working; update it in the Meta app.',
+    botTitle: 'Telegram bot (Convers)', botHint: 'The lead bot reads Convers messages in your Telegram group and sends them here. Put these into its .env as CRM_API_URL and CRM_API_TOKEN; rotating the tokens above also changes this one.',
+    botUrl: 'Bot endpoint (CRM_API_URL)', botToken: 'Bot token (CRM_API_TOKEN)',
   },
   igConnect: {
     button: 'Connect with Facebook', buttonHint: 'Sign in to the Facebook account that manages your Page and choose it.', redirecting: 'Opening Facebook…',

@@ -1,4 +1,4 @@
-.PHONY: install dev api web test build lines spacing csp check superadmin pbx-env pbx-up pbx-down pbx-logs
+.PHONY: install dev api web test bot-test build lines spacing csp check superadmin pbx-env pbx-up pbx-down pbx-logs
 
 PY := backend/.venv/bin/python
 
@@ -18,6 +18,10 @@ dev:
 test:
 	cd backend && .venv/bin/python -m pytest -q
 
+# Telegram lead bot (telegram-bot/): parser and payload, stdlib + httpx/dotenv from the backend venv.
+bot-test:
+	cd telegram-bot && ../backend/.venv/bin/python -m unittest -q test_parser
+
 build:
 	cd frontend && npm run build
 
@@ -34,7 +38,7 @@ spacing:
 csp:
 	./scripts/check-csp.sh
 
-check: lines spacing test build csp
+check: lines spacing test bot-test build csp
 
 # ───── Local Asterisk test PBX (docs/asterisk-test.md) ─────
 PBX := docker compose -f infra/asterisk/docker-compose.yml
