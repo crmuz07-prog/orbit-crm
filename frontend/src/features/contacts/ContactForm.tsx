@@ -5,7 +5,7 @@ import { useCrm } from '@/hooks/useData'
 import { isNew, OwnerField, useMyId } from '@/features/team/OwnerField'
 import { useEntityForm } from '@/hooks/useEntityForm'
 import type { Contact } from '@/lib/types'
-import { formatPhone, normalizePhone } from '@/lib/phone'
+import { formatPhone, isBlankPhone, normalizePhone } from '@/lib/phone'
 import { blankToNull } from '@/lib/utils'
 
 type Props = { initial?: Partial<Contact>; onDone: (row?: Contact) => void }
@@ -35,8 +35,8 @@ export function ContactForm({ initial, onDone }: Props) {
       // People live inside a company: the company, not the person, moves through the client funnel.
       if (!f.company_id) return t('validation.company')
       if (f.email && !EMAIL.test(f.email)) return t('validation.email')
-      const phone = f.phone.trim() ? normalizePhone(f.phone) : null
-      if (f.phone.trim() && !phone) return t('validation.phone')
+      const phone = isBlankPhone(f.phone) ? null : normalizePhone(f.phone)
+      if (!isBlankPhone(f.phone) && !phone) return t('validation.phone')
       return {
         owner_id: f.owner_id || null,
         first_name: f.first_name.trim(),

@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/069-deal-image-on-card-volume-price.md](docs/prompts/069-deal-image-on-card-volume-price.md)
+Latest: [docs/prompts/070-phone-prefix-visible.md](docs/prompts/070-phone-prefix-visible.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -74,3 +74,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [067 — Contact needs a company, stage names as written, deal image](docs/prompts/067-contact-company-stage-names-deal-image.md)
 - [068 — Number and phone formats everywhere](docs/prompts/068-number-and-phone-formats.md)
 - [069 — Deal picture on the deal page, volume and price per kg](docs/prompts/069-deal-image-on-card-volume-price.md)
+- [070 — Phone inputs start with +998 already typed](docs/prompts/070-phone-prefix-visible.md)

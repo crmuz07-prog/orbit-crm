@@ -1,7 +1,7 @@
 import { forwardRef, useId, type InputHTMLAttributes } from 'react'
 import { Input } from '@/components/ui/input'
 import { formatNumberInput } from '@/lib/number-input'
-import { formatPhone } from '@/lib/phone'
+import { formatPhone, isBlankPhone, PHONE_PREFIX } from '@/lib/phone'
 import { cn } from '@/lib/utils'
 import { errorProps, Field } from './form-fields'
 
@@ -22,10 +22,18 @@ function caretAfter(text: string, count: number): number {
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> & { mask: Mask; value: string; onChange: (value: string) => void }
 
-/** A text input that formats as you type (grouped numbers, dialable phones) and keeps the caret where it was. */
-export const MaskedInput = forwardRef<HTMLInputElement, Props>(({ mask, value, onChange, ...props }, ref) => (
+/**
+ * A text input that formats as you type (grouped numbers, dialable phones) and keeps the caret where it was. An empty
+ * phone shows +998 as real text (not a placeholder); the forms treat a bare prefix as "no phone".
+ */
+export const MaskedInput = forwardRef<HTMLInputElement, Props>(({ mask, value, onChange, onFocus, ...props }, ref) => (
   <Input ref={ref} type={mask === 'phone' ? 'tel' : 'text'} inputMode={mask === 'phone' ? 'tel' : 'decimal'} autoComplete={mask === 'phone' ? 'tel' : 'off'}
-    value={value} {...props}
+    value={mask === 'phone' && !value ? PHONE_PREFIX : value} {...props}
+    onFocus={(e) => {
+      const input = e.currentTarget
+      if (mask === 'phone' && isBlankPhone(input.value)) requestAnimationFrame(() => input.setSelectionRange(input.value.length, input.value.length))
+      onFocus?.(e)
+    }}
     onChange={(e) => {
       const input = e.target
       const raw = input.value
@@ -54,4 +62,4 @@ function MaskedField({ mask, label, wide, error, className, ...props }: FieldPro
 }
 
 export const NumberField = (props: FieldProps) => <MaskedField mask="number" {...props} />
-export const PhoneField = (props: FieldProps) => <MaskedField mask="phone" placeholder="+998 90 123 45 67" {...props} />
+export const PhoneField = (props: FieldProps) => <MaskedField mask="phone" {...props} />

@@ -6,7 +6,7 @@ import { DatePicker } from '@/components/ui/date-picker'
 import { Input, Textarea } from '@/components/ui/input'
 import { MultiPicker } from '@/features/fields/MultiPicker'
 import { formatNumberInput, parseNumberInput } from '@/lib/number-input'
-import { displayPhone, formatPhone, normalizePhone } from '@/lib/phone'
+import { displayPhone, formatPhone, isBlankPhone, normalizePhone } from '@/lib/phone'
 import { cn, shortDate } from '@/lib/utils'
 import { useRecordDraft, type Patch } from './RecordDraft'
 
@@ -54,7 +54,7 @@ function toEditor(editor: Editor, stored: string): string {
 function fromEditor(editor: Editor, text: string): string | null {
   const value = text.trim()
   if (!value || (editor.kind !== 'number' && editor.kind !== 'tel')) return value
-  if (editor.kind === 'tel') return normalizePhone(value)
+  if (editor.kind === 'tel') return isBlankPhone(value) ? '' : normalizePhone(value)
   const n = parseNumberInput(value)
   return n === null ? null : String(n)
 }

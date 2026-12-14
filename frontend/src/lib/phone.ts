@@ -47,4 +47,10 @@ export function displayPhone(stored: string | null | undefined): string {
   return canonical ? formatPhone(canonical) : stored
 }
 
+/** What an empty phone input shows: the country code, typed out (people then type only the operator code and number). */
+export const PHONE_PREFIX = `+${UZ}`
+
+/** Nothing but the prefix (or nothing at all) — the person did not enter a phone. */
+export const isBlankPhone = (text: string) => ['', UZ].includes(digitsOf(text))
+
 export const telHref = (stored: string) => `tel:${normalizePhone(stored) ?? stored}`
