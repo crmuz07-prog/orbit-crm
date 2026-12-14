@@ -85,3 +85,4 @@ def test_deal_images_are_small_raster_data_urls(client: TestClient, auth: Header
     for bad in ("data:image/svg+xml;base64,PHN2Zz4=", "https://x.example/a.png", "data:image/png;base64," + "A" * 200_000):
         assert client.patch(f"/api/deals/{created['id']}", headers=auth, json={"image": bad}).status_code == 422
     assert client.patch(f"/api/deals/{created['id']}", headers=auth, json={"image": None}).json()["image"] is None
+

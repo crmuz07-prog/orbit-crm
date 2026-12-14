@@ -31,6 +31,8 @@ export function DealForm({ initial, onDone }: Props) {
       owner_id: d?.owner_id ?? (isNew(d) ? myId : ''),
       title: d?.title ?? '',
       amount: numberToInput(d?.amount),
+      volume_kg: numberToInput(d?.volume_kg),
+      price_per_kg: numberToInput(d?.price_per_kg),
       currency: d?.currency ?? DEFAULT_CURRENCY,
       company_id: d?.company_id ?? '',
       contact_id: d?.contact_id ?? '',
@@ -48,6 +50,8 @@ export function DealForm({ initial, onDone }: Props) {
         owner_id: f.owner_id || null,
         title: f.title.trim(),
         amount: parseNumberInput(f.amount) ?? 0,
+        volume_kg: parseNumberInput(f.volume_kg),
+        price_per_kg: parseNumberInput(f.price_per_kg),
         company_id: f.company_id || null,
         contact_id: f.contact_id || null,
         expected_close_date: f.expected_close_date || null,
@@ -55,6 +59,13 @@ export function DealForm({ initial, onDone }: Props) {
         image: f.image || null,
       }
     },
+  })
+
+  // Sold by weight: once both are known the amount follows (kg × price), and can still be overridden by hand.
+  const setWeight = (field: 'volume_kg' | 'price_per_kg', value: string) => setForm((f) => {
+    const next = { ...f, [field]: value }
+    const kg = parseNumberInput(next.volume_kg), price = parseNumberInput(next.price_per_kg)
+    return kg !== null && price !== null ? { ...next, amount: numberToInput(Math.round(kg * price * 100) / 100) } : next
   })
 
   const people = form.company_id ? contacts.filter((c) => c.company_id === form.company_id) : contacts
@@ -65,6 +76,8 @@ export function DealForm({ initial, onDone }: Props) {
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.deal')} busy={busy}>
       <TextField wide autoFocus label={t('fields.dealName')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.dealName')} />
       <ImageField wide label={t('fields.image')} value={form.image} onChange={(v) => set('image', v)} />
+      <NumberField label={t('fields.volume')} value={form.volume_kg} onChange={(v) => setWeight('volume_kg', v)} placeholder="120" />
+      <NumberField label={t('fields.pricePerKg')} value={form.price_per_kg} onChange={(v) => setWeight('price_per_kg', v)} placeholder="25 000" />
       <NumberField label={t('fields.amount')} value={form.amount} onChange={(v) => set('amount', v)} placeholder="50 000" />
       <SelectField label={t('fields.currency')} value={form.currency} onChange={(v) => set('currency', v)} options={toOptions(CURRENCIES)} />
       <SelectField

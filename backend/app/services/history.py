@@ -12,8 +12,8 @@ from app.models import Company, Contact, Deal, RecordEvent
 from app.models.base import OwnedMixin
 
 LINK = {Deal: "deal_id", Company: "company_id", Contact: "contact_id"}
-# Bookkeeping fields that are not worth a line in the feed.
-SILENT = {"closed_at", "stage_entered_at", "updated_at"}
+# Bookkeeping fields that are not worth a line in the feed; a picture would copy kilobytes of data URL into the log.
+SILENT = {"closed_at", "stage_entered_at", "updated_at", "image"}
 
 
 def plain(value: Any) -> Any:

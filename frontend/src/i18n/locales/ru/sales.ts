@@ -10,6 +10,7 @@ export const sales: Locale<typeof en> = {
     firstName: 'Имя *', lastName: 'Фамилия', email: 'Email', phone: 'Телефон', jobTitle: 'Должность',
     noCompany: 'Без компании', noContact: 'Без контакта',
     companyRequired: 'Компания *', chooseCompany: 'Выберите компанию', image: 'Изображение', addImage: 'Добавить изображение', changeImage: 'Заменить', removeImage: 'Убрать изображение',
+    volume: 'Объём (кг)', pricePerKg: 'Цена за кг',
   },
   overview: {
     subtitle: 'Что происходит сегодня и на что обратить внимание.',
@@ -41,6 +42,7 @@ export const sales: Locale<typeof en> = {
     healthyDesc: 'Все открытые сделки недавно обновлялись.', idleCloses: 'Без движения {{days}} дн. · закрытие {{date}}',
   },
   deals: {
+    kg: '{{value}} кг', perKg: '{{price}}/кг',
     zones: { won: 'Выиграна', lost: 'Проиграна', delete: 'Удалить' }, presetsLabel: 'Быстрые фильтры', presets: { all: 'Все', mine: 'Мои сделки', noTask: 'Без задач', overdue: 'Просроченные задачи', today: 'Задачи на сегодня', won: 'Выигранные', lost: 'Проигранные' }, title: 'Сделки', summary: '{{open}} в воронке · {{weighted}} взвешенно · открыто: {{count}}', newDeal: 'Новая сделка',
     search: 'Поиск сделок или компаний', allPriorities: 'Все приоритеты', allStatuses: 'Все статусы', allValues: 'Все значения полей', colTask: 'Следующая задача', board: 'Доска', list: 'Список',
     empty: 'Сделок пока нет', emptyDesc: 'Создайте первую сделку или загрузите демо-данные в Настройках.',

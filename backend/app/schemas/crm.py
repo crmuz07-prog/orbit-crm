@@ -96,6 +96,8 @@ class DealIn(Schema):
     stage_id: str
     amount: float = Field(default=0, ge=0)
     currency: str = Field(default="UZS", min_length=3, max_length=3)
+    volume_kg: float | None = Field(default=None, ge=0)
+    price_per_kg: float | None = Field(default=None, ge=0)
     expected_close_date: date | None = None
     priority: Priority = "medium"
     source: str | None = None

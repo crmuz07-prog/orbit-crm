@@ -5,7 +5,7 @@ import { useLabels } from '@/hooks/useLabels'
 import type { FieldChange, RecordEvent, RecordLink } from '@/lib/types'
 import { fullName, groupDigits, timeOf, toDate } from '@/lib/utils'
 
-const MONEY_FIELDS = new Set(['amount', 'annual_revenue'])
+const MONEY_FIELDS = new Set(['amount', 'annual_revenue', 'price_per_kg', 'volume_kg'])
 
 /** Turns a stored value into what a person recognises (names instead of ids, formatted numbers). */
 function useReadable() {

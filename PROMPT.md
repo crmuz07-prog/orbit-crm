@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/068-number-and-phone-formats.md](docs/prompts/068-number-and-phone-formats.md)
+Latest: [docs/prompts/069-deal-image-on-card-volume-price.md](docs/prompts/069-deal-image-on-card-volume-price.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -73,3 +73,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [066 — The client funnel belongs to companies, not contacts](docs/prompts/066-client-funnel-on-companies.md)
 - [067 — Contact needs a company, stage names as written, deal image](docs/prompts/067-contact-company-stage-names-deal-image.md)
 - [068 — Number and phone formats everywhere](docs/prompts/068-number-and-phone-formats.md)
+- [069 — Deal picture on the deal page, volume and price per kg](docs/prompts/069-deal-image-on-card-volume-price.md)

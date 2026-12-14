@@ -10,6 +10,7 @@ export const sales: Locale<typeof en> = {
     firstName: 'Ism *', lastName: 'Familiya', email: 'Email', phone: 'Telefon', jobTitle: 'Lavozim',
     noCompany: 'Kompaniyasiz', noContact: 'Kontaktsiz',
     companyRequired: 'Kompaniya *', chooseCompany: 'Kompaniyani tanlang', image: 'Rasm', addImage: 'Rasm qoʻshish', changeImage: 'Almashtirish', removeImage: 'Rasmni olib tashlash',
+    volume: 'Hajmi (kg)', pricePerKg: '1 kg narxi',
   },
   overview: {
     subtitle: 'Bugun nima boʻlyapti va nimaga eʼtibor berish kerak.',
@@ -39,6 +40,7 @@ export const sales: Locale<typeof en> = {
     healthyDesc: 'Barcha ochiq bitimlar yaqinda yangilangan.', idleCloses: '{{days}} kun harakatsiz · yopilishi {{date}}',
   },
   deals: {
+    kg: '{{value}} kg', perKg: '{{price}}/kg',
     zones: { won: 'Yutildi', lost: 'Yutqazildi', delete: 'Oʻchirish' }, presetsLabel: 'Tezkor filtrlar', presets: { all: 'Barchasi', mine: 'Mening bitimlarim', noTask: 'Vazifasiz', overdue: 'Kechikkan vazifalar', today: 'Bugungi vazifalar', won: 'Yutilgan', lost: 'Yutqazilgan' }, title: 'Bitimlar', summary: '{{open}} ochiq pipeline · {{weighted}} vaznli · {{count}} ta ochiq', newDeal: 'Yangi bitim',
     search: 'Bitim yoki kompaniya qidirish', allPriorities: 'Barcha muhimliklar', allStatuses: 'Barcha holatlar', allValues: 'Barcha maydon qiymatlari', colTask: 'Keyingi vazifa', board: 'Doska', list: 'Roʻyxat',
     empty: 'Hozircha bitim yoʻq', emptyDesc: 'Birinchi imkoniyatni yarating yoki Sozlamalardan namuna maʼlumot yuklang.',

@@ -82,16 +82,20 @@ export function RecordCard({ info, link, recordId, activities, links }: Props) {
 }
 
 /** Header block of the info panel: back link, title, short id, actions; children go under it (stage selector). */
-export function InfoHeader({ back, title, shortId, actions, children }: { back: ReactNode; title: string; shortId: string; actions?: ReactNode; children?: ReactNode }) {
+export function InfoHeader({ back, title, shortId, actions, media, children }: { back: ReactNode; title: string; shortId: string; actions?: ReactNode; media?: ReactNode; children?: ReactNode }) {
   return (
     <div className="space-y-3 border-b border-foreground/[0.06] px-4 pb-3 pt-3">
-      <div className="flex items-start justify-between gap-2">
+      {/* Back link and actions share the top row so the title (and the picture) get the full width. */}
+      <div className="flex items-center justify-between gap-2">
+        {back}
+        {actions && <div className="flex shrink-0 gap-1">{actions}</div>}
+      </div>
+      <div className="flex min-w-0 items-center gap-3">
+        {media}
         <div className="min-w-0">
-          {back}
-          <h1 className="mt-1 line-clamp-2 break-words text-xl font-semibold tracking-tight" title={title}>{title}</h1>
+          <h1 className="line-clamp-2 break-words text-xl font-semibold tracking-tight" title={title}>{title}</h1>
           <p className="mt-0.5 font-mono text-xs text-muted-foreground">#{shortId}</p>
         </div>
-        {actions && <div className="flex shrink-0 gap-1">{actions}</div>}
       </div>
       {children}
     </div>

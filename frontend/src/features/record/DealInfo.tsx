@@ -9,6 +9,7 @@ import { fullName, money, shortDate, timeAgo } from '@/lib/utils'
 import { CustomFieldRows } from '@/features/fields/CustomFieldRows'
 import { InfoSection } from './RecordCard'
 import { RecordDraftProvider } from './RecordDraft'
+import { DealWeightRows } from './DealWeightRows'
 import { InlineField } from './InlineField'
 import { useSaveField } from './useSaveField'
 
@@ -35,6 +36,7 @@ export function DealInfo({ deal, lost }: { deal: Deal; lost: boolean }) {
         editor={{ kind: 'select', options: owners.map((m) => ({ value: m.user_id, label: m.full_name })), emptyLabel: allowUnassigned ? t('owner.unassigned') : undefined }}
         toPatch={save('owner_id')} />
       <InlineField label={t('feedFields.amount')} raw={String(deal.amount || '')} display={money(deal.amount, deal.currency)} editor={{ kind: 'number' }} readOnly={readOnly} toPatch={save('amount', 'number')} />
+      <DealWeightRows deal={deal} readOnly={readOnly} />
       <InlineField label={t('feedFields.company_id')} raw={deal.company_id ?? ''} display={company?.name} readOnly={readOnly}
         editor={{ kind: 'select', options: companies.map((c) => ({ value: c.id, label: c.name })), emptyLabel: '—' }} toPatch={save('company_id')} />
       <InlineField label={t('feedFields.contact_id')} raw={deal.contact_id ?? ''} display={contact && fullName(contact)} readOnly={readOnly}

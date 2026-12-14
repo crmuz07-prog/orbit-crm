@@ -24,6 +24,7 @@ export const record: Locale<typeof en> = {
   },
   card: { linked: 'Bogʻlanganlar', main: 'Asosiy', stageTimes: 'Bosqichlardagi vaqt', saved: 'Saqlandi', edit: 'Tahrirlash uchun bosing', none: 'Kiritilmagan' },
   feedFields: {
+    volume_kg: 'Hajmi (kg)', price_per_kg: '1 kg narxi',
     title: 'Nomi', amount: 'Byudjet', currency: 'Valyuta', company_id: 'Kompaniya', contact_id: 'Kontakt', owner_id: 'Masʼul', priority: 'Muhimlik',
     source: 'Manba', expected_close_date: 'Kutilgan yopilish', lost_reason: 'Yoʻqotish sababi', name: 'Nomi', domain: 'Sayt', industry: 'Soha',
     employees: 'Xodimlar', country: 'Mamlakat', city: 'Shahar', annual_revenue: 'Yillik daromad', lifecycle: 'Hayot bosqichi', description: 'Tavsif',

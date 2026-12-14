@@ -84,6 +84,9 @@ class Deal(OwnedMixin, Base):
     stage_id: Mapped[str] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="RESTRICT"), index=True)
     amount: Mapped[float] = mapped_column(default=0)
     currency: Mapped[str] = mapped_column(String(3), default="UZS")
+    # Goods sold by weight: amount = volume × price per kg (filled in by the UI, still editable).
+    volume_kg: Mapped[float | None] = mapped_column(nullable=True)
+    price_per_kg: Mapped[float | None] = mapped_column(nullable=True)
     expected_close_date: Mapped[date | None] = mapped_column(Date)
     priority: Mapped[str] = mapped_column(String(10), default="medium")
     source: Mapped[str | None] = mapped_column(String(40))

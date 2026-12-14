@@ -7,6 +7,7 @@ export const sales = {
     firstName: 'First name *', lastName: 'Last name', email: 'Email', phone: 'Phone', jobTitle: 'Job title',
     noCompany: 'No company', noContact: 'No contact',
     companyRequired: 'Company *', chooseCompany: 'Choose a company', image: 'Image', addImage: 'Add image', changeImage: 'Change', removeImage: 'Remove image',
+    volume: 'Volume (kg)', pricePerKg: 'Price per kg',
   },
   overview: {
     subtitle: 'What is happening today and what needs attention.',
@@ -36,6 +37,7 @@ export const sales = {
     healthyDesc: 'Every open deal was touched recently.', idleCloses: 'Idle {{days}} days · closes {{date}}',
   },
   deals: {
+    kg: '{{value}} kg', perKg: '{{price}}/kg',
     zones: { won: 'Won', lost: 'Lost', delete: 'Delete' }, presetsLabel: 'Quick filters', presets: { all: 'All', mine: 'My deals', noTask: 'Without a task', overdue: 'Late tasks', today: 'Due today', won: 'Won', lost: 'Lost' }, title: 'Deals', summary: '{{open}} open pipeline · {{weighted}} weighted · {{count}} open', newDeal: 'New deal',
     search: 'Search deals or companies', allPriorities: 'All priorities', allStatuses: 'All statuses', allValues: 'All field values', colTask: 'Next task', board: 'Board', list: 'List',
     empty: 'No deals yet', emptyDesc: 'Create your first opportunity or load sample data from Settings.',

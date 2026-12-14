@@ -2,7 +2,7 @@ import { useDraggable } from '@dnd-kit/core'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { CalendarDays, Hourglass, Timer } from 'lucide-react'
+import { CalendarDays, Hourglass, Timer, Weight } from 'lucide-react'
 import { CompanyLogo, PersonAvatar } from '@/components/common/avatars'
 import { FieldChips } from '@/features/fields/FieldChips'
 import { dealWarnings, useCustomFields } from '@/features/fields/useFields'
@@ -10,6 +10,7 @@ import { useCrm } from '@/hooks/useData'
 import { useNextTasks } from '@/hooks/useNextTasks'
 import { daysInStage, daysSince, isCloseOverdue, isStageOverdue, isStale } from '@/lib/metrics'
 import { spring } from '@/lib/motion'
+import { formatNumberInput } from '@/lib/number-input'
 import type { Deal } from '@/lib/types'
 import { cn, fullName, money, shortDate } from '@/lib/utils'
 import { PriorityFlag } from './bits'
@@ -37,6 +38,18 @@ function CardMeta({ deal }: { deal: Deal }) {
           <Hourglass className="size-3" /> {t('deals.idle', { days: daysSince(deal.updated_at) })}
         </span>
       )}
+    </div>
+  )
+}
+
+/** "120 kg · 25 000 so'm/kg" for goods sold by weight. */
+function WeightLine({ deal }: { deal: Deal }) {
+  const { t } = useTranslation()
+  const kg = t('deals.kg', { value: formatNumberInput(String(deal.volume_kg)) })
+  return (
+    <div className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+      <Weight className="size-3 shrink-0" />
+      <span className="truncate tabular-nums">{deal.price_per_kg != null ? `${kg} · ${t('deals.perKg', { price: money(deal.price_per_kg, deal.currency) })}` : kg}</span>
     </div>
   )
 }
@@ -84,6 +97,7 @@ export function DealCardBody({ deal, overlay }: { deal: Deal; overlay?: boolean 
           <span className="truncate">{company.name}</span>
         </div>
       )}
+      {deal.volume_kg != null && <WeightLine deal={deal} />}
       <FieldChips deal={deal} fields={fields} className="mt-1.5" />
       <div className="mt-2 flex items-center justify-between gap-2">
         {deal.amount > 0 ? <span className="text-[13px] font-semibold tabular-nums">{money(deal.amount, deal.currency)}</span>

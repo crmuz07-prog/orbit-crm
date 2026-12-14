@@ -64,6 +64,9 @@ export interface Deal extends Row, Owned {
   stage_id: string
   amount: number
   currency: string
+  /** Goods sold by weight: amount = volume × price per kg. */
+  volume_kg: number | null
+  price_per_kg: number | null
   expected_close_date: string | null
   priority: Priority
   source: string | null

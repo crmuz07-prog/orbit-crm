@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Field } from './form-fields'
 import { IconButton } from './icon-button'
+import { cn } from '@/lib/utils'
 
 const MAX_SIDE = 256
 
@@ -33,33 +34,50 @@ async function downsize(file: File): Promise<string> {
   }
 }
 
-/** Picture picker with a preview; `""` = no picture. */
-export function ImageField({ label, value, onChange, wide }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean }) {
+/** Opens the file picker and hands back the downsized picture; render `input` once somewhere in the component. */
+export function useImagePicker(onPick: (dataUrl: string) => void) {
   const { t } = useTranslation()
-  const input = useRef<HTMLInputElement>(null)
-  const errorId = useId()
+  const ref = useRef<HTMLInputElement>(null)
   const [error, setError] = useState<string>()
-
   const pick = async (file: File | undefined) => {
     if (!file) return
     setError(undefined)
-    try { onChange(await downsize(file)) } catch { setError(t('validation.image')) }
+    try { onPick(await downsize(file)) } catch { setError(t('validation.image')) }
   }
+  const input = (
+    <input ref={ref} type="file" accept="image/png,image/jpeg,image/webp" hidden
+      onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
+  )
+  return { open: () => ref.current?.click(), input, error }
+}
+
+/** Picture picker with a preview; `""` = no picture. */
+export function ImageField({ label, value, onChange, wide }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean }) {
+  const { t } = useTranslation()
+  const errorId = useId()
+  const picker = useImagePicker(onChange)
 
   return (
-    <Field label={label} wide={wide} error={error} errorId={errorId}>
+    <Field label={label} wide={wide} error={picker.error} errorId={errorId}>
       <div className="flex items-center gap-3">
-        <button type="button" onClick={() => input.current?.click()} aria-label={value ? t('fields.changeImage') : t('fields.addImage')}
-          className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-foreground/15 text-muted-foreground transition hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {value ? <img src={value} alt="" className="size-full object-cover" /> : <ImagePlus className="size-5" />}
-        </button>
-        <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>
+        <ImageTile src={value} onClick={picker.open} label={value ? t('fields.changeImage') : t('fields.addImage')} />
+        <Button type="button" variant="outline" size="sm" onClick={picker.open}>
           {value ? t('fields.changeImage') : t('fields.addImage')}
         </Button>
         {value && <IconButton label={t('fields.removeImage')} onClick={() => onChange('')} className="size-8 text-muted-foreground"><X /></IconButton>}
-        <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden
-          onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = '' }} />
+        {picker.input}
       </div>
     </Field>
+  )
+}
+
+/** The square picture (or an "add" placeholder) that opens the picker. */
+export function ImageTile({ src, onClick, label, className }: { src?: string | null; onClick?: () => void; label: string; className?: string }) {
+  return (
+    <button type="button" onClick={onClick} disabled={!onClick} aria-label={label} title={label}
+      className={cn('flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-foreground/15 text-muted-foreground transition enabled:hover:border-primary/40 enabled:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        src && 'border-solid', className)}>
+      {src ? <img src={src} alt="" className="size-full object-cover" /> : <ImagePlus className="size-5" />}
+    </button>
   )
 }

@@ -66,3 +66,9 @@ def test_a_completed_task_keeps_its_result(client: TestClient, auth: Headers) ->
     done = client.patch(f"/api/activities/{task['id']}", headers=auth, json={"done": True, "result": "Agreed on a demo"}).json()
     assert done["done"] is True and done["result"] == "Agreed on a demo"
 
+
+def test_deal_volume_and_price_per_kg(client: TestClient, auth: Headers) -> None:
+    stage = client.get("/api/stages", headers=auth).json()[0]["id"]
+    deal = client.post("/api/deals", headers=auth, json={"title": "Paket", "stage_id": stage, "volume_kg": 120, "price_per_kg": 25000, "amount": 3_000_000}).json()
+    assert (deal["volume_kg"], deal["price_per_kg"], deal["amount"]) == (120, 25000, 3_000_000)
+    assert client.patch(f"/api/deals/{deal['id']}", headers=auth, json={"volume_kg": -1}).status_code == 422

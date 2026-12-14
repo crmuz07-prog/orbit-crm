@@ -10,6 +10,7 @@ import { LostReasonDialog } from '@/features/deals/LostReasonDialog'
 import { useMoveDeal } from '@/features/deals/useMoveDeal'
 import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
 import { DealInfo } from '@/features/record/DealInfo'
+import { DealPicture } from '@/features/deals/DealPicture'
 import { LeadSource } from '@/features/record/LeadSource'
 import { InfoHeader, RecordCard } from '@/features/record/RecordCard'
 import { StageSelector } from '@/features/record/StageSelector'
@@ -71,6 +72,7 @@ export default function DealDetailPage() {
         info={
           <>
             <InfoHeader back={<BackLink to="/deals" label={t('nav.deals')} />} title={deal.title} shortId={deal.id.slice(0, 8).toUpperCase()}
+              media={<DealPicture deal={deal} readOnly={!can('deals', 'edit')} />}
               actions={<DealActions deal={deal} onLost={() => setLostTarget(stages.find((s) => s.is_lost) ?? null)} />}>
               <StageSelector deal={deal} onPick={pick} readOnly={!can('deals', 'edit')} />
             </InfoHeader>
