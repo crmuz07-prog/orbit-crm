@@ -69,8 +69,9 @@ export default function CompanyDetailPage() {
                 <PersonAvatar name={fullName(c)} size="xs" />
                 <span className="min-w-0 flex-1 truncate text-[13px]">
                   <span className="font-medium">{fullName(c)}</span>
-                  {(c.title ?? c.phone ?? c.email) && <span className="text-muted-foreground"> · {c.title ?? (c.phone ? displayPhone(c.phone) : c.email)}</span>}
+                  {c.title && <span className="text-muted-foreground"> · {c.title}</span>}
                 </span>
+                {(c.phone || c.email) && <span className="max-w-[45%] shrink-0 truncate text-xs tabular-nums text-muted-foreground">{c.phone ? displayPhone(c.phone) : c.email}</span>}
               </RowLink>
             )}
           />
