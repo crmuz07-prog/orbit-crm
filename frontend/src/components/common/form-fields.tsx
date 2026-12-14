@@ -107,7 +107,8 @@ interface SelectBoxProps {
 /** Select whose empty value is `""`; pass `emptyLabel` to make "nothing selected" a choice. */
 export function SelectBox({ value, onChange, options, emptyLabel, placeholder, className, ariaLabel }: SelectBoxProps) {
   return (
-    <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? '' : v)}>
+    // A required select (no "none" item) stays on "" so Radix shows the placeholder.
+    <Select value={value || (emptyLabel ? NONE : '')} onValueChange={(v) => onChange(v === NONE ? '' : v)}>
       <SelectTrigger className={className} aria-label={ariaLabel} title={ariaLabel}>
         <SelectValue placeholder={emptyLabel ?? placeholder ?? '—'} />
       </SelectTrigger>
