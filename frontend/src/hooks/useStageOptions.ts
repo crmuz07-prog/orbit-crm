@@ -16,19 +16,23 @@ export function useOpenStageOptions() {
   return openStages(pipelines, stages, labels)
 }
 
+export type BoardKind = 'clients' | 'deals'
+
 /**
- * Where a Telegram lead may land: Clients-board stages first (a client card, no deal), then deal stages. `fallback`
- * names the default — the first stage of the default client pipeline.
+ * Where a Telegram lead lands, as section → pipeline → stage (the setting stores only the stage). An unset stage means
+ * the first stage of the default client pipeline; picking a section or pipeline jumps to its first open stage.
  */
-export function useLeadStageOptions() {
-  const labels = useLabels()
+export function useLeadPlacement(stageId: string | null) {
   const { stages } = useCrm()
-  const clients = usePipelines('clients').pipelines
-  const deals = usePipelines('deals').pipelines
-  const main = clients.find((p) => p.is_default) ?? clients[0]
-  const first = main ? stagesOf(stages, main.id)[0] : undefined
+  const byKind: Record<BoardKind, Pipeline[]> = { clients: usePipelines('clients').pipelines, deals: usePipelines('deals').pipelines }
+  const openOf = (pipelineId: string | undefined) => stagesOf(stages, pipelineId).filter((s) => !s.is_won && !s.is_lost)
+  const main = (kind: BoardKind) => byKind[kind].find((p) => p.is_default) ?? byKind[kind][0]
+  const chosen = stages.find((s) => s.id === stageId)
+  const kind: BoardKind = chosen && byKind.deals.some((p) => p.id === chosen.pipeline_id) ? 'deals' : 'clients'
+  const pipeline = chosen ? byKind[kind].find((p) => p.id === chosen.pipeline_id) : main('clients')
   return {
-    options: [...openStages(clients, stages, labels), ...openStages(deals, stages, labels)],
-    fallback: main && first ? `${labels.pipeline(main.name)} · ${labels.stage(first.name)}` : undefined,
+    kind, pipelines: byKind[kind], pipeline, stages: openOf(pipeline?.id), stage: chosen ?? openOf(pipeline?.id)[0], isDefault: !chosen,
+    firstStageOf: (pipelineId: string) => openOf(pipelineId)[0]?.id,
+    mainPipeline: main,
   }
 }

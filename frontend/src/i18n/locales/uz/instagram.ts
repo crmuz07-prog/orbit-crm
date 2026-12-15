@@ -51,7 +51,7 @@ export const instagram: Locale<typeof en> = {
       notReady: 'Serverga TG_* maxfiy qiymatlarini qoʻshing (telegram-bot/README.md) — ungacha bu sozlamalar faqat tashqi botga taʼsir qiladi.',
     },
     today: 'Bugungi lidlar', lastLead: 'Oxirgi lid', skipped: 'Filtr oʻtkazib yuborgan', heartbeat: 'Oxirgi aloqa', lastError: 'Xato {{time}}',
-    routing: 'Lidlar qayerga tushadi', routingHint: 'Mijozlar voronkasi bosqichi tanlansa, lid Mijozlar boʻlimiga karta boʻlib tushadi (bitimsiz); savdo voronkasi bosqichi tanlansa, bitim ochiladi.', byDefault: '{{stage}} (standart)', stage: 'Yangi lidlar bosqichi', owner: 'Yangi lidlar masʼuli', likeInstagram: 'Instagram sozlamasidagidek',
+    routing: 'Lidlar qayerga tushadi', routingHint: 'Yangi lid qaysi boʻlim, voronka va bosqichga tushishini tanlang.', section: 'Boʻlim', pipeline: 'Voronka', sections: { clients: 'Mijozlar (karta, bitimsiz)', deals: 'Bitimlar (bitim ochiladi)' }, defaultPlace: 'Standart: asosiy Mijozlar voronkasining birinchi bosqichi. Oʻzgartirish uchun boshqasini tanlang.', stage: 'Bosqich', owner: 'Yangi lidlar masʼuli', likeInstagram: 'Instagram sozlamasidagidek',
     byRotation: 'Navbat bilan (pastda)', rotation: 'Menejerlarga navbat bilan taqsimlash',
     rotationHint: 'Har bir yangi lid belgilangan menejerlarning navbatdagisiga tushadi. Qayta murojaat oʻz kartasida qoladi.',
     filters: 'Qaysi lidlar olinadi', filtersHint: 'Boʻsh maydonlar hammasini oladi. Yangi lidlarga qoʻllanadi; CRMʼdagi lidlar oʻzgarmaydi.',

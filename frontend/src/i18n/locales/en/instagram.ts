@@ -48,7 +48,7 @@ export const instagram = {
       notReady: 'Add the TG_* secrets to the server (telegram-bot/README.md) — until then these settings only apply to an external bot.',
     },
     today: 'Leads today', lastLead: 'Last lead', skipped: 'Skipped by filters', heartbeat: 'Last check-in', lastError: 'Error {{time}}',
-    routing: 'Where leads go', routingHint: 'A Clients pipeline stage adds the person to the Clients board (no deal yet); a deal pipeline stage opens a deal.', byDefault: '{{stage}} (default)', stage: 'Stage for new leads', owner: 'Owner of new leads', likeInstagram: 'As in the Instagram settings',
+    routing: 'Where leads go', routingHint: 'Choose the section, pipeline and stage a new lead lands in.', section: 'Section', pipeline: 'Pipeline', sections: { clients: 'Clients (card, no deal)', deals: 'Deals (opens a deal)' }, defaultPlace: 'Default: the first stage of the main Clients pipeline. Pick another to change it.', stage: 'Stage', owner: 'Owner of new leads', likeInstagram: 'As in the Instagram settings',
     byRotation: 'In turn (below)', rotation: 'Share among managers in turn',
     rotationHint: 'Each new lead goes to the next ticked manager. A repeat enquiry stays with the deal it belongs to.',
     filters: 'Which leads to take', filtersHint: 'Empty fields take everything. Applied to new leads; leads already in the CRM stay.',
