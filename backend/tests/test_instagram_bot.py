@@ -36,7 +36,7 @@ def test_a_resent_message_changes_nothing(client: TestClient, auth: Headers) -> 
     headers = bot(client, auth)
     first = client.post(URL, headers=headers, json=lead("tg:-100:2")).json()
     again = client.post(URL, headers=headers, json=lead("tg:-100:2")).json()
-    assert again == {"id": first["id"], "created": False}
+    assert again == {"id": first["id"], "created": False, "skipped": None}
     assert len(contacts_named(client, auth, "mira.nda")) == 1
 
 

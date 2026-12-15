@@ -19,6 +19,7 @@ from app.services.telegram_leads.parser import parse_lead
 
 log = logging.getLogger("telegram_leads")
 RETRY_MAX = 300
+BEAT = 30  # seconds between heartbeats / on-off checks
 
 
 class LeadReader:
@@ -35,19 +36,21 @@ class LeadReader:
         username = (getattr(sender, "username", None) or "").lower()
         return not self.senders or username in self.senders or str(message.sender_id) in self.senders
 
-    async def handle(self, message: Any) -> bool:
+    async def handle(self, message: Any, live: bool = True) -> bool:
         lead = parse_lead(message.raw_text or "")
         if lead is None or not await self.allowed(message):
             return False
         async with self.lock:
             try:
-                created = await asyncio.to_thread(sink.store, self.sessions, self.settings.tg_leads_token, lead, message.chat_id, message.id)
-            except Exception:  # noqa: BLE001 — one bad message must not stop the listener
+                outcome = await asyncio.to_thread(sink.store, self.sessions, self.settings.tg_leads_token, lead, message.chat_id, message.id, live)
+            except Exception as error:  # noqa: BLE001 — one bad message must not stop the listener
                 log.exception("Telegram: lead %s was not stored", message.id)
+                await asyncio.to_thread(sink.beat, self.sessions, self.settings.tg_leads_token, f"{type(error).__name__}: {error}")
                 return False
-        if created:
-            log.info("Telegram: lead stored (%s %s)", lead.phone or lead.telegram or "", lead.username or lead.name or "")
-        return created
+        if outcome.created or outcome.skipped:
+            log.info("Telegram: lead %s (%s %s)", outcome.skipped and f"skipped: {outcome.skipped}" or "stored",
+                     lead.phone or lead.telegram or "", lead.username or lead.name or "")
+        return outcome.created
 
 
 def _chat(value: str) -> int | str:
@@ -65,17 +68,41 @@ async def listen(settings: Settings) -> None:
         reader = LeadReader(settings)
         client.add_event_handler(reader.handle, events.NewMessage(chats=chat))
         since = await asyncio.to_thread(sink.last_seen, SessionLocal, settings.tg_leads_token, utils.get_peer_id(chat))
-        caught = [await reader.handle(m) async for m in client.iter_messages(chat, min_id=since, reverse=True)]
+        caught = [await reader.handle(m, live=False) async for m in client.iter_messages(chat, min_id=since, reverse=True)]
         log.info("Telegram: listening to %s (caught up %s new leads)", getattr(chat, "title", chat), sum(caught))
-        await client.run_until_disconnected()  # type: ignore[misc]
+        watchdog = asyncio.create_task(_watch(settings, client))
+        try:
+            await client.run_until_disconnected()  # type: ignore[misc]
+        finally:
+            watchdog.cancel()
     finally:
         await client.disconnect()  # type: ignore[func-returns-value]
+
+
+async def _beat(settings: Settings, error: str | None = None) -> bool:
+    """Heartbeat for the settings screen; returns whether the bot is switched on (on when the CRM can't be asked)."""
+    try:
+        return await asyncio.to_thread(sink.beat, SessionLocal, settings.tg_leads_token, error)
+    except Exception:  # noqa: BLE001
+        log.exception("Telegram: heartbeat failed")
+        return True
+
+
+async def _watch(settings: Settings, client: TelegramClient) -> None:
+    """Switching the bot off in the CRM disconnects it within a beat."""
+    while await _beat(settings):
+        await asyncio.sleep(BEAT)
+    log.info("Telegram: switched off in the CRM")
+    await client.disconnect()  # type: ignore[func-returns-value]
 
 
 async def supervise(settings: Settings) -> None:
     await asyncio.sleep(settings.tg_start_delay)
     failures = 0
     while True:
+        if not await _beat(settings):
+            await asyncio.sleep(BEAT)  # switched off: wait, then catch up from the last stored lead when on again
+            continue
         try:
             await listen(settings)
             failures = 0
@@ -83,9 +110,11 @@ async def supervise(settings: Settings) -> None:
             raise
         except PermissionError as error:
             log.error("Telegram: %s", error)
+            await _beat(settings, str(error))
             failures = 10  # a revoked session will not fix itself quickly: retry rarely
-        except Exception:  # noqa: BLE001
+        except Exception as error:  # noqa: BLE001
             log.exception("Telegram: listener stopped")
+            await _beat(settings, f"{type(error).__name__}: {error}")
             failures += 1
         await asyncio.sleep(min(RETRY_MAX, 5 * 2 ** failures))
 

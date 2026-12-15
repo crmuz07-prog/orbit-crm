@@ -29,8 +29,9 @@ def contact_by_instagram(db: Session, workspace_id: str, instagram_id: str) -> C
     return db.scalar(select(Contact).where(Contact.workspace_id == workspace_id, Contact.instagram_id == instagram_id))
 
 
-def new_contact(db: Session, integration: InstagramIntegration, first_name: str, last_name: str = "", **fields: str | None) -> Contact:
-    contact = Contact(workspace_id=integration.workspace_id, owner_id=integration.owner_id, first_name=first_name[:80] or SOURCE,
+def new_contact(db: Session, integration: InstagramIntegration, first_name: str, last_name: str = "", owner_id: str | None = None,
+                **fields: str | None) -> Contact:
+    contact = Contact(workspace_id=integration.workspace_id, owner_id=owner_id or integration.owner_id, first_name=first_name[:80] or SOURCE,
                       last_name=last_name[:80], **fields)
     db.add(contact)
     db.flush()
@@ -48,13 +49,15 @@ def matching_contact(db: Session, integration: InstagramIntegration, phone: str 
 
 
 def open_lead(db: Session, integration: InstagramIntegration, contact: Contact, kind: str, external_id: str,
-              ad_id: str | None = None, form_id: str | None = None, at: datetime | None = None) -> InboundLead:
-    """The lead entry plus an open deal for it (amoCRM "incoming lead" → first stage)."""
-    stage = target_stage(db, integration)
+              ad_id: str | None = None, form_id: str | None = None, at: datetime | None = None,
+              stage: Stage | None = None, owner_id: str | None = None) -> InboundLead:
+    """The lead entry plus an open deal for it (amoCRM "incoming lead" → first stage); a channel may choose both."""
+    stage = stage or target_stage(db, integration)
+    owner_id = owner_id or integration.owner_id
     deal = None
     if stage:
         name = f"{contact.first_name} {contact.last_name}".strip()
-        deal = Deal(workspace_id=integration.workspace_id, owner_id=integration.owner_id, title=f"{SOURCE} · {name}"[:200],
+        deal = Deal(workspace_id=integration.workspace_id, owner_id=owner_id, title=f"{SOURCE} · {name}"[:200],
                     contact_id=contact.id, stage_id=stage.id, source=SOURCE, stage_entered_at=utcnow())
         db.add(deal)
         db.flush()

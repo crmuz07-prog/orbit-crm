@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/073-telegram-listener-on-render.md](docs/prompts/073-telegram-listener-on-render.md)
+Latest: [docs/prompts/074-telegram-bot-controls.md](docs/prompts/074-telegram-bot-controls.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -78,3 +78,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [071 — Company card lists each person's phone](docs/prompts/071-company-people-phone.md)
 - [072 — Telegram lead bot inside the project](docs/prompts/072-telegram-lead-bot.md)
 - [073 — Telegram lead listener runs inside the API (Render)](docs/prompts/073-telegram-listener-on-render.md)
+- [074 — Telegram bot controls in the CRM](docs/prompts/074-telegram-bot-controls.md)

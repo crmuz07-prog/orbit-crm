@@ -1,6 +1,8 @@
 """Leads from the Telegram bot (telegram-bot/): Convers reads the Instagram Direct, posts a summary to a Telegram group,
 the bot forwards it here. It lands like a Direct conversation: contact, Instagram lead, open deal and a note."""
 
+from dataclasses import dataclass
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -8,6 +10,7 @@ from app.core.db import utcnow
 from app.core.phones import normalize_phone
 from app.models import Activity, Contact, Deal, InboundLead, InstagramIntegration, Stage
 from app.schemas.instagram import BotLeadIn
+from app.services import telegram_rules
 from app.services.instagram_leads import lead_for, new_contact, open_lead
 from app.services.phone_match import find_contact
 
@@ -19,18 +22,22 @@ def _delivered(db: Session, workspace_id: str, external_id: str) -> Activity | N
     return db.scalar(select(Activity).where(Activity.workspace_id == workspace_id, Activity.external_id == external_id))
 
 
-def _contact(db: Session, integration: InstagramIntegration, lead: BotLeadIn, phone: str | None) -> Contact:
-    """Same phone, else same Instagram username, else a new person — a returning customer is not duplicated."""
-    if phone and (found := find_contact(db, integration.workspace_id, phone)):
+def _existing_contact(db: Session, workspace_id: str, lead: BotLeadIn, phone: str | None) -> Contact | None:
+    """Same phone, else same Instagram username — a returning customer is not duplicated."""
+    if phone and (found := find_contact(db, workspace_id, phone)):
         return found
+    username = (lead.instagram_username or "").lstrip("@")
+    if not username:
+        return None
+    query = select(Contact).where(Contact.workspace_id == workspace_id, func.lower(Contact.instagram_username) == username.lower())
+    return db.scalars(query).first()
+
+
+def _new_contact(db: Session, integration: InstagramIntegration, lead: BotLeadIn, phone: str | None, owner_id: str | None) -> Contact:
     username = (lead.instagram_username or "").lstrip("@") or None
-    if username:
-        query = select(Contact).where(Contact.workspace_id == integration.workspace_id, func.lower(Contact.instagram_username) == username.lower())
-        if found := db.scalars(query).first():
-            return found
     name = lead.name or (f"@{username}" if username else phone or "Instagram")
     first, _, last = name.partition(" ")
-    return new_contact(db, integration, first, last, phone=phone, instagram_username=username)
+    return new_contact(db, integration, first, last, owner_id=owner_id, phone=phone, instagram_username=username)
 
 
 def _enrich(contact: Contact, lead: BotLeadIn, phone: str | None) -> None:
@@ -61,23 +68,38 @@ def _note_body(lead: BotLeadIn) -> str:
     return "\n".join(line for line in lines if line).strip()
 
 
-def ingest(db: Session, integration: InstagramIntegration, lead: BotLeadIn) -> tuple[str, bool]:
-    """Returns (deal or lead id, whether anything new was written); a repeated delivery changes nothing."""
+@dataclass(frozen=True)
+class Outcome:
+    id: str | None  # the deal (or lead) the message landed on
+    created: bool  # False: a repeated delivery, or skipped
+    skipped: str | None = None  # telegram_rules.skip_reason
+
+
+def ingest(db: Session, integration: InstagramIntegration, lead: BotLeadIn, count_skip: bool = True) -> Outcome:
+    """Stores one Convers lead by the workspace's Telegram rules; a repeated delivery changes nothing. A catch-up re-reads
+    messages already judged, so it passes `count_skip=False` to keep the skipped counter honest."""
     external_id = PREFIX + lead.external_id.removeprefix(PREFIX)
     if done := _delivered(db, integration.workspace_id, external_id):
-        return done.deal_id or done.id, False
-    phone = normalize_phone(lead.phone)
-    contact = _contact(db, integration, lead, phone)
-    _enrich(contact, lead, phone)
-    at = lead.time or utcnow()
+        return Outcome(done.deal_id or done.id, False)
+    rules = telegram_rules.rules_for(db, integration.workspace_id)
+    if reason := telegram_rules.skip_reason(rules, lead):
+        rules.skipped += count_skip and reason != "disabled"
+        db.commit()
+        return Outcome(None, False, reason)
+    phone, at = normalize_phone(lead.phone), lead.time or utcnow()
+    contact = _existing_contact(db, integration.workspace_id, lead, phone)
     # A repeat enquiry while the deal is open is a note on that deal, not a second lead (reports count people, not pings).
-    inbound = _open_deal_lead(db, integration.workspace_id, contact)
+    inbound = _open_deal_lead(db, integration.workspace_id, contact) if contact else None
     if inbound is None:
-        inbound = open_lead(db, integration, contact, "message", external_id, at=at)
+        owner = telegram_rules.next_owner(db, rules, integration)
+        contact = contact or _new_contact(db, integration, lead, phone, owner)
+        inbound = open_lead(db, integration, contact, "message", external_id, at=at, stage=telegram_rules.stage(db, rules, integration), owner_id=owner)
         inbound.platform, inbound.ad_name = "instagram", lead.ad
+    assert contact is not None
+    _enrich(contact, lead, phone)
     db.add(Activity(workspace_id=contact.workspace_id, owner_id=contact.owner_id, type="note", subject="Instagram lid (Convers)",
                     body=_note_body(lead) or None, external_id=external_id, contact_id=contact.id, deal_id=inbound.deal_id,
                     auto_logged=True, channel="instagram", created_at=at))
-    integration.last_event_at = utcnow()
+    integration.last_event_at = rules.last_lead_at = utcnow()
     db.commit()
-    return inbound.deal_id or inbound.id, True
+    return Outcome(inbound.deal_id or inbound.id, True)

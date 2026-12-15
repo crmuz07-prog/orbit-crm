@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import access, account, admin, auth, calls, entities, imports, instagram, instagram_connect, pipelines, reports, team, telephony, workspace
+from app.api.routes import access, account, admin, auth, calls, entities, imports, instagram, instagram_connect, pipelines, reports, team, telegram, telephony, workspace
 from app.core.config import get_settings
 from app.core.db import SessionLocal, engine
 from app.core.errors import DomainError
@@ -37,12 +37,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     migrate(engine)
     bootstrap_superadmin()
     broker.bind(asyncio.get_running_loop())
-    telegram = telegram_listener.start()
+    listener_task = telegram_listener.start()
     yield
-    if telegram:
-        telegram.cancel()
+    if listener_task:
+        listener_task.cancel()
         with suppress(asyncio.CancelledError):
-            await telegram
+            await listener_task
 
 
 def create_app() -> FastAPI:
@@ -72,7 +72,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     # pipelines before entities: /deals/{id}/stage-times must not be read as a deal id.
-    for module in (auth, account, team, access, admin, calls, pipelines, entities, imports, reports, telephony, instagram_connect, instagram, workspace):
+    for module in (auth, account, team, access, admin, calls, pipelines, entities, imports, reports, telephony, instagram_connect, instagram, telegram, workspace):
         app.include_router(module.router, prefix="/api")
     return app
 

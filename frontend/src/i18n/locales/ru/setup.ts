@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Личное', team: 'Команда', sales: 'Продажи', integrations: 'Интеграции', data: 'Данные' },
     nav: {
       profile: 'Профиль', members: 'Пользователи', roles: 'Роли и доступ', teams: 'Отделы продаж',
-      pipelines: 'Воронки и этапы', fields: 'Поля сделки', lostReasons: 'Причины отказа', telephony: 'Телефония', instagram: 'Instagram', data: 'Импорт и экспорт',
+      pipelines: 'Воронки и этапы', fields: 'Поля сделки', lostReasons: 'Причины отказа', telephony: 'Телефония', instagram: 'Instagram', telegram: 'Telegram-бот', data: 'Импорт и экспорт',
     },
     hideSections: 'Скрыть разделы', showSections: 'Показать разделы', navLabel: 'Разделы настроек',
     profile: { email: 'Логин (email)', emailHint: 'По нему вы входите в систему — чтобы изменить, обратитесь к администратору.', passwordHint: 'Не короче {{min}} символов.' },

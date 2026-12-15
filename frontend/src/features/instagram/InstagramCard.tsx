@@ -6,29 +6,22 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useMembers } from '@/features/team/useMembers'
-import { useCrm } from '@/hooks/useData'
-import { useLabels } from '@/hooks/useLabels'
-import { stagesOf, usePipelines } from '@/hooks/usePipelines'
+import { useOpenStageOptions } from '@/hooks/useStageOptions'
 import { timeAgo } from '@/lib/utils'
 import { InstagramConnect } from './InstagramConnect'
-import { BotSetup } from './BotSetup'
 import { ManualSetup } from './ManualSetup'
 import { useInstagramSettings } from './useInstagram'
 
 /** Settings → Integrations → Instagram (owners and admins): connect, where leads land, and a test lead. */
 export function InstagramCard() {
   const { t } = useTranslation()
-  const labels = useLabels()
   const actions = useInstagramSettings()
   const { settings, update, simulate } = actions
-  const { stages } = useCrm()
-  const { pipelines } = usePipelines()
+  const stageOptions = useOpenStageOptions()
   const { members } = useMembers()
   if (!settings) return <Skeleton className="h-72 rounded-2xl" />
 
   const connected = !!settings.page_id || (settings.has_app_secret && settings.has_access_token)
-  const stageOptions = pipelines.flatMap((p) => stagesOf(stages, p.id).filter((s) => !s.is_won && !s.is_lost)
-    .map((s) => ({ value: s.id, label: `${labels.pipeline(p.name)} · ${labels.stage(s.name)}` })))
   return (
     <Card>
       <CardHeader title={<span className="inline-flex items-center gap-2"><Instagram className="size-4 text-pink-500" /> {t('igSettings.title')}</span>}
@@ -42,7 +35,6 @@ export function InstagramCard() {
           <SelectField label={t('igSettings.owner')} value={settings.owner_id ?? ''} emptyLabel={t('owner.unassigned')}
             options={members.map((m) => ({ value: m.user_id, label: m.full_name }))} onChange={(v) => update.mutate({ owner_id: v || null })} />
         </div>
-        <BotSetup settings={settings} />
         <div className="flex flex-wrap items-center gap-2 border-t border-foreground/[0.06] pt-3">
           <Button variant="outline" size="sm" disabled={simulate.isPending} onClick={() => simulate.mutate('message')}><FlaskConical /> {t('instagram.simulateMessage')}</Button>
           <Button variant="outline" size="sm" disabled={simulate.isPending} onClick={() => simulate.mutate('lead_form')}><FlaskConical /> {t('instagram.simulateLead')}</Button>

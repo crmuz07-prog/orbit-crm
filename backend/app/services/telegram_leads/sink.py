@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Activity
 from app.schemas.instagram import BotLeadIn
-from app.services import instagram, instagram_bot
+from app.services import instagram, instagram_bot, telegram_rules
 from app.services.telegram_leads.parser import Lead
 
 # Convers stamps leads in Uzbekistan time; the server clock is UTC.
@@ -37,8 +37,13 @@ def last_seen(sessions: Sessions, token: str, chat_id: int) -> int:
         return max((int(i.removeprefix(prefix)) for i in ids if i and i.removeprefix(prefix).isdigit()), default=0)
 
 
-def store(sessions: Sessions, token: str, lead: Lead, chat_id: int, message_id: int) -> bool:
-    """True when the lead was new (a repeat of the same message changes nothing)."""
+def store(sessions: Sessions, token: str, lead: Lead, chat_id: int, message_id: int, live: bool = True) -> instagram_bot.Outcome:
     with sessions() as db:
         integration = instagram.integration_by_token(db, token)
-        return instagram_bot.ingest(db, integration, payload(lead, chat_id, message_id))[1]
+        return instagram_bot.ingest(db, integration, payload(lead, chat_id, message_id), count_skip=live)
+
+
+def beat(sessions: Sessions, token: str, error: str | None = None) -> bool:
+    """Heartbeat (plus the last error) for the settings screen; returns whether the bot is switched on."""
+    with sessions() as db:
+        return telegram_rules.beat(db, instagram.integration_by_token(db, token).workspace_id, error)

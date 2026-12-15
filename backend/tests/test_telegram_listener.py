@@ -82,3 +82,12 @@ def test_convers_time_is_uzbekistan_time() -> None:
 def test_the_listener_is_off_unless_configured() -> None:
     assert not Settings().telegram_enabled
     assert Settings(tg_api_id=1, tg_api_hash="h", tg_session="s", tg_source_chat="-100", tg_leads_token="t").telegram_enabled
+
+
+def test_heartbeat_reports_on_off_and_keeps_the_error(client: TestClient, auth: Headers) -> None:
+    token = reader(client, auth).settings.tg_leads_token
+    assert sink.beat(db_session, token) is True
+    client.patch("/api/telegram/settings", headers=auth, json={"enabled": False})
+    assert sink.beat(db_session, token, "FloodWaitError: wait 30 seconds") is False
+    status = client.get("/api/telegram/settings", headers=auth).json()
+    assert status["last_error"].startswith("FloodWaitError") and status["heartbeat_at"] and status["connected"] is False

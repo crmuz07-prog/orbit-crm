@@ -84,8 +84,8 @@ def bot_lead(payload: BotLeadIn, db: DB, authorization: str | None = Header(defa
     token = (authorization or "").removeprefix("Bearer ").strip()
     if not token:
         raise Unauthorized("Missing bot token", "invalid_token")
-    record_id, created = instagram_bot.ingest(db, instagram.integration_by_token(db, token), payload)
-    return {"id": record_id, "created": created}
+    outcome = instagram_bot.ingest(db, instagram.integration_by_token(db, token), payload)
+    return {"id": outcome.id, "created": outcome.created, "skipped": outcome.skipped}
 
 
 @router.post("/simulate")

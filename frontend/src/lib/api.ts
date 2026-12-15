@@ -1,6 +1,6 @@
 import type {
   AccessOverview, Activity, Attribution, ColumnMap, ImportPreview, ImportResult, LeadReport, AdminUser, AuthConfig, CallDirection, CallLog, CallStats, CompanyPatch, Dashboard, LoginAttempt, MemberPatch, NewLogin,
-  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, Pipeline, PipelineKind, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
+  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, TelegramPatch, TelegramSettings, Pipeline, PipelineKind, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
 } from './types'
 import { download, http } from './http'
 
@@ -95,6 +95,11 @@ export const instagramApi = {
   simulate: (kind: SimulateKind, extra: { name?: string; text?: string; phone?: string; ad_id?: string } = {}) => http<{ received: number }>('POST', '/instagram/simulate', { kind, ...extra }),
   reply: (contact_id: string, text: string) => http<Activity>('POST', '/instagram/reply', { contact_id, text }),
   stats: (days: number) => http<InstagramStats>('GET', `/instagram/stats?days=${days}`),
+}
+
+export const telegramApi = {
+  settings: () => http<TelegramSettings>('GET', '/telegram/settings'),
+  update: (patch: TelegramPatch) => http<TelegramSettings>('PATCH', '/telegram/settings', patch),
 }
 
 export const importApi = {

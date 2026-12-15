@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import {
-  Ban, Database, Instagram, ListChecks, Phone, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
+  Ban, Database, Instagram, ListChecks, Phone, Send, ShieldCheck, SlidersHorizontal, UserCircle, Users, UsersRound, type LucideIcon,
 } from 'lucide-react'
 import { AccessRolesCard } from '@/features/access/AccessRolesCard'
 import { SalesTeamsCard } from '@/features/access/SalesTeamsCard'
@@ -8,6 +8,7 @@ import { useAccessConfig } from '@/features/access/useAccessConfig'
 import { CustomFieldsCard } from '@/features/fields/CustomFieldsCard'
 import { LostReasonsCard } from '@/features/fields/LostReasonsCard'
 import { InstagramCard } from '@/features/instagram/InstagramCard'
+import { TelegramCard } from '@/features/telegram/TelegramCard'
 import { TeamCard } from '@/features/team/TeamCard'
 import { TelephonyCard } from '@/features/telephony/TelephonyCard'
 import { ProfileSection } from './ProfileSection'
@@ -54,5 +55,6 @@ export const SECTIONS: Section[] = [
   { id: 'lostReasons', group: 'sales', icon: Ban, admin: true, render: () => <LostReasonsCard /> },
   { id: 'telephony', group: 'integrations', icon: Phone, admin: true, render: () => <TelephonyCard /> },
   { id: 'instagram', group: 'integrations', icon: Instagram, admin: true, render: () => <InstagramCard /> },
+  { id: 'telegram', group: 'integrations', icon: Send, admin: true, render: () => <TelegramCard /> },
   { id: 'data', group: 'data', icon: Database, admin: true, render: () => <DataCard /> },
 ]

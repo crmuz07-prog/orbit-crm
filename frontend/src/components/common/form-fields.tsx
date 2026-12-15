@@ -102,13 +102,14 @@ interface SelectBoxProps {
   className?: string
   /** Name for screen readers when no visible label sits next to it (rows in a table). */
   ariaLabel?: string
+  disabled?: boolean
 }
 
 /** Select whose empty value is `""`; pass `emptyLabel` to make "nothing selected" a choice. */
-export function SelectBox({ value, onChange, options, emptyLabel, placeholder, className, ariaLabel }: SelectBoxProps) {
+export function SelectBox({ value, onChange, options, emptyLabel, placeholder, className, ariaLabel, disabled }: SelectBoxProps) {
   return (
     // A required select (no "none" item) stays on "" so Radix shows the placeholder.
-    <Select value={value || (emptyLabel ? NONE : '')} onValueChange={(v) => onChange(v === NONE ? '' : v)}>
+    <Select value={value || (emptyLabel ? NONE : '')} onValueChange={(v) => onChange(v === NONE ? '' : v)} disabled={disabled}>
       <SelectTrigger className={className} aria-label={ariaLabel} title={ariaLabel}>
         <SelectValue placeholder={emptyLabel ?? placeholder ?? '—'} />
       </SelectTrigger>

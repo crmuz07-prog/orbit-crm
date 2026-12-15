@@ -5,9 +5,9 @@ import { RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/common/confirm-dialog'
 import { CopyField } from '@/components/common/copy-field'
+import { CheckField } from '@/components/common/check-field'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Skeleton } from '@/components/ui/skeleton'
 import { telephonyApi } from '@/lib/api'
 import { publicApiUrl } from '@/lib/http'
@@ -36,14 +36,6 @@ function useTelephony() {
   return { settings: query.data, update, rotate }
 }
 
-function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <label className="flex cursor-pointer items-center gap-2 text-sm">
-      <Checkbox checked={checked} onCheckedChange={(v) => onChange(v === true)} className="rounded-md" /> {label}
-    </label>
-  )
-}
-
 /** Settings → Telephony: connect a PBX by webhook and test the pipeline with the simulator. */
 export function TelephonyCard() {
   const { t } = useTranslation()
@@ -70,8 +62,8 @@ export function TelephonyCard() {
           <p className="text-xs text-muted-foreground">{t('telephony.signatureHint')}</p>
         </div>
         <div className="space-y-2">
-          <Toggle label={t('telephony.createUnknown')} checked={settings.create_unknown_contacts} onChange={(v) => update.mutate({ create_unknown_contacts: v })} />
-          <Toggle label={t('telephony.callbackTask')} checked={settings.callback_task_on_missed} onChange={(v) => update.mutate({ callback_task_on_missed: v })} />
+          <CheckField label={t('telephony.createUnknown')} checked={settings.create_unknown_contacts} onChange={(v) => update.mutate({ create_unknown_contacts: v })} />
+          <CheckField label={t('telephony.callbackTask')} checked={settings.callback_task_on_missed} onChange={(v) => update.mutate({ callback_task_on_missed: v })} />
         </div>
         <details className="glass-subtle rounded-xl p-3 text-sm">
           <summary className="cursor-pointer font-medium">{t('telephony.payload')}</summary>
