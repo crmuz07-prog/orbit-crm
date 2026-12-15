@@ -46,8 +46,22 @@ class Settings(BaseSettings):
     meta_verify_token: str | None = None
     # Facebook Login for Business configuration id; when unset the dialog asks for the scopes directly.
     meta_config_id: str | None = None
+    # Convers leads from a Telegram group (app/services/telegram_leads). Off unless the session and token are set.
+    tg_api_id: int = 0
+    tg_api_hash: str = ""
+    tg_session: str = ""  # Telethon StringSession (telegram-bot/make_session.py)
+    tg_source_chat: str = ""  # group id (-100...) or @username
+    tg_leads_token: str = ""  # the workspace's bot token (Settings → Instagram → Telegram bot)
+    tg_source_senders: str = ""  # optional: only these bots (comma-separated usernames or ids)
+    tg_only_bots: bool = True
+    # A redeploy starts the new instance before the old one stops; one auth key used from two places can be revoked.
+    tg_start_delay: int = 60
     # Per-IP limits on the sign-in / recovery endpoints (tests switch them off).
     rate_limit_enabled: bool = True
+
+    @property
+    def telegram_enabled(self) -> bool:
+        return bool(self.tg_api_id and self.tg_api_hash and self.tg_session and self.tg_source_chat and self.tg_leads_token)
 
     @property
     def is_production(self) -> bool:

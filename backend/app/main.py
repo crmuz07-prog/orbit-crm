@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -18,6 +18,7 @@ from app.core.headers import security_headers
 from app.core.validation import validation_error
 from app.services.admin import ensure_superadmin
 from app.services.events import broker
+from app.services.telegram_leads import listener as telegram_listener
 
 # App loggers (e.g. links logged when SMTP is not configured) must reach the platform logs.
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -36,7 +37,12 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     migrate(engine)
     bootstrap_superadmin()
     broker.bind(asyncio.get_running_loop())
+    telegram = telegram_listener.start()
     yield
+    if telegram:
+        telegram.cancel()
+        with suppress(asyncio.CancelledError):
+            await telegram
 
 
 def create_app() -> FastAPI:

@@ -1,0 +1,95 @@
+"""Convers → CRM inside the API process. Convers posts each Instagram lead to a Telegram group; a Telegram account in
+that group (Telethon user session — bots cannot see other bots' messages) reads it and stores it like the bot endpoint.
+
+Starts only when the `TG_*` settings are set. After a restart it first catches up from the last message already in
+the CRM, then follows new messages; errors are logged and retried, never raised into the API.
+"""
+
+import asyncio
+import logging
+from typing import Any
+
+from telethon import TelegramClient, events, utils
+from telethon.sessions import StringSession
+
+from app.core.config import Settings, get_settings
+from app.core.db import SessionLocal
+from app.services.telegram_leads import sink
+from app.services.telegram_leads.parser import parse_lead
+
+log = logging.getLogger("telegram_leads")
+RETRY_MAX = 300
+
+
+class LeadReader:
+    """Turns group messages into CRM leads, one at a time (a catch-up and a live event may carry the same message)."""
+
+    def __init__(self, settings: Settings, sessions: sink.Sessions = SessionLocal) -> None:
+        self.settings, self.sessions, self.lock = settings, sessions, asyncio.Lock()
+        self.senders = {s.strip().lstrip("@").lower() for s in settings.tg_source_senders.split(",") if s.strip()}
+
+    async def allowed(self, message: Any) -> bool:
+        sender = await message.get_sender()
+        if self.settings.tg_only_bots and not getattr(sender, "bot", False):
+            return False
+        username = (getattr(sender, "username", None) or "").lower()
+        return not self.senders or username in self.senders or str(message.sender_id) in self.senders
+
+    async def handle(self, message: Any) -> bool:
+        lead = parse_lead(message.raw_text or "")
+        if lead is None or not await self.allowed(message):
+            return False
+        async with self.lock:
+            try:
+                created = await asyncio.to_thread(sink.store, self.sessions, self.settings.tg_leads_token, lead, message.chat_id, message.id)
+            except Exception:  # noqa: BLE001 — one bad message must not stop the listener
+                log.exception("Telegram: lead %s was not stored", message.id)
+                return False
+        if created:
+            log.info("Telegram: lead stored (%s %s)", lead.phone or lead.telegram or "", lead.username or lead.name or "")
+        return created
+
+
+def _chat(value: str) -> int | str:
+    return int(value) if value.lstrip("-").isdigit() else value
+
+
+async def listen(settings: Settings) -> None:
+    client = TelegramClient(StringSession(settings.tg_session), settings.tg_api_id, settings.tg_api_hash)
+    await client.connect()
+    try:
+        if not await client.is_user_authorized():
+            raise PermissionError("the Telegram session is not signed in (make a new TG_SESSION)")
+        await client.get_dialogs()  # fills the entity cache, so a numeric group id resolves
+        chat = await client.get_entity(_chat(settings.tg_source_chat))
+        reader = LeadReader(settings)
+        client.add_event_handler(reader.handle, events.NewMessage(chats=chat))
+        since = await asyncio.to_thread(sink.last_seen, SessionLocal, settings.tg_leads_token, utils.get_peer_id(chat))
+        caught = [await reader.handle(m) async for m in client.iter_messages(chat, min_id=since, reverse=True)]
+        log.info("Telegram: listening to %s (caught up %s new leads)", getattr(chat, "title", chat), sum(caught))
+        await client.run_until_disconnected()  # type: ignore[misc]
+    finally:
+        await client.disconnect()  # type: ignore[func-returns-value]
+
+
+async def supervise(settings: Settings) -> None:
+    await asyncio.sleep(settings.tg_start_delay)
+    failures = 0
+    while True:
+        try:
+            await listen(settings)
+            failures = 0
+        except asyncio.CancelledError:
+            raise
+        except PermissionError as error:
+            log.error("Telegram: %s", error)
+            failures = 10  # a revoked session will not fix itself quickly: retry rarely
+        except Exception:  # noqa: BLE001
+            log.exception("Telegram: listener stopped")
+            failures += 1
+        await asyncio.sleep(min(RETRY_MAX, 5 * 2 ** failures))
+
+
+def start() -> asyncio.Task[None] | None:
+    settings = get_settings()
+    return asyncio.create_task(supervise(settings)) if settings.telegram_enabled else None

@@ -1,7 +1,9 @@
+"""Convers lead messages → Lead (moved from telegram-bot/)."""
+
 import unittest
 from datetime import datetime
 
-from parser import parse_lead
+from app.services.telegram_leads.parser import parse_lead
 
 MSG1 = """🔔 Yangi lid · #lid
 
@@ -98,28 +100,3 @@ o'lchamlari kerakligini aytdi.
         self.assertEqual(lead.telegram, "zubayr_shakir")
         self.assertEqual(lead.name, "Happy Mum")
         self.assertIn("o'lchamlari", lead.comment)
-
-
-class StorageTest(unittest.TestCase):
-    def test_sent_and_failed_messages(self):
-        from storage import Storage
-        db = Storage(":memory:")
-        db.save(1, 10, "+998772598057", "jalolov_sodiq_sh", "sent", crm_id="55")
-        db.save(1, 11, "+998900000000", "x", "error", error="boom")
-        self.assertTrue(db.is_done(1, 10))
-        self.assertFalse(db.is_done(1, 11))  # xato bo'lganlar qayta yuboriladi
-
-
-class PayloadTest(unittest.TestCase):
-    def test_orbit_bot_lead_body(self):
-        from crm import build_payload
-        body = build_payload(parse_lead(MSG2), chat_id=-100123, message_id=7, raw_text=MSG2)
-        self.assertEqual(body["external_id"], "tg:-100123:7")
-        self.assertEqual(body["instagram_username"], "dunya__atelier")
-        self.assertEqual(body["ad"], "inomarka hayda")
-        self.assertEqual(body["tags"], ["ПАКЕТЫ", "УПАКОВКА", "ПЛЕНКА"])
-        self.assertTrue(body["time"].startswith("2026-12-13T20:43:00"))
-
-
-if __name__ == "__main__":
-    unittest.main()

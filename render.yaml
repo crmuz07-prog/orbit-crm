@@ -46,3 +46,17 @@ services:
       - key: META_CONFIG_ID
         sync: false
 
+      # Convers leads from the Telegram group, read by the API itself (backend/app/services/telegram_leads).
+      # Values come from telegram-bot/make_session.py (render.env); the listener stays off until all are set.
+      - key: TG_API_ID
+        sync: false
+      - key: TG_API_HASH
+        sync: false
+      - key: TG_SESSION
+        sync: false
+      - key: TG_SOURCE_CHAT
+        sync: false
+      - key: TG_LEADS_TOKEN
+        sync: false
+      - key: TG_SOURCE_SENDERS
+        sync: false

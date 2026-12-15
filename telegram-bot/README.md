@@ -1,38 +1,23 @@
-# Telegram → Orbit CRM lid bot
+# Telegram → Orbit CRM: Convers lidlari
 
-Convers bot Telegram guruhga tashlagan Instagram lidlarini ("🔔 Yangi lid · #lid") o'qiydi va Orbit CRM'ga yuboradi:
-har bir lid — kontakt, Instagram lidi, ochiq bitim va izoh (savol, reklama, teglar). Bir xabar ikki marta yaratilmaydi;
-mijoz qayta yozsa, CRM uni ochiq bitimiga izoh qilib qo'shadi.
+Convers bot Telegram guruhga tashlagan Instagram lidlarini ("🔔 Yangi lid · #lid") **CRM serverining o'zi** o'qiydi
+(`backend/app/services/telegram_leads`): har bir lid — kontakt, Instagram lidi, ochiq bitim va izoh. Terminal kerak emas.
 
-Telegram botlari boshqa botlarning xabarlarini ko'rmaydi, shuning uchun guruhga a'zo **oddiy Telegram akkaunt**
-(userbot, Telethon) ishlatiladi.
+- Server yoqilganda avval o'chiq paytda kelgan lidlarni oladi (qayerdan davom etishni CRM bazasidan biladi), keyin
+  yangilarini kuzatadi. Bir xabar ikki marta yaratilmaydi; mijoz qayta yozsa, ochiq bitimiga izoh qo'shiladi.
+- Lidlar Sozlamalar → Instagram dagi bosqich va mas'ulga tushadi.
+- Telegram botlari boshqa botlarning xabarlarini ko'rmaydi, shuning uchun guruhga a'zo **oddiy akkaunt** sessiyasi
+  ishlatiladi (Telethon).
 
-## O'rnatish (macOS)
+## Render'ga ulash
 
-```bash
-cd telegram-bot
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env   # keyin .env ni to'ldiring
-```
-
-1. https://my.telegram.org → API development tools → `TG_API_ID`, `TG_API_HASH`.
-2. `.venv/bin/python main.py --chats` → birinchi marta telefon raqam va kodni so'raydi, keyin guruhlar ID sini
-   chiqaradi. Kerakli ID ni `SOURCE_CHAT` ga yozing.
-3. Orbit → **Sozlamalar → Instagram → Telegram bot (Convers)**: "Bot manzili" ni `CRM_API_URL` ga, "Bot tokeni" ni
-   `CRM_API_TOKEN` ga yozing. Lidlar shu kartadagi bosqich va mas'ulga tushadi.
-4. Avval `DRY_RUN=true` bilan tekshiring (payload logga chiqadi), keyin `DRY_RUN=false`.
-
-## Ishga tushirish
-
-```bash
-.venv/bin/python main.py                            # tinglash
-.venv/bin/python main.py --from "14.12.2026 09:00"  # shu vaqtdan beri kelgan lidlarni CRM'ga tushirish
-.venv/bin/python main.py --backfill 50              # oxirgi 50 ta xabar
-```
-
-Birinchi ishga tushirishda bot guruhdagi **avvaldan bor barcha lidlarni** CRM'ga qo'shadi, keyin faqat yangilarini oladi
-(o'chiq turgan paytda kelganlari ham qo'shiladi). Qaysi xabargacha o'qilgani `leads.db` da saqlanadi; test (`DRY_RUN=true`)
-va haqiqiy rejim alohida hisoblanadi, shuning uchun test qilingan lidlar ham haqiqiy rejimda qo'shiladi.
-
-`.env`, `*.session`, `leads.db`, `bot.log` git'ga tushmaydi. Testlar: `make bot-test` (loyiha ildizidan).
+1. Bu papkada `.env` (`.env.example` dan) va kirilgan sessiya (`crm_userbot.session`) bo'lsin. Sessiya yo'q bo'lsa:
+   `.venv/bin/python -c "from telethon.sync import TelegramClient as C; import os; C('crm_userbot', int(os.environ['TG_API_ID']), os.environ['TG_API_HASH']).start()"`
+   — telefon raqam va Telegram kodini so'raydi.
+2. `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python make_session.py`
+   → `render.env` fayli yoziladi (ekranga hech narsa chiqmaydi).
+3. Render → **orbit-crm-api → Environment → Add from .env** — `render.env` ichidagini joylang, saqlang (server qayta
+   ishga tushadi). Logda bir daqiqadan keyin `Telegram: listening to ...` chiqadi.
+4. Bepul Render server 15 daqiqa so'rovsiz uxlaydi: UptimeRobot (bepul) da `https://orbit-crm-api-bs1i.onrender.com/api/health`
+   ni har 5 daqiqada tekshiradigan monitor qo'shing.
+5. Shu sessiya bilan bot boshqa joyda (Mac'da) ishlamasin. `render.env` ni Render'ga qo'ygach o'chirib tashlang.
