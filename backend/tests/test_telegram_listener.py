@@ -11,6 +11,7 @@ from app.services.telegram_leads import sink
 from app.services.telegram_leads.listener import LeadReader
 from app.services.telegram_leads.parser import parse_lead
 from tests.conftest import Headers, db_session
+from tests.test_telegram_rules import deal_mode
 
 CHAT = -1005292639967
 LEAD = """🔔 Yangi lid · #lid
@@ -48,6 +49,7 @@ def reader(client: TestClient, auth: Headers, **overrides: object) -> LeadReader
 
 
 def test_a_convers_message_becomes_a_deal_once(client: TestClient, auth: Headers) -> None:
+    deal_mode(client, auth)
     lead_reader = reader(client, auth)
     assert asyncio.run(lead_reader.handle(Message(id=7))) is True
     assert asyncio.run(lead_reader.handle(Message(id=7))) is False

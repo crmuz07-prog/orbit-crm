@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { CheckField } from '@/components/common/check-field'
 import { SelectField } from '@/components/common/form-fields'
 import { useMembers } from '@/features/team/useMembers'
-import { useOpenStageOptions } from '@/hooks/useStageOptions'
+import { useLeadStageOptions } from '@/hooks/useStageOptions'
 import type { TelegramSettings } from '@/lib/types'
 import type { TelegramActions } from './useTelegram'
 
@@ -10,14 +10,18 @@ import type { TelegramActions } from './useTelegram'
 export function TelegramRouting({ settings, update }: { settings: TelegramSettings; update: TelegramActions['update'] }) {
   const { t } = useTranslation()
   const { members } = useMembers()
-  const stageOptions = useOpenStageOptions()
+  const stages = useLeadStageOptions()
   const rotation = settings.rotation_user_ids
   const toggle = (id: string, on: boolean) => update.mutate({ rotation_user_ids: on ? [...rotation, id] : rotation.filter((u) => u !== id) })
   return (
     <section className="space-y-3 border-t border-foreground/[0.06] pt-3">
-      <h3 className="text-sm font-medium">{t('tgBot.routing')}</h3>
+      <div>
+        <h3 className="text-sm font-medium">{t('tgBot.routing')}</h3>
+        <p className="text-xs text-muted-foreground">{t('tgBot.routingHint')}</p>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <SelectField label={t('tgBot.stage')} value={settings.stage_id ?? ''} emptyLabel={t('tgBot.likeInstagram')} options={stageOptions}
+        <SelectField label={t('tgBot.stage')} value={settings.stage_id ?? ''} options={stages.options}
+          emptyLabel={stages.fallback ? t('tgBot.byDefault', { stage: stages.fallback }) : t('tgBot.likeInstagram')}
           onChange={(v) => update.mutate({ stage_id: v || null })} />
         <SelectField label={t('tgBot.owner')} value={rotation.length ? '' : settings.owner_id ?? ''} disabled={rotation.length > 0}
           emptyLabel={rotation.length ? t('tgBot.byRotation') : t('tgBot.likeInstagram')}

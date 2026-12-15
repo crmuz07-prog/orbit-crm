@@ -13,6 +13,16 @@ def bot(client: TestClient, auth: Headers) -> Headers:
     return {"Authorization": f"Bearer {client.get(SETTINGS, headers=auth).json()['bot_token']}"}
 
 
+def stage_of(client: TestClient, auth: Headers, kind: str, index: int = 0) -> str:
+    pipeline = client.get(f"/api/pipelines?kind={kind}", headers=auth).json()[0]["id"]
+    return [s for s in client.get("/api/stages", headers=auth).json() if s["pipeline_id"] == pipeline][index]["id"]
+
+
+def deal_mode(client: TestClient, auth: Headers) -> None:
+    """Telegram leads open deals (the first sales stage) instead of waiting on the Clients board."""
+    client.patch(SETTINGS, headers=auth, json={"stage_id": stage_of(client, auth, "deals")})
+
+
 def lead(n: int, **fields: object) -> dict:
     return {"external_id": f"tg:-5:{n}", "instagram_username": f"user{n}", "phone": f"90 000 00 {n:02d}", "ad": "Inomarka hayda",
             "tags": ["ПАКЕТЫ", "ПЛЕНКА"], "time": "2026-12-14T11:00:00+05:00", **fields}
@@ -44,7 +54,7 @@ def test_own_stage_and_round_robin(client: TestClient, auth: Headers, add_member
     add_member("ali@acme.com")
     add_member("vali@acme.com")
     members = {m["email"]: m["user_id"] for m in client.get("/api/team", headers=auth).json()["members"]}
-    stage = client.get("/api/stages", headers=auth).json()[1]["id"]
+    stage = stage_of(client, auth, "deals", 1)
     rotation = [members["ali@acme.com"], members["vali@acme.com"]]
     client.patch(SETTINGS, headers=auth, json={"stage_id": stage, "rotation_user_ids": rotation})
     deals = [client.get(f"/api/deals/{send(client, auth, n)['id']}", headers=auth).json() for n in (1, 2, 3)]
@@ -57,3 +67,22 @@ def test_settings_are_admin_only_and_scoped(client: TestClient, auth: Headers, a
     assert client.patch(SETTINGS, headers=auth, json={"rotation_user_ids": ["not-a-member"]}).status_code == 403
     body = client.get(SETTINGS, headers=auth).json()
     assert body["enabled"] is True and body["server_ready"] is False and body["connected"] is False
+
+
+def test_new_leads_wait_on_the_clients_board_by_default(client: TestClient, auth: Headers) -> None:
+    first_client_stage = stage_of(client, auth, "clients")
+    out = send(client, auth, 1, name="Hilol Brand")
+    contact = client.get(f"/api/contacts/{out['id']}", headers=auth).json()
+    card = client.get(f"/api/companies/{contact['company_id']}", headers=auth).json()
+    assert (card["name"], card["stage_id"]) == ("Hilol Brand", first_client_stage)
+    assert not [d for d in client.get("/api/deals", headers=auth).json() if d["contact_id"] == contact["id"]]
+
+
+def test_a_chosen_client_stage_and_a_known_client_keeps_its_stage(client: TestClient, auth: Headers) -> None:
+    second = stage_of(client, auth, "clients", 1)
+    client.patch(SETTINGS, headers=auth, json={"stage_id": second})
+    contact_id = send(client, auth, 1)["id"]
+    company_id = client.get(f"/api/contacts/{contact_id}", headers=auth).json()["company_id"]
+    client.patch(f"/api/companies/{company_id}", headers=auth, json={"stage_id": stage_of(client, auth, "clients", 3)})
+    again = send(client, auth, 2, instagram_username="user1")
+    assert again["id"] == contact_id and client.get(f"/api/companies/{company_id}", headers=auth).json()["stage_id"] == stage_of(client, auth, "clients", 3)

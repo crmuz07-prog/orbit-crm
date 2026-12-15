@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/074-telegram-bot-controls.md](docs/prompts/074-telegram-bot-controls.md)
+Latest: [docs/prompts/075-telegram-leads-to-client-pipeline.md](docs/prompts/075-telegram-leads-to-client-pipeline.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -79,3 +79,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [072 — Telegram lead bot inside the project](docs/prompts/072-telegram-lead-bot.md)
 - [073 — Telegram lead listener runs inside the API (Render)](docs/prompts/073-telegram-listener-on-render.md)
 - [074 — Telegram bot controls in the CRM](docs/prompts/074-telegram-bot-controls.md)
+- [075 — Telegram leads land in the Clients pipeline](docs/prompts/075-telegram-leads-to-client-pipeline.md)

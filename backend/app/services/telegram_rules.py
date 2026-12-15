@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.db import utcnow
-from app.models import InstagramIntegration, Stage, TelegramLeadSettings
+from app.models import InstagramIntegration, Pipeline, Stage, TelegramLeadSettings
 from app.schemas.instagram import BotLeadIn
 from app.services.instagram_leads import target_stage
 from app.services.visibility import workspace_user_ids
@@ -37,9 +37,25 @@ def skip_reason(rules: TelegramLeadSettings, lead: BotLeadIn) -> str | None:
     return None
 
 
+def default_client_stage(db: Session, workspace_id: str) -> Stage | None:
+    """First stage of the default client pipeline: where a new Telegram lead waits on the Clients board."""
+    query = (select(Stage).join(Pipeline, Pipeline.id == Stage.pipeline_id)
+             .where(Pipeline.workspace_id == workspace_id, Pipeline.kind == "clients")
+             .order_by(Pipeline.is_default.desc(), Pipeline.position, Stage.position))
+    return db.scalars(query).first()
+
+
 def stage(db: Session, rules: TelegramLeadSettings, integration: InstagramIntegration) -> Stage | None:
+    """The chosen stage (a client or a deal stage); unset: the Clients board, else the old deal fallback."""
     own = db.get(Stage, rules.stage_id) if rules.stage_id else None
-    return own if own and own.workspace_id == rules.workspace_id else target_stage(db, integration)
+    if own and own.workspace_id == rules.workspace_id:
+        return own
+    return default_client_stage(db, rules.workspace_id) or target_stage(db, integration)
+
+
+def is_client_stage(db: Session, stage: Stage | None) -> bool:
+    pipeline = db.get(Pipeline, stage.pipeline_id) if stage else None
+    return bool(pipeline and pipeline.kind == "clients")
 
 
 def next_owner(db: Session, rules: TelegramLeadSettings, integration: InstagramIntegration) -> str | None:

@@ -1,13 +1,15 @@
-"""Telegram lead bot (Convers) → /api/instagram/bot-leads: contact, lead and deal, without duplicates."""
+"""Telegram lead bot (Convers) → /api/instagram/bot-leads in deal mode: contact, lead and deal, without duplicates."""
 
 from fastapi.testclient import TestClient
 
 from tests.conftest import Headers
+from tests.test_telegram_rules import deal_mode
 
 URL = "/api/instagram/bot-leads"
 
 
 def bot(client: TestClient, auth: Headers) -> Headers:
+    deal_mode(client, auth)
     token = client.get("/api/instagram", headers=auth).json()["bot_token"]
     return {"Authorization": f"Bearer {token}"}
 
