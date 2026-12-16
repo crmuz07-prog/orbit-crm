@@ -57,7 +57,7 @@ export const instagram: Locale<typeof en> = {
     filters: 'Qaysi lidlar olinadi', filtersHint: 'Boʻsh maydonlar hammasini oladi. Yangi lidlarga qoʻllanadi; CRMʼdagi lidlar oʻzgarmaydi.',
     tags: 'Faqat shu teglar bilan (vergul bilan)', ad: 'Faqat reklama nomida shu soʻz boʻlsa', adPlaceholder: 'masalan, inomarka',
     since: 'Faqat shu sanadan boshlab', requirePhone: 'Faqat telefon raqami borlari',
-    noOwner: 'Masʼul tanlanmagan: lidlar Instagram sozlamasidagi masʼulga tushadi, u ham boʻlmasa ularni faqat adminlar koʻradi. Pastda menejerlarni belgilang yoki masʼul tanlang.',
+    noOwner: 'Masʼul tanlanmagan: lidlar Instagram sozlamasidagi masʼulga tushadi, u ham boʻlmasa masʼulsiz qoladi va hamma xodimlarga koʻrinadi. Pastda menejerlarni belgilang yoki masʼul tanlang.',
     purgeTitle: 'Bot qoʻshgan lidlarni oʻchirish', purgeHint: 'Tanlangan bosqichdagi, bot yaratgan va hali hech kim ishlamagan (bitimi va qoʻlda yozilgan izohi yoʻq) mijoz kartalarini kontaktlari va izohlari bilan oʻchiradi. Siz koʻchirgan yoki ishlagan kartalar qoladi.',
     purgeStage: 'Bosqich', purgeButton_one: '{{count}} ta lidni oʻchirish', purgeButton_other: '{{count}} ta lidni oʻchirish', purgeConfirm_one: '{{count}} ta lid oʻchirilsinmi?', purgeConfirm_other: '{{count}} ta lid oʻchirilsinmi?',
     purgeDesc: 'Kartalar, ularning kontaktlari va bot izohlari butunlay oʻchiriladi.', purged_one: '{{count}} ta lid oʻchirildi', purged_other: '{{count}} ta lid oʻchirildi',

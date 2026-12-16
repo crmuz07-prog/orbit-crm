@@ -8,7 +8,7 @@ export const access = {
     modules: { companies: 'Companies', contacts: 'Contacts', deals: 'Deals', activities: 'Activities & calls', reports: 'Reports & dashboard' },
     actions: { view: 'View', create: 'Create', edit: 'Edit', delete: 'Delete', export: 'Export' },
     scopes: { own: 'Own', team: 'Team', all: 'All' },
-    scopeHint: 'Own — records they own · Team — their sales team and unassigned records · All — the whole workspace.',
+    scopeHint: 'Own — records they own and unassigned ones · Team — their sales team and unassigned records · All — the whole workspace.',
   },
   teams: {
     title: 'Sales teams', description: 'Group reps so team leads see their team’s pipeline.', name: 'Team name', add: 'Add team',

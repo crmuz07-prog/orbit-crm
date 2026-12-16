@@ -11,7 +11,7 @@ export const access: Locale<typeof en> = {
     modules: { companies: 'Kompaniyalar', contacts: 'Kontaktlar', deals: 'Bitimlar', activities: 'Faoliyat va qoʻngʻiroqlar', reports: 'Hisobotlar va dashboard' },
     actions: { view: 'Koʻrish', create: 'Qoʻshish', edit: 'Tahrirlash', delete: 'Oʻchirish', export: 'Eksport' },
     scopes: { own: 'Oʻziniki', team: 'Jamoasiniki', all: 'Hammasi' },
-    scopeHint: 'Oʻziniki — oʻziga tegishli yozuvlar · Jamoasiniki — savdo jamoasi va egasiz yozuvlar · Hammasi — butun ish maydoni.',
+    scopeHint: 'Oʻziniki — oʻziga tegishli va masʼuli yoʻq yozuvlar · Jamoasiniki — savdo jamoasi va egasiz yozuvlar · Hammasi — butun ish maydoni.',
   },
   teams: {
     title: 'Savdo jamoalari', description: 'Jamoa rahbarlari oʻz jamoasining voronkasini koʻrishi uchun sotuvchilarni guruhlang.', name: 'Jamoa nomi', add: 'Jamoa qoʻshish',

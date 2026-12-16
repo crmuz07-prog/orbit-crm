@@ -1,7 +1,8 @@
 """Turns a permission scope into query filters and owner-assignment checks.
 
-own  → records I own; team → records owned by anyone in my sales team, plus unowned ones;
-all  → the whole workspace. A member without a team at team scope sees their own and unowned records.
+own  → records I own, plus unowned ones (a shared pool: anything without an owner is open to every member);
+team → records owned by anyone in my sales team, plus unowned ones; all → the whole workspace.
+Only team and all may un-assign a record, so nobody at `own` can push records into the shared pool.
 """
 
 from dataclasses import dataclass
@@ -21,6 +22,7 @@ class Visibility:
     # None = no owner restriction.
     owners: frozenset[str] | None
     include_unowned: bool
+    may_unassign: bool = True
 
     def where(self, model: type[OwnedMixin]) -> ColumnElement[bool]:
         if self.owners is None:
@@ -34,8 +36,7 @@ class Visibility:
         return row.owner_id in self.owners or (self.include_unowned and row.owner_id is None)
 
     def can_assign(self, owner_id: str | None) -> bool:
-        # Leaving a record unowned is only possible where unowned records stay visible.
-        return self.include_unowned if owner_id is None else self.owners is None or owner_id in self.owners
+        return self.may_unassign if owner_id is None else self.owners is None or owner_id in self.owners
 
 
 def team_user_ids(db: Session, membership: Membership) -> frozenset[str]:
@@ -51,7 +52,7 @@ def for_module(db: Session, access: Access, membership: Membership, module: Modu
         return Visibility(owners=None, include_unowned=True)
     if scope == "team":
         return Visibility(owners=team_user_ids(db, membership), include_unowned=True)
-    return Visibility(owners=frozenset({membership.user_id}), include_unowned=False)
+    return Visibility(owners=frozenset({membership.user_id}), include_unowned=True, may_unassign=False)
 
 
 def workspace_user_ids(db: Session, workspace_id: str) -> frozenset[str]:

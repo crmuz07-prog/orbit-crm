@@ -85,3 +85,16 @@ def test_members_cannot_manage_access(client: TestClient, add_member: Callable[.
     rep = add_member("rep5@a.com")
     assert client.get("/api/access", headers=rep).status_code == 403
     assert client.post("/api/access/teams", headers=rep, json={"name": "X"}).status_code == 403
+
+
+def test_unassigned_records_are_shared_until_someone_owns_them(client: TestClient, auth: Headers, add_member: Callable[..., Headers]) -> None:
+    rep, colleague = add_member("rep7@a.com"), add_member("col7@a.com")
+    pool = client.post("/api/companies", headers=auth, json={"name": "Pool Co", "owner_id": None}).json()["id"]
+    client.post("/api/companies", headers=colleague, json={"name": "Colleague Co"})
+    client.post("/api/companies", headers=rep, json={"name": "Mine Co"})
+    assert sorted(c["name"] for c in client.get("/api/companies", headers=rep).json()) == ["Mine Co", "Pool Co"]
+    colleague_id = next(m["user_id"] for m in client.get("/api/team", headers=auth).json()["members"] if m["email"] == "col7@a.com")
+    client.patch(f"/api/companies/{pool}", headers=auth, json={"owner_id": colleague_id})
+    assert [c["name"] for c in client.get("/api/companies", headers=rep).json()] == ["Mine Co"]
+    mine = next(c["id"] for c in client.get("/api/companies", headers=rep).json())
+    assert client.patch(f"/api/companies/{mine}", headers=rep, json={"owner_id": None}).json()["code"] == "owner_out_of_scope"
