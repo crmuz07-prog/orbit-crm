@@ -100,6 +100,8 @@ export const instagramApi = {
 export const telegramApi = {
   settings: () => http<TelegramSettings>('GET', '/telegram/settings'),
   update: (patch: TelegramPatch) => http<TelegramSettings>('PATCH', '/telegram/settings', patch),
+  purgeCount: (stage_id: string) => http<{ count: number }>('GET', `/telegram/purge?stage_id=${encodeURIComponent(stage_id)}`),
+  purge: (stage_id: string) => http<{ count: number }>('POST', '/telegram/purge', { stage_id }),
 }
 
 export const importApi = {

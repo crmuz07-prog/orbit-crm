@@ -26,6 +26,7 @@ export const record: Locale<typeof en> = {
   },
   card: { linked: 'Связи', main: 'Основное', stageTimes: 'Время сделки на этапах', saved: 'Сохранено', edit: 'Нажмите, чтобы изменить', none: 'Не указано' },
   feedFields: {
+    telegram: 'Telegram', instagram: 'Instagram',
     volume_kg: 'Объём (кг)', price_per_kg: 'Цена за кг',
     title: 'Название', amount: 'Бюджет', currency: 'Валюта', company_id: 'Компания', contact_id: 'Контакт', owner_id: 'Ответственный', priority: 'Приоритет',
     source: 'Источник', expected_close_date: 'Ожидаемое закрытие', lost_reason: 'Причина отказа', name: 'Название', domain: 'Сайт', industry: 'Отрасль',

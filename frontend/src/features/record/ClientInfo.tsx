@@ -7,6 +7,7 @@ import { displayPhone } from '@/lib/phone'
 import { money, shortDate } from '@/lib/utils'
 import { useClientStageOf, useClientStageOptions } from '@/features/clients/useClientBoard'
 import { InlineField } from './InlineField'
+import { SocialRow } from './SocialRow'
 import { OwnerRow } from './OwnerRow'
 import { InfoSection } from './RecordCard'
 import { RecordDraftProvider } from './RecordDraft'
@@ -31,6 +32,8 @@ export function CompanyInfo({ company }: { company: Company }) {
         editor={{ kind: 'select', options: stageOptions }} readOnly={readOnly} toPatch={save('stage_id')} />
       <InlineField label={t('feedFields.industry')} raw={company.industry ?? ''} display={labels.industry(company.industry)} editor={{ kind: 'select', options: labels.industryOptions, emptyLabel: '—' }} readOnly={readOnly} toPatch={save('industry')} />
       <InlineField label={t('feedFields.employees')} raw={company.employees ?? ''} editor={{ kind: 'select', options: list(EMPLOYEE_RANGES), emptyLabel: '—' }} readOnly={readOnly} toPatch={save('employees')} />
+      <SocialRow company={company} field="telegram" readOnly={readOnly} toPatch={save('telegram')} />
+      <SocialRow company={company} field="instagram" readOnly={readOnly} toPatch={save('instagram')} />
       {text('country', t('feedFields.country'))}
       {text('city', t('feedFields.city'))}
       <InlineField label={t('feedFields.annual_revenue')} raw={company.annual_revenue?.toString() ?? ''} display={company.annual_revenue != null && money(company.annual_revenue, undefined, true)}

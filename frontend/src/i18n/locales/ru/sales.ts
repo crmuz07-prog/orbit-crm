@@ -6,7 +6,7 @@ export const sales: Locale<typeof en> = {
     dealName: 'Название сделки *', amount: 'Сумма', currency: 'Валюта', stage: 'Этап', priority: 'Приоритет',
     company: 'Компания', primaryContact: 'Основной контакт', closeDate: 'Ожидаемая дата закрытия', source: 'Источник',
     companyName: 'Название компании *', lifecycle: 'Стадия жизненного цикла', industry: 'Отрасль',
-    employees: 'Сотрудники', country: 'Страна', city: 'Город', revenue: 'Годовая выручка (USD)', description: 'Описание',
+    employees: 'Сотрудники', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Узбекистан', handleHint: '@username или ссылка', country: 'Страна', city: 'Город', revenue: 'Годовая выручка (USD)', description: 'Описание',
     firstName: 'Имя *', lastName: 'Фамилия', email: 'Email', phone: 'Телефон', jobTitle: 'Должность',
     noCompany: 'Без компании', noContact: 'Без контакта',
     companyRequired: 'Компания *', chooseCompany: 'Выберите компанию', image: 'Изображение', addImage: 'Добавить изображение', changeImage: 'Заменить', removeImage: 'Убрать изображение',

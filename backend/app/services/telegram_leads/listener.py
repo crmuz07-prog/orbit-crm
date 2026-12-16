@@ -20,6 +20,7 @@ from app.services.telegram_leads.parser import parse_lead
 log = logging.getLogger("telegram_leads")
 RETRY_MAX = 300
 BEAT = 30  # seconds between heartbeats / on-off checks
+LOOKBACK = 200  # messages searched for the newest lead on a first connect
 
 
 class LeadReader:
@@ -37,6 +38,12 @@ class LeadReader:
         return not self.senders or username in self.senders or str(message.sender_id) in self.senders
 
     async def handle(self, message: Any, live: bool = True) -> bool:
+        try:
+            return await self._judge(message, live)
+        finally:
+            await asyncio.to_thread(sink.mark, self.sessions, self.settings.tg_leads_token, message.id)
+
+    async def _judge(self, message: Any, live: bool) -> bool:
         lead = parse_lead(message.raw_text or "")
         if lead is None or not await self.allowed(message):
             return False
@@ -53,6 +60,20 @@ class LeadReader:
         return outcome.created
 
 
+async def _catch_up(client: TelegramClient, chat: Any, reader: LeadReader, since: int) -> int:
+    return sum([await reader.handle(m, live=False) async for m in client.iter_messages(chat, min_id=since, reverse=True)])
+
+
+async def _latest_only(client: TelegramClient, chat: Any, reader: LeadReader) -> int:
+    """First time in this workspace: the group's history stays out — only its newest lead comes in, then new ones."""
+    recent = [m async for m in client.iter_messages(chat, limit=LOOKBACK)]
+    newest_lead = next((m for m in recent if parse_lead(m.raw_text or "") is not None), None)
+    taken = await reader.handle(newest_lead, live=False) if newest_lead else False
+    if recent:
+        await asyncio.to_thread(sink.mark, reader.sessions, reader.settings.tg_leads_token, recent[0].id)
+    return int(taken)
+
+
 def _chat(value: str) -> int | str:
     return int(value) if value.lstrip("-").isdigit() else value
 
@@ -67,9 +88,9 @@ async def listen(settings: Settings) -> None:
         chat = await client.get_entity(_chat(settings.tg_source_chat))
         reader = LeadReader(settings)
         client.add_event_handler(reader.handle, events.NewMessage(chats=chat))
-        since = await asyncio.to_thread(sink.last_seen, SessionLocal, settings.tg_leads_token, utils.get_peer_id(chat))
-        caught = [await reader.handle(m, live=False) async for m in client.iter_messages(chat, min_id=since, reverse=True)]
-        log.info("Telegram: listening to %s (caught up %s new leads)", getattr(chat, "title", chat), sum(caught))
+        since = await asyncio.to_thread(sink.position, SessionLocal, settings.tg_leads_token, utils.get_peer_id(chat))
+        caught = await (_latest_only(client, chat, reader) if since is None else _catch_up(client, chat, reader, since))
+        log.info("Telegram: listening to %s (caught up %s new leads)", getattr(chat, "title", chat), caught)
         watchdog = asyncio.create_task(_watch(settings, client))
         try:
             await client.run_until_disconnected()  # type: ignore[misc]

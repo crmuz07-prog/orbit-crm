@@ -29,11 +29,14 @@ export function CompanyForm({ initial, onDone }: Props) {
       name: c?.name ?? '',
       industry: c?.industry ?? '',
       employees: c?.employees ?? '',
-      country: c?.country ?? '',
+      // A new client is most likely local; the field stays editable.
+      country: c?.country ?? (isNew(c) ? t('fields.defaultCountry') : ''),
       city: c?.city ?? '',
       annual_revenue: numberToInput(c?.annual_revenue),
       stage_id: c?.stage_id ?? (c?.id ? board.stageOf(c) : board.stages[0]?.id) ?? '',
       description: c?.description ?? '',
+      telegram: c?.telegram ?? '',
+      instagram: c?.instagram ?? '',
     }),
     toPayload: (f) => {
       if (!f.name.trim()) return t('validation.companyName')
@@ -47,6 +50,8 @@ export function CompanyForm({ initial, onDone }: Props) {
         annual_revenue: parseNumberInput(f.annual_revenue),
         stage_id: f.stage_id || null,
         description: blankToNull(f.description),
+        telegram: blankToNull(f.telegram),
+        instagram: blankToNull(f.instagram),
       }
     },
   })
@@ -59,6 +64,8 @@ export function CompanyForm({ initial, onDone }: Props) {
       <SelectField label={t('fields.employees')} emptyLabel="—" value={form.employees} onChange={(v) => set('employees', v)} options={toOptions(EMPLOYEE_RANGES)} />
       <TextField label={t('fields.country')} value={form.country} onChange={(v) => set('country', v)} placeholder={t('examples.country')} />
       <TextField label={t('fields.city')} value={form.city} onChange={(v) => set('city', v)} placeholder={t('examples.city')} />
+      <TextField label={t('fields.telegram')} value={form.telegram} onChange={(v) => set('telegram', v)} placeholder={t('fields.handleHint')} />
+      <TextField label={t('fields.instagram')} value={form.instagram} onChange={(v) => set('instagram', v)} placeholder={t('fields.handleHint')} />
       <NumberField wide label={t('fields.revenue')} value={form.annual_revenue} onChange={(v) => set('annual_revenue', v)} />
       <TextareaField label={t('fields.description')} value={form.description} onChange={(v) => set('description', v)} />
       <OwnerField module="companies" value={form.owner_id} onChange={(v) => set('owner_id', v)} />

@@ -21,6 +21,7 @@ export const record = {
   },
   card: { linked: 'Linked', main: 'Main', stageTimes: 'Time in stages', saved: 'Saved', edit: 'Click to edit', none: 'Not set' },
   feedFields: {
+    telegram: 'Telegram', instagram: 'Instagram',
     volume_kg: 'Volume (kg)', price_per_kg: 'Price per kg',
     title: 'Name', amount: 'Budget', currency: 'Currency', company_id: 'Company', contact_id: 'Contact', owner_id: 'Owner', priority: 'Priority',
     source: 'Source', expected_close_date: 'Expected close', lost_reason: 'Lost reason', name: 'Name', domain: 'Website', industry: 'Industry',

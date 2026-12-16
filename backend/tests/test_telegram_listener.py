@@ -64,14 +64,36 @@ def test_people_and_other_bots_are_ignored(client: TestClient, auth: Headers) ->
     assert asyncio.run(lead_reader.handle(Message(id=3, raw_text="Kunlik hisobot"))) is False
 
 
-def test_resume_position_is_the_newest_stored_message(client: TestClient, auth: Headers) -> None:
+def test_the_position_is_stored_and_moves_forward_only(client: TestClient, auth: Headers) -> None:
     lead_reader = reader(client, auth)
     token = lead_reader.settings.tg_leads_token
-    assert sink.last_seen(db_session, token, CHAT) == 0
+    assert sink.position(db_session, token, CHAT) is None
     for message_id in (9, 120, 31):
         asyncio.run(lead_reader.handle(Message(id=message_id)))
-    assert sink.last_seen(db_session, token, CHAT) == 120
-    assert sink.last_seen(db_session, token, -100777) == 0
+    asyncio.run(lead_reader.handle(Message(id=121, raw_text="Kunlik hisobot")))  # not a lead: still judged
+    assert sink.position(db_session, token, CHAT) == 121
+
+
+class Group:
+    """Telethon's iter_messages over a fake chat history (newest first unless reverse)."""
+
+    def __init__(self, messages: list[Message]) -> None:
+        self.messages = messages
+
+    async def iter_messages(self, _chat: object, limit: int | None = None, min_id: int = 0, reverse: bool = False):  # type: ignore[no-untyped-def]
+        ordered = sorted(self.messages, key=lambda m: m.id, reverse=not reverse)
+        for m in [m for m in ordered if m.id > min_id][:limit]:
+            yield m
+
+
+def test_first_connect_takes_only_the_newest_lead(client: TestClient, auth: Headers) -> None:
+    from app.services.telegram_leads.listener import _latest_only
+
+    lead_reader = reader(client, auth)
+    history = Group([Message(id=1), Message(id=2, raw_text=LEAD.replace("dunya__atelier", "newest")), Message(id=3, raw_text="Kunlik hisobot")])
+    assert asyncio.run(_latest_only(history, None, lead_reader)) == 1  # type: ignore[arg-type]
+    names = [c["instagram_username"] for c in client.get("/api/contacts", headers=auth).json() if c.get("instagram_username")]
+    assert names == ["newest"] and sink.position(db_session, lead_reader.settings.tg_leads_token, CHAT) == 3
 
 
 def test_convers_time_is_uzbekistan_time() -> None:

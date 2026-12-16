@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
 from app.api.deps import AdminCtx
@@ -11,8 +11,8 @@ from app.core.config import get_settings
 from app.core.db import utcnow
 from app.core.errors import Forbidden
 from app.models import Activity, Stage, TelegramLeadSettings
-from app.schemas.telegram import TelegramSettingsOut, TelegramSettingsPatch
-from app.services import crud, instagram, telegram_rules
+from app.schemas.telegram import PurgeIn, PurgeOut, TelegramSettingsOut, TelegramSettingsPatch
+from app.services import crud, instagram, telegram_purge, telegram_rules
 from app.services.instagram_bot import PREFIX
 from app.services.visibility import workspace_user_ids
 
@@ -71,3 +71,16 @@ def update_rules(payload: TelegramSettingsPatch, ctx: AdminCtx) -> TelegramSetti
         setattr(rules, field, value)
     ctx.db.commit()
     return _out(ctx, rules)
+
+
+@router.get("/purge", response_model=PurgeOut)
+def purge_preview(ctx: AdminCtx, stage_id: str = Query()) -> PurgeOut:
+    crud.get_row(ctx.db, Stage, ctx.workspace_id, stage_id)
+    return PurgeOut(count=len(telegram_purge.candidates(ctx.db, ctx.workspace_id, stage_id)))
+
+
+@router.post("/purge", response_model=PurgeOut)
+def purge(payload: PurgeIn, ctx: AdminCtx) -> PurgeOut:
+    """Deletes the bot's untouched client cards in one stage (the screen shows the count and asks first)."""
+    crud.get_row(ctx.db, Stage, ctx.workspace_id, payload.stage_id)
+    return PurgeOut(count=telegram_purge.purge(ctx.db, ctx.workspace_id, payload.stage_id))

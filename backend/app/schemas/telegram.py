@@ -39,3 +39,11 @@ class TelegramSettingsOut(Schema):
     # For a bot run outside the server (POST /api/instagram/bot-leads with this Bearer token).
     bot_path: str
     bot_token: str
+
+
+class PurgeIn(Schema):
+    stage_id: str
+
+
+class PurgeOut(Schema):
+    count: int

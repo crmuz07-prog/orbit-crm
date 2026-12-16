@@ -3,7 +3,7 @@ export const sales = {
     dealName: 'Deal name *', amount: 'Amount', currency: 'Currency', stage: 'Stage', priority: 'Priority',
     company: 'Company', primaryContact: 'Primary contact', closeDate: 'Expected close date', source: 'Source',
     companyName: 'Company name *', lifecycle: 'Lifecycle stage', industry: 'Industry',
-    employees: 'Employees', country: 'Country', city: 'City', revenue: 'Annual revenue (USD)', description: 'Description',
+    employees: 'Employees', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Uzbekistan', handleHint: '@username or link', country: 'Country', city: 'City', revenue: 'Annual revenue (USD)', description: 'Description',
     firstName: 'First name *', lastName: 'Last name', email: 'Email', phone: 'Phone', jobTitle: 'Job title',
     noCompany: 'No company', noContact: 'No contact',
     companyRequired: 'Company *', chooseCompany: 'Choose a company', image: 'Image', addImage: 'Add image', changeImage: 'Change', removeImage: 'Remove image',

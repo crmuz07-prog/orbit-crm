@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, ForeignKey, String
+from sqlalchemy import JSON, BigInteger, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, UTCDateTime
@@ -33,3 +33,5 @@ class TelegramLeadSettings(IdMixin, TimestampMixin, Base):
     last_error: Mapped[str | None] = mapped_column(String(500), nullable=True)
     last_error_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     skipped: Mapped[int] = mapped_column(default=0)
+    # The newest group message already judged; the listener resumes after it (deleting leads never re-imports them).
+    last_message_id: Mapped[int | None] = mapped_column(BigInteger, nullable=True)

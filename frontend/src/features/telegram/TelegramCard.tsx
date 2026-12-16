@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CheckField } from '@/components/common/check-field'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { BotPurge } from './BotPurge'
 import { BotSetup } from './BotSetup'
 import { StatusBadge, StatusStats } from './TelegramStatus'
 import { TelegramFilters } from './TelegramFilters'
@@ -26,6 +27,7 @@ export function TelegramCard() {
         <StatusStats settings={settings} />
         <TelegramRouting settings={settings} update={update} />
         <TelegramFilters key={[settings.filter_tags.join(), settings.filter_ad, settings.require_phone, settings.since].join('|')} settings={settings} update={update} />
+        <BotPurge leadStageId={settings.stage_id} />
         <BotSetup settings={settings} />
       </CardContent>
     </Card>

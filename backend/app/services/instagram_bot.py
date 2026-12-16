@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.db import utcnow
 from app.core.phones import normalize_phone
 from app.models import Activity, Company, Contact, Deal, InboundLead, InstagramIntegration, Stage, TelegramLeadSettings
+from app.schemas.crm import social_handle
 from app.schemas.instagram import BotLeadIn
 from app.services import history, telegram_rules
 from app.services.instagram_leads import lead_for, new_contact, open_lead
@@ -69,6 +70,13 @@ def _note_body(lead: BotLeadIn) -> str:
     return "\n".join(line for line in lines if line).strip()
 
 
+def _handle(value: str | None) -> str | None:
+    try:
+        return social_handle(value)
+    except ValueError:
+        return None
+
+
 def _onto_client_board(db: Session, integration: InstagramIntegration, rules: TelegramLeadSettings, lead: BotLeadIn, contact: Contact | None,
                        phone: str | None, target: Stage | None, external_id: str, at: datetime) -> Contact:
     """The Clients board holds companies: a new person gets a client card in the chosen stage (no deal yet) and is its
@@ -78,7 +86,8 @@ def _onto_client_board(db: Session, integration: InstagramIntegration, rules: Te
     owner = telegram_rules.next_owner(db, rules, integration)
     contact = _new_contact(db, integration, lead, phone, owner)
     client = Company(workspace_id=integration.workspace_id, owner_id=contact.owner_id, stage_id=target.id if target else None,
-                     name=f"{contact.first_name} {contact.last_name}".strip()[:200])
+                     name=f"{contact.first_name} {contact.last_name}".strip()[:200],
+                     instagram=_handle(lead.instagram_username), telegram=_handle(lead.telegram_username))
     db.add(client)
     db.flush()
     history.created(db, client, None)

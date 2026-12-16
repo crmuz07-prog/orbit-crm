@@ -6,7 +6,7 @@ export const sales: Locale<typeof en> = {
     dealName: 'Bitim nomi *', amount: 'Summa', currency: 'Valyuta', stage: 'Bosqich', priority: 'Muhimlik',
     company: 'Kompaniya', primaryContact: 'Asosiy kontakt', closeDate: 'Kutilayotgan yopilish sanasi', source: 'Manba',
     companyName: 'Kompaniya nomi *', lifecycle: 'Hayot sikli bosqichi', industry: 'Soha',
-    employees: 'Xodimlar', country: 'Mamlakat', city: 'Shahar', revenue: 'Yillik daromad (USD)', description: 'Tavsif',
+    employees: 'Xodimlar', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Oʻzbekiston', handleHint: '@username yoki havola', country: 'Mamlakat', city: 'Shahar', revenue: 'Yillik daromad (USD)', description: 'Tavsif',
     firstName: 'Ism *', lastName: 'Familiya', email: 'Email', phone: 'Telefon', jobTitle: 'Lavozim',
     noCompany: 'Kompaniyasiz', noContact: 'Kontaktsiz',
     companyRequired: 'Kompaniya *', chooseCompany: 'Kompaniyani tanlang', image: 'Rasm', addImage: 'Rasm qoʻshish', changeImage: 'Almashtirish', removeImage: 'Rasmni olib tashlash',

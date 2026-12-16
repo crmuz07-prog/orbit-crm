@@ -43,6 +43,9 @@ export interface Company extends Row, Owned {
   description: string | null
   /** Stage on the Clients board; null = the first stage of the default client pipeline. */
   stage_id: string | null
+  /** Handles without "@". */
+  telegram: string | null
+  instagram: string | null
 }
 
 export interface Contact extends Row, Owned {

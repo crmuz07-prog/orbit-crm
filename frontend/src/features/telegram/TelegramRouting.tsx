@@ -24,6 +24,7 @@ export function TelegramRouting({ settings, update }: { settings: TelegramSettin
           emptyLabel={rotation.length ? t('tgBot.byRotation') : t('tgBot.likeInstagram')}
           options={members.map((m) => ({ value: m.user_id, label: m.full_name }))} onChange={(v) => update.mutate({ owner_id: v || null })} />
       </div>
+      {!rotation.length && !settings.owner_id && <p className="text-xs text-amber-600 dark:text-amber-400">{t('tgBot.noOwner')}</p>}
       <div className="space-y-2">
         <p className="text-sm">{t('tgBot.rotation')}</p>
         <p className="text-xs text-muted-foreground">{t('tgBot.rotationHint')}</p>

@@ -1,3 +1,4 @@
+import re
 from datetime import date, datetime
 from typing import Annotated, Literal
 
@@ -51,6 +52,22 @@ def contact_phone(value: str | None) -> str | None:
 
 Phone = Annotated[str | None, AfterValidator(contact_phone)]
 
+HANDLE = re.compile(r"^[A-Za-z0-9_.]{1,100}$")
+
+
+def social_handle(value: str | None) -> str | None:
+    """"@name", "name" or a t.me / instagram.com link → "name"; blank → None."""
+    text = (value or "").strip().rstrip("/")
+    if not text:
+        return None
+    handle = text.rsplit("/", 1)[-1].split("?", 1)[0].lstrip("@")
+    if not HANDLE.match(handle):
+        raise ValueError("Use a Telegram / Instagram username")
+    return handle
+
+
+Handle = Annotated[str | None, AfterValidator(social_handle)]
+
 
 class StageIn(Schema):
     pipeline_id: str
@@ -76,6 +93,8 @@ class CompanyIn(Schema):
     lifecycle: Lifecycle = "lead"
     description: str | None = None
     stage_id: str | None = None
+    telegram: Handle = None
+    instagram: Handle = None
 
 
 class ContactIn(Schema):

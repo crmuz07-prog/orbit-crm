@@ -28,13 +28,29 @@ def payload(lead: Lead, chat_id: int, message_id: int) -> BotLeadIn:
                      tags=lead.tags[:20], time=when)
 
 
-def last_seen(sessions: Sessions, token: str, chat_id: int) -> int:
-    """The newest message of this chat already in the CRM: every stored lead leaves a note `tg:<chat>:<message>`."""
+def _stored_leads_max(db: Session, workspace_id: str, chat_id: int) -> int:
     prefix = external_id(chat_id, 0)[:-1]
+    ids = db.scalars(select(Activity.external_id).where(Activity.workspace_id == workspace_id, Activity.external_id.like(f"{prefix}%")))
+    return max((int(i.removeprefix(prefix)) for i in ids if i and i.removeprefix(prefix).isdigit()), default=0)
+
+
+def position(sessions: Sessions, token: str, chat_id: int) -> int | None:
+    """Where to resume: the stored position, else (older workspaces) the newest lead already in the CRM; None = this
+    workspace never followed the group — the listener then takes only the newest lead."""
     with sessions() as db:
         workspace_id = instagram.integration_by_token(db, token).workspace_id
-        ids = db.scalars(select(Activity.external_id).where(Activity.workspace_id == workspace_id, Activity.external_id.like(f"{prefix}%")))
-        return max((int(i.removeprefix(prefix)) for i in ids if i and i.removeprefix(prefix).isdigit()), default=0)
+        stored = telegram_rules.rules_for(db, workspace_id).last_message_id
+        db.commit()
+        return stored if stored is not None else (_stored_leads_max(db, workspace_id, chat_id) or None)
+
+
+def mark(sessions: Sessions, token: str, message_id: int) -> None:
+    """Moves the position forward (never back), so a restart continues after this message."""
+    with sessions() as db:
+        rules = telegram_rules.rules_for(db, instagram.integration_by_token(db, token).workspace_id)
+        if rules.last_message_id is None or message_id > rules.last_message_id:
+            rules.last_message_id = message_id
+        db.commit()
 
 
 def store(sessions: Sessions, token: str, lead: Lead, chat_id: int, message_id: int, live: bool = True) -> instagram_bot.Outcome:

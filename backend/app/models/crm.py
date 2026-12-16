@@ -58,6 +58,9 @@ class Company(OwnedMixin, Base):
     # Stage on the Clients board (a stage of a `clients` pipeline); empty = first stage of the default client pipeline.
     stage_id: Mapped[str | None] = mapped_column(ForeignKey("pipeline_stages.id", ondelete="SET NULL"), index=True, nullable=True)
     description: Mapped[str | None] = mapped_column(Text)
+    # Handles without "@" (the card links them to t.me / instagram.com).
+    telegram: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    instagram: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
 
 class Contact(OwnedMixin, Base):
