@@ -16,7 +16,7 @@ export const record = {
   },
   feed: {
     today: 'Today', yesterday: 'Yesterday', created: 'created the record', createdIn: 'created the deal in «{{stage}}»',
-    set: 'set «{{field}}» to «{{value}}»', cleared: 'cleared «{{field}}»', moved: 'moved the deal from «{{from}}» to «{{to}}»',
+    set: 'set «{{field}}» to «{{value}}»', cleared: 'cleared «{{field}}»', moved: 'moved from «{{from}}» to «{{to}}»',
     system: 'System', noTasks: 'No planned tasks — we recommend to', addTask: 'add one', empty: 'Nothing here yet. Write a note or log a call below.',
   },
   card: { linked: 'Linked', main: 'Main', stageTimes: 'Time in stages', saved: 'Saved', edit: 'Click to edit', none: 'Not set' },

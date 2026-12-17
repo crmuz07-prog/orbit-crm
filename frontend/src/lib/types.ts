@@ -46,6 +46,8 @@ export interface Company extends Row, Owned {
   /** Handles without "@". */
   telegram: string | null
   instagram: string | null
+  /** Why the client is in a reason stage (Mos emas, churned); null elsewhere. */
+  lost_reason: string | null
 }
 
 export interface Contact extends Row, Owned {

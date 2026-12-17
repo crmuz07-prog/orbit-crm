@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useConfirm } from '@/components/common/confirm-provider'
 import { DropZones, ZONE_PREFIX } from '@/features/deals/DropZones'
+import { LostReasonDialog } from '@/features/deals/LostReasonDialog'
 import { useAccess } from '@/hooks/useAccess'
 import { useCrm, useRemoveRow, useUpdateRow } from '@/hooks/useData'
 import { useLabels } from '@/hooks/useLabels'
@@ -30,6 +31,14 @@ export function ClientBoard({ companies, stages, stageOf }: { companies: Company
   const [activeId, setActiveId] = useState<string | null>(null)
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor))
   const active = companies.find((c) => c.id === activeId)
+  // A drop on a reason stage ("Mos emas", churned) waits for the reason; cancelling leaves the card where it was.
+  const [pending, setPending] = useState<{ company: Company; stage: Stage } | null>(null)
+
+  const move = (company: Company, stage: Stage, lostReason?: string) => {
+    update.mutate({ id: company.id, patch: { stage_id: stage.id, ...(stage.is_lost ? { lost_reason: lostReason ?? null } : {}) } }, {
+      onSuccess: () => toast.success(t('deals.movedTo', { stage: labels.stage(stage.name) }), { description: lostReason ?? company.name }),
+    })
+  }
 
   const deleteCompany = async (company: Company) => {
     const ok = await confirm({ title: t('companies.deleteTitle', { name: company.name }), description: t('companies.deleteDesc'), confirmLabel: t('common.delete'), irreversible: true })
@@ -43,9 +52,8 @@ export function ClientBoard({ companies, stages, stageOf }: { companies: Company
     if (company && target === `${ZONE_PREFIX}delete`) return void deleteCompany(company)
     const stage = stageById.get(target)
     if (!company || !stage || stageOf(company) === stage.id) return
-    update.mutate({ id: company.id, patch: { stage_id: stage.id } }, {
-      onSuccess: () => toast.success(t('deals.movedTo', { stage: labels.stage(stage.name) }), { description: company.name }),
-    })
+    if (stage.is_lost) return setPending({ company, stage })
+    move(company, stage)
   }
 
   return (
@@ -55,6 +63,9 @@ export function ClientBoard({ companies, stages, stageOf }: { companies: Company
       </div>
       <DragOverlay dropAnimation={null}>{active && <ClientCardBody company={active} rollup={rollup(active.id)} overlay />}</DragOverlay>
       {active && can('companies', 'delete') && <DropZones zones={['delete']} />}
+      <LostReasonDialog open={!!pending} onOpenChange={(open) => !open && setPending(null)}
+        title={pending ? t('companies.lostTitle', { stage: labels.stage(pending.stage.name) }) : ''} description={t('companies.lostDesc')}
+        confirmLabel={t('companies.lostConfirm')} onConfirm={(reason) => { if (pending) move(pending.company, pending.stage, reason); setPending(null) }} />
     </DndContext>
   )
 }

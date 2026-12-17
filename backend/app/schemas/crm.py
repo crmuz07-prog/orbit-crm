@@ -95,6 +95,7 @@ class CompanyIn(Schema):
     stage_id: str | None = None
     telegram: Handle = None
     instagram: Handle = None
+    lost_reason: str | None = Field(default=None, max_length=1000)
 
 
 class ContactIn(Schema):

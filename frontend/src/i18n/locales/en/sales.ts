@@ -54,6 +54,8 @@ export const sales = {
     count: 'Deals · {{count}}', none: 'No deals yet.', closes: 'closes {{date}}',
   },
   companies: {
+    lostTitle: 'Move to “{{stage}}”', lostDesc: 'Note why — it shows which clients do not fit and why they leave.', lostConfirm: 'Move', lostReason: 'Reason',
+    reasonStage: 'Ask for a reason', reasonStageHint: 'Moving a client here opens the reason window (e.g. “Not a fit”, “Stopped working with us”).',
     looseFound_one: '{{count}} contact without a company: {{names}}', looseFound_other: '{{count}} contacts without a company: {{names}}', looseOpen: 'Open in contacts →', matchedPerson: 'Contact: {{name}}', title: 'Companies', summary: '{{count}} accounts · {{customers}} customers', newCompany: 'New company',
     search: 'Company, person or phone', allLifecycle: 'All lifecycle stages', allIndustries: 'All industries',
     empty: 'No companies yet', emptyDesc: 'Accounts are the backbone of B2B sales. Add your first one.', noMatch: 'No matching companies',

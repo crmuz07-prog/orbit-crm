@@ -59,6 +59,8 @@ export const sales: Locale<typeof en> = {
     count: 'Сделки · {{count}}', none: 'Сделок пока нет.', closes: 'закрытие {{date}}',
   },
   companies: {
+    lostTitle: 'Перевести в «{{stage}}»', lostDesc: 'Укажите причину — так видно, какие клиенты не подходят и почему уходят.', lostConfirm: 'Перевести', lostReason: 'Причина',
+    reasonStage: 'Спрашивать причину', reasonStageHint: 'При переводе клиента на этот этап откроется окно причины (например, «Не подходит», «Перестали работать»).',
     looseFound_one: '{{count}} контакт без компании: {{names}}', looseFound_few: '{{count}} контакта без компании: {{names}}', looseFound_many: '{{count}} контактов без компании: {{names}}', looseFound_other: '{{count}} контакта без компании: {{names}}', looseOpen: 'Открыть в контактах →', matchedPerson: 'Контакт: {{name}}', title: 'Компании', summary: 'Аккаунтов: {{count}} · клиентов: {{customers}}', newCompany: 'Новая компания',
     search: 'Компания, имя или телефон', allLifecycle: 'Все стадии', allIndustries: 'Все отрасли',
     empty: 'Компаний пока нет', emptyDesc: 'Аккаунты — основа B2B-продаж. Добавьте первый.', noMatch: 'Компании не найдены',

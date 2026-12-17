@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
+import { CheckField } from '@/components/common/check-field'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -48,6 +49,8 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
   const [chance, setChance] = useState(String(stage?.probability ?? 50))
   const [rule, setRule] = useState(stage?.description ?? '')
   const [maxDays, setMaxDays] = useState(stage?.max_days?.toString() ?? '')
+  // Client pipelines: a reason stage ("Mos emas", churned) asks why when a client is moved there.
+  const [asksReason, setAsksReason] = useState(!!stage?.is_lost)
 
   const probability = Math.max(0, Math.min(100, Math.round(Number(chance) || 0)))
   const days = maxDays ? Math.max(1, Math.min(365, Math.round(Number(maxDays) || 1))) : null
@@ -56,7 +59,8 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!name.trim()) return
-    const fields = { color, description: rule.trim() || null, max_days: closed || simple ? null : days, ...(closed || simple ? {} : { probability }) }
+    const fields = { color, description: rule.trim() || null, max_days: closed || simple ? null : days, ...(closed || simple ? {} : { probability }),
+      ...(simple ? { is_lost: asksReason } : {}) }
     if (stage) {
       const renamed = name.trim() !== shown
       update.mutate({ id: stage.id, patch: { ...fields, ...(renamed ? { name: name.trim() } : {}) } }, { onSuccess: () => { toast.success(t('settings.stageSaved')); onOpenChange(false) } })
@@ -83,7 +87,12 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
               ))}
             </div>
           </Field>
-          {simple ? null : closed ? <p className="rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">{t('setup.stage.closedChance')}</p> : (
+          {simple ? (
+            <div className="space-y-1">
+              <CheckField label={t('companies.reasonStage')} checked={asksReason} onChange={setAsksReason} />
+              <p className="text-xs text-muted-foreground">{t('companies.reasonStageHint')}</p>
+            </div>
+          ) : closed ? <p className="rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">{t('setup.stage.closedChance')}</p> : (
             <div className="grid gap-3 sm:grid-cols-2">
               <Field id="stage-chance" label={t('setup.stage.chance')} help={t('setup.stage.chanceHelp')}>
                 <div className="flex items-center gap-2">

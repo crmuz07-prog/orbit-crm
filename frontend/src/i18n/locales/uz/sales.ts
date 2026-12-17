@@ -57,6 +57,8 @@ export const sales: Locale<typeof en> = {
     count: 'Bitimlar · {{count}}', none: 'Hozircha bitim yoʻq.', closes: 'yopilishi {{date}}',
   },
   companies: {
+    lostTitle: '“{{stage}}” bosqichiga oʻtkazish', lostDesc: 'Sababini yozib qoʻying — qaysi mijozlar mos kelmasligi va nega ketishi koʻrinib turadi.', lostConfirm: 'Oʻtkazish', lostReason: 'Sabab',
+    reasonStage: 'Sabab soʻralsin', reasonStageHint: 'Mijoz shu bosqichga oʻtkazilganda sabab oynasi ochiladi (masalan, “Mos emas”, “Ishlamay qoʻygan mijozlar”).',
     looseFound_one: 'Kompaniyasiz {{count}} ta kontakt: {{names}}', looseFound_other: 'Kompaniyasiz {{count}} ta kontakt: {{names}}', looseOpen: 'Kontaktlarda koʻrish →', matchedPerson: 'Mijoz: {{name}}', title: 'Kompaniyalar', summary: '{{count}} ta akkaunt · {{customers}} ta mijoz', newCompany: 'Yangi kompaniya',
     search: 'Kompaniya, mijoz ismi yoki telefon', allLifecycle: 'Barcha bosqichlar', allIndustries: 'Barcha sohalar',
     empty: 'Hozircha kompaniya yoʻq', emptyDesc: 'Akkauntlar B2B savdoning asosi. Birinchisini qoʻshing.', noMatch: 'Mos kompaniya topilmadi',

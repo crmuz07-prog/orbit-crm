@@ -12,10 +12,14 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: (reason: string) => void
+  /** Wording for other uses (a client moved to "Mos emas"); defaults to the deal texts. */
+  title?: string
+  description?: string
+  confirmLabel?: string
 }
 
 /** Pipedrive asks "why was it lost?" — capturing it keeps win/loss analysis honest. */
-export function LostReasonDialog({ open, onOpenChange, onConfirm }: Props) {
+export function LostReasonDialog({ open, onOpenChange, onConfirm, title, description, confirmLabel }: Props) {
   const { t } = useTranslation()
   const [reason, setReason] = useState('')
   const [notes, setNotes] = useState('')
@@ -33,8 +37,8 @@ export function LostReasonDialog({ open, onOpenChange, onConfirm }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{t('deals.lostTitle')}</DialogTitle>
-          <DialogDescription>{t('deals.lostDesc')}</DialogDescription>
+          <DialogTitle>{title ?? t('deals.lostTitle')}</DialogTitle>
+          <DialogDescription>{description ?? t('deals.lostDesc')}</DialogDescription>
         </DialogHeader>
         <div className="flex flex-wrap gap-1.5">
           {reasons.map((label) => {
@@ -57,7 +61,7 @@ export function LostReasonDialog({ open, onOpenChange, onConfirm }: Props) {
         <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t('deals.lostNotes')} />
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>{t('common.cancel')}</Button>
-          <Button variant="destructive" onClick={confirm}>{t('deals.lostConfirm')}</Button>
+          <Button variant="destructive" onClick={confirm}>{confirmLabel ?? t('deals.lostConfirm')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

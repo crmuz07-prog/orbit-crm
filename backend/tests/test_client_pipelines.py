@@ -17,7 +17,8 @@ def test_client_pipelines_are_separate_from_deal_pipelines(client: TestClient, a
     deals = client.get("/api/pipelines", headers=auth).json()
     pipeline, stages = _clients(client, auth)
     assert all(p["kind"] == "deals" for p in deals) and pipeline["kind"] == "clients" and pipeline["is_default"]
-    assert [s["name"] for s in stages][:2] == ["Yangi", "Bogʻlanildi"] and not any(s["is_won"] or s["is_lost"] for s in stages)
+    assert [s["name"] for s in stages][:2] == ["Yangi", "Bogʻlanildi"] and not any(s["is_won"] for s in stages)
+    assert [s["name"] for s in stages if s["is_lost"]] == ["Mos emas"]  # the reason stage (078)
 
     created = client.post("/api/pipelines", headers=auth, json={"name": "Wholesale", "kind": "clients"}).json()
     assert created["kind"] == "clients" and len(client.get("/api/pipelines?kind=clients", headers=auth).json()) == 2

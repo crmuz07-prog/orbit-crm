@@ -32,7 +32,9 @@ CLIENT_STAGES: list[tuple[str, str]] = [
 
 
 def client_stages(workspace_id: str, pipeline_id: str) -> list[Stage]:
-    return [Stage(workspace_id=workspace_id, pipeline_id=pipeline_id, name=name, position=i, color=color) for i, (name, color) in enumerate(CLIENT_STAGES)]
+    # "Mos emas" asks for a reason when a client is moved there (is_lost on a client pipeline).
+    return [Stage(workspace_id=workspace_id, pipeline_id=pipeline_id, name=name, position=i, color=color, is_lost=name == "Mos emas")
+            for i, (name, color) in enumerate(CLIENT_STAGES)]
 
 
 def client_pipeline(workspace_id: str, name: str = "Mijozlar voronkasi", is_default: bool = True) -> list[TenantMixin]:

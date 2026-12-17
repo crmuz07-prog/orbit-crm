@@ -39,6 +39,9 @@ def ensure_stage_kind(db: Session, stage_id: str | None, kind: str) -> None:
 def before_company_save(db: Session, company: Company, changed: set[str]) -> None:
     if "stage_id" in changed:
         ensure_stage_kind(db, company.stage_id, "clients")
+        stage = db.get(Stage, company.stage_id) if company.stage_id else None
+        if not (stage and stage.is_lost):
+            company.lost_reason = None
 
 
 def before_deal_save(db: Session, deal: Deal, changed: set[str]) -> None:
@@ -51,8 +54,8 @@ def before_deal_save(db: Session, deal: Deal, changed: set[str]) -> None:
 
 def ensure_not_last_closed(db: Session, stage: Stage) -> None:
     """Won / lost drop zones, win rate and lost reasons need one won and one lost stage in every pipeline."""
-    if not stage.is_closed:
-        return
+    if not stage.is_closed or db.scalar(select(Pipeline.kind).where(Pipeline.id == stage.pipeline_id)) == "clients":
+        return  # client pipelines have no won stage; their reason stages are optional
     kind = Stage.is_won if stage.is_won else Stage.is_lost
     others = db.scalar(select(func.count()).select_from(Stage).where(
         Stage.workspace_id == stage.workspace_id, Stage.pipeline_id == stage.pipeline_id, kind.is_(True), Stage.id != stage.id))

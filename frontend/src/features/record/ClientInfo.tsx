@@ -21,6 +21,7 @@ export function CompanyInfo({ company }: { company: Company }) {
   const labels = useLabels()
   const stageOf = useClientStageOf()
   const stageOptions = useClientStageOptions()
+  const { stageById } = useCrm()
   const text = (field: 'country' | 'city', label: string) => (
     <InlineField label={label} raw={company[field] ?? ''} editor={{ kind: 'text' }} readOnly={readOnly} toPatch={save(field)} />
   )
@@ -32,6 +33,9 @@ export function CompanyInfo({ company }: { company: Company }) {
         editor={{ kind: 'select', options: stageOptions }} readOnly={readOnly} toPatch={save('stage_id')} />
       <InlineField label={t('feedFields.industry')} raw={company.industry ?? ''} display={labels.industry(company.industry)} editor={{ kind: 'select', options: labels.industryOptions, emptyLabel: '—' }} readOnly={readOnly} toPatch={save('industry')} />
       <InlineField label={t('feedFields.employees')} raw={company.employees ?? ''} editor={{ kind: 'select', options: list(EMPLOYEE_RANGES), emptyLabel: '—' }} readOnly={readOnly} toPatch={save('employees')} />
+      {(company.lost_reason || stageById.get(stageOf(company) ?? '')?.is_lost) && (
+        <InlineField label={t('companies.lostReason')} name="lost_reason" raw={company.lost_reason ?? ''} editor={{ kind: 'textarea' }} readOnly={readOnly} toPatch={save('lost_reason')} />
+      )}
       <SocialRow company={company} field="telegram" readOnly={readOnly} toPatch={save('telegram')} />
       <SocialRow company={company} field="instagram" readOnly={readOnly} toPatch={save('instagram')} />
       {text('country', t('feedFields.country'))}

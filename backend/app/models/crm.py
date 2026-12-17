@@ -61,6 +61,8 @@ class Company(OwnedMixin, Base):
     # Handles without "@" (the card links them to t.me / instagram.com).
     telegram: Mapped[str | None] = mapped_column(String(100), nullable=True)
     instagram: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    # Why the client is in a reason stage ("Mos emas", churned); cleared when it moves back to a normal stage.
+    lost_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Contact(OwnedMixin, Base):

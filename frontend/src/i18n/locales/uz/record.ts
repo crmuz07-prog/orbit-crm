@@ -19,7 +19,7 @@ export const record: Locale<typeof en> = {
   },
   feed: {
     today: 'Bugun', yesterday: 'Kecha', created: 'yozuvni yaratdi', createdIn: 'bitimni «{{stage}}» bosqichida yaratdi',
-    set: '«{{field}}» maydoniga «{{value}}» qiymatini oʻrnatdi', cleared: '«{{field}}» maydonini tozaladi', moved: 'bitimni «{{from}}» bosqichidan «{{to}}» bosqichiga oʻtkazdi',
+    set: '«{{field}}» maydoniga «{{value}}» qiymatini oʻrnatdi', cleared: '«{{field}}» maydonini tozaladi', moved: '«{{from}}» bosqichidan «{{to}}» bosqichiga oʻtkazdi',
     system: 'Tizim', noTasks: 'Rejalashtirilgan vazifa yoʻq — tavsiya qilamiz:', addTask: 'qoʻshish', empty: 'Hozircha hech narsa yoʻq. Pastda izoh yozing yoki qoʻngʻiroqni kiriting.',
   },
   card: { linked: 'Bogʻlanganlar', main: 'Asosiy', stageTimes: 'Bosqichlardagi vaqt', saved: 'Saqlandi', edit: 'Tahrirlash uchun bosing', none: 'Kiritilmagan' },
