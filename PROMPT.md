@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/081-client-lead-reports.md](docs/prompts/081-client-lead-reports.md)
+Latest: [docs/prompts/082-client-card-phone.md](docs/prompts/082-client-card-phone.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -86,3 +86,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [079 — Follow-up reminder on "Qayta aloqa"](docs/prompts/079-stage-follow-up-reminder.md)
 - [080 — Client lead fields, 9 rejection reasons, client custom fields](docs/prompts/080-client-lead-fields-and-reasons.md)
 - [081 — Client lead reports](docs/prompts/081-client-lead-reports.md)
+- [082 — Phone on the Clients board card](docs/prompts/082-client-card-phone.md)

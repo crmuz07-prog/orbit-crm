@@ -2,8 +2,9 @@ import { useMemo } from 'react'
 import { useCrm } from '@/hooks/useData'
 import { dealStatus } from '@/lib/metrics'
 
-export type Rollup = { open: number; openAmount: number; won: number; contacts: number }
-const empty: Rollup = { open: 0, openAmount: 0, won: 0, contacts: 0 }
+/** `phone`: a company's first person with a phone (the number to call from the Clients board). */
+export type Rollup = { open: number; openAmount: number; won: number; contacts: number; phone: string | null }
+const empty: Rollup = { open: 0, openAmount: 0, won: 0, contacts: 0, phone: null }
 
 /** Per contact or company: open deals (count, amount), won amount and — for companies — people (HubSpot association metrics). */
 export function useDealRollups(link: 'contact_id' | 'company_id') {
@@ -18,7 +19,12 @@ export function useDealRollups(link: 'contact_id' | 'company_id') {
       if (status === 'open') { get(id).open++; get(id).openAmount += d.amount }
       if (status === 'won') get(id).won += d.amount
     }
-    if (link === 'company_id') contacts.forEach((c) => c.company_id && get(c.company_id).contacts++)
+    if (link === 'company_id') contacts.forEach((c) => {
+      if (!c.company_id) return
+      const r = get(c.company_id)
+      r.contacts++
+      r.phone ??= c.phone || null
+    })
     return (id: string) => map.get(id) ?? empty
   }, [deals, contacts, stageById, link])
 }

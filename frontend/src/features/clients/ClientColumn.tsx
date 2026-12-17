@@ -1,5 +1,5 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core'
-import { Plus, Users } from 'lucide-react'
+import { Phone, Plus, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { CompanyLogo } from '@/components/common/avatars'
@@ -11,6 +11,7 @@ import { useLabels } from '@/hooks/useLabels'
 import { STAGE_COLORS } from '@/lib/constants'
 import type { Company, Stage } from '@/lib/types'
 import { cn, money } from '@/lib/utils'
+import { displayPhone } from '@/lib/phone'
 
 export function ClientCardBody({ company, rollup, overlay }: { company: Company; rollup: Rollup; overlay?: boolean }) {
   const { t } = useTranslation()
@@ -23,6 +24,7 @@ export function ClientCardBody({ company, rollup, overlay }: { company: Company;
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground empty:hidden">
         {rollup.contacts > 0 && <span className="inline-flex items-center gap-1"><Users className="size-3" /> {rollup.contacts}</span>}
+        {rollup.phone && <span className="inline-flex items-center gap-1 tabular-nums text-foreground/80"><Phone className="size-3" /> {displayPhone(rollup.phone)}</span>}
         {rollup.open > 0 && <span className="font-medium tabular-nums text-foreground">{t('board.openDeals', { count: rollup.open, sum: money(rollup.openAmount, undefined, true) })}</span>}
       </div>
     </div>
