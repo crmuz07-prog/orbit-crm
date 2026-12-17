@@ -8,14 +8,14 @@ import { GuardedDialog } from '@/components/common/guarded-dialog'
 import { Textarea } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useCreateRow, useUpdateRow } from '@/hooks/useData'
-import type { CustomField, FieldType } from '@/lib/types'
+import type { CustomField, FieldEntity, FieldType } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const TYPES: FieldType[] = ['select', 'multiselect', 'text', 'number', 'date']
 const lines = (text: string) => [...new Set(text.split('\n').map((l) => l.trim()).filter(Boolean))]
 
 /** Create or edit a deal field: name, type, list options and which options are flagged in red. */
-export function CustomFieldDialog({ field, open, onOpenChange, position }: { field: CustomField | null; open: boolean; onOpenChange: (o: boolean) => void; position: number }) {
+export function CustomFieldDialog({ entity = 'deal', field, open, onOpenChange, position }: { entity?: FieldEntity; field: CustomField | null; open: boolean; onOpenChange: (o: boolean) => void; position: number }) {
   const { t } = useTranslation()
   const create = useCreateRow('custom_fields')
   const update = useUpdateRow('custom_fields')
@@ -40,7 +40,7 @@ export function CustomFieldDialog({ field, open, onOpenChange, position }: { fie
     // Saved: close without the unsaved-changes prompt.
     const done = { onSuccess: () => { toast.success(t('customFields.saved')); onOpenChange(false) } }
     if (field) update.mutate({ id: field.id, patch: draft }, done)
-    else create.mutate({ ...draft, position }, done)
+    else create.mutate({ ...draft, entity, position }, done)
   }
 
   return (

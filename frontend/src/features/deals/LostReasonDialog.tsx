@@ -4,14 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/input'
-import { useRows } from '@/hooks/useData'
+import { useReasons } from '@/features/fields/useFields'
 import { LOST_REASONS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onConfirm: (reason: string) => void
+  /** The reason and the note joined (deals keep one text). */
+  onConfirm?: (reason: string) => void
+  /** The picked reason and the note separately (client cards store them apart). */
+  onConfirmParts?: (reason: string | null, notes: string | null) => void
+  /** Which reason list to offer. */
+  kind?: 'deals' | 'clients'
   /** Wording for other uses (a client moved to "Mos emas"); defaults to the deal texts. */
   title?: string
   description?: string
@@ -19,16 +24,17 @@ interface Props {
 }
 
 /** Pipedrive asks "why was it lost?" — capturing it keeps win/loss analysis honest. */
-export function LostReasonDialog({ open, onOpenChange, onConfirm, title, description, confirmLabel }: Props) {
+export function LostReasonDialog({ open, onOpenChange, onConfirm, onConfirmParts, kind = 'deals', title, description, confirmLabel }: Props) {
   const { t } = useTranslation()
   const [reason, setReason] = useState('')
   const [notes, setNotes] = useState('')
-  const { data: custom } = useRows('lost_reasons')
+  const custom = useReasons(kind)
   // The workspace's own list (Settings) replaces the built-in reasons, so reports group by the same names.
-  const reasons = custom?.length ? custom.map((r) => r.name) : LOST_REASONS.map((key) => t(`enums.lostReason.${key}`))
+  const reasons = custom.length ? custom.map((r) => r.name) : LOST_REASONS.map((key) => t(`enums.lostReason.${key}`))
 
   const confirm = () => {
-    onConfirm([reason, notes.trim()].filter(Boolean).join(' — ') || t('deals.notSpecified'))
+    onConfirm?.([reason, notes.trim()].filter(Boolean).join(' — ') || t('deals.notSpecified'))
+    onConfirmParts?.(reason || null, notes.trim() || null)
     setReason('')
     setNotes('')
   }

@@ -44,6 +44,8 @@ def before_company_save(db: Session, company: Company, changed: set[str]) -> Non
         if not (stage and stage.is_lost):
             company.lost_reason = None
         stage_reminders.schedule(db, company, stage)
+    if "custom" in changed:
+        clean_custom(db, company)
 
 
 def before_deal_save(db: Session, deal: Deal, changed: set[str]) -> None:

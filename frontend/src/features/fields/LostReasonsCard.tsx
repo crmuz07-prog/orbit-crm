@@ -6,13 +6,14 @@ import { ConfirmDialog } from '@/components/common/confirm-dialog'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { useCreateRow, useRemoveRow, useRows } from '@/hooks/useData'
+import { useCreateRow, useRemoveRow } from '@/hooks/useData'
+import type { ReasonKind } from '@/lib/types'
+import { useReasons } from './useFields'
 
-/** Settings: the fixed list of loss reasons the lost dialog offers (Pipedrive "lost reasons"). */
-export function LostReasonsCard() {
+/** Settings: the fixed list of reasons — why deals are lost, or why a client card is Sifatsiz / not a fit. */
+export function LostReasonsCard({ kind = 'deals' }: { kind?: ReasonKind }) {
   const { t } = useTranslation()
-  const { data } = useRows('lost_reasons')
-  const reasons = [...(data ?? [])].sort((a, b) => a.position - b.position)
+  const reasons = useReasons(kind)
   const create = useCreateRow('lost_reasons')
   const remove = useRemoveRow('lost_reasons')
   const [name, setName] = useState('')
@@ -20,12 +21,12 @@ export function LostReasonsCard() {
   const add = () => {
     const value = name.trim()
     if (!value || reasons.some((r) => r.name.toLowerCase() === value.toLowerCase())) return
-    create.mutate({ name: value, position: reasons.length }, { onSuccess: () => { setName(''); toast.success(t('lostReasons.saved')) } })
+    create.mutate({ name: value, position: reasons.length, kind }, { onSuccess: () => { setName(''); toast.success(t('lostReasons.saved')) } })
   }
 
   return (
     <Card>
-      <CardHeader title={t('lostReasons.title')} description={t('lostReasons.description')} />
+      <CardHeader title={t('lostReasons.title')} description={t(kind === 'deals' ? 'lostReasons.description' : 'lostReasons.clientDescription')} />
       <CardContent className="space-y-2.5">
         {reasons.length === 0 ? <p className="text-xs text-muted-foreground">{t('lostReasons.empty')}</p> : (
           <div className="flex flex-wrap gap-1.5">

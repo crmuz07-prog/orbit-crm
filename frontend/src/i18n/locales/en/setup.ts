@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Personal', team: 'Team', sales: 'Sales', integrations: 'Integrations', data: 'Data' },
     nav: {
       profile: 'Profile', members: 'Users', roles: 'Roles and access', teams: 'Sales teams',
-      pipelines: 'Pipelines and stages', fields: 'Deal fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', telegram: 'Telegram bot', data: 'Import and export',
+      pipelines: 'Pipelines and stages', fields: 'Fields', lostReasons: 'Lost reasons', telephony: 'Telephony', instagram: 'Instagram', telegram: 'Telegram bot', data: 'Import and export',
     },
     hideSections: 'Hide sections', showSections: 'Show sections', navLabel: 'Settings sections',
     profile: { email: 'Login (email)', emailHint: 'You sign in with it — ask an administrator to change it.', passwordHint: 'At least {{min}} characters.' },

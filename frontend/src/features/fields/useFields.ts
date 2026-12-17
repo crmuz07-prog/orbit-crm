@@ -1,12 +1,18 @@
 import { useMemo } from 'react'
 import { useRows } from '@/hooks/useData'
-import type { CustomField, CustomValue, Deal } from '@/lib/types'
+import type { CustomField, CustomValue, Deal, FieldEntity, LostReason, ReasonKind } from '@/lib/types'
 import { shortDate } from '@/lib/utils'
 
-/** The workspace's deal fields in their configured order. */
-export function useCustomFields() {
+/** The workspace's deal (or client-card) fields in their configured order. */
+export function useCustomFields(entity: FieldEntity = 'deal') {
   const { data } = useRows('custom_fields')
-  return useMemo(() => [...(data ?? [])].sort((a, b) => a.position - b.position), [data])
+  return useMemo(() => (data ?? []).filter((f) => (f.entity ?? 'deal') === entity).sort((a, b) => a.position - b.position), [data, entity])
+}
+
+/** The workspace's reasons of one kind, in order (deals: the lost dialog; clients: Sifatsiz / not a fit). */
+export function useReasons(kind: ReasonKind): LostReason[] {
+  const { data } = useRows('lost_reasons')
+  return useMemo(() => (data ?? []).filter((r) => (r.kind ?? 'deals') === kind).sort((a, b) => a.position - b.position), [data, kind])
 }
 
 export const valueList = (value: CustomValue | undefined): string[] =>

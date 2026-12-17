@@ -8,6 +8,8 @@ import { money, shortDate } from '@/lib/utils'
 import { useClientStageOf, useClientStageOptions } from '@/features/clients/useClientBoard'
 import { InlineField } from './InlineField'
 import { SocialRow } from './SocialRow'
+import { LeadRows } from './LeadRows'
+import { CustomFieldRows } from '@/features/fields/CustomFieldRows'
 import { OwnerRow } from './OwnerRow'
 import { InfoSection } from './RecordCard'
 import { RecordDraftProvider } from './RecordDraft'
@@ -33,9 +35,7 @@ export function CompanyInfo({ company }: { company: Company }) {
         editor={{ kind: 'select', options: stageOptions }} readOnly={readOnly} toPatch={save('stage_id')} />
       <InlineField label={t('feedFields.industry')} raw={company.industry ?? ''} display={labels.industry(company.industry)} editor={{ kind: 'select', options: labels.industryOptions, emptyLabel: '—' }} readOnly={readOnly} toPatch={save('industry')} />
       <InlineField label={t('feedFields.employees')} raw={company.employees ?? ''} editor={{ kind: 'select', options: list(EMPLOYEE_RANGES), emptyLabel: '—' }} readOnly={readOnly} toPatch={save('employees')} />
-      {(company.lost_reason || stageById.get(stageOf(company) ?? '')?.is_lost) && (
-        <InlineField label={t('companies.lostReason')} name="lost_reason" raw={company.lost_reason ?? ''} editor={{ kind: 'textarea' }} readOnly={readOnly} toPatch={save('lost_reason')} />
-      )}
+      <LeadRows company={company} readOnly={readOnly} save={save} inReasonStage={!!stageById.get(stageOf(company) ?? '')?.is_lost} />
       <SocialRow company={company} field="telegram" readOnly={readOnly} toPatch={save('telegram')} />
       <SocialRow company={company} field="instagram" readOnly={readOnly} toPatch={save('instagram')} />
       {text('country', t('feedFields.country'))}
@@ -43,6 +43,7 @@ export function CompanyInfo({ company }: { company: Company }) {
       <InlineField label={t('feedFields.annual_revenue')} raw={company.annual_revenue?.toString() ?? ''} display={company.annual_revenue != null && money(company.annual_revenue, undefined, true)}
         editor={{ kind: 'number' }} readOnly={readOnly} toPatch={save('annual_revenue', 'number')} />
       <InlineField label={t('feedFields.description')} raw={company.description ?? ''} editor={{ kind: 'textarea' }} readOnly={readOnly} toPatch={save('description')} />
+      <CustomFieldRows table="companies" record={company} />
       <p className="mt-3 text-xs text-muted-foreground">{t('companies.created')}: {shortDate(company.created_at)}</p>
     </InfoSection>
     </RecordDraftProvider>

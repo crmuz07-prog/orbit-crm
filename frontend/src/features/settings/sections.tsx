@@ -13,7 +13,7 @@ import { TeamCard } from '@/features/team/TeamCard'
 import { TelephonyCard } from '@/features/telephony/TelephonyCard'
 import { ProfileSection } from './ProfileSection'
 import { DataCard } from './DataCard'
-import { PipelineSettings } from './PipelineSettings'
+import { BoardSplit, PipelineSettings } from './PipelineSettings'
 import type { setup } from '@/i18n/locales/en/setup'
 
 export const GROUPS = ['personal', 'team', 'sales', 'integrations', 'data'] as const
@@ -51,8 +51,8 @@ export const SECTIONS: Section[] = [
   { id: 'roles', group: 'team', icon: ShieldCheck, admin: true, render: () => <Roles /> },
   { id: 'teams', group: 'team', icon: UsersRound, admin: true, render: () => <Teams /> },
   { id: 'pipelines', group: 'sales', icon: SlidersHorizontal, admin: true, render: () => <PipelineSettings /> },
-  { id: 'fields', group: 'sales', icon: ListChecks, admin: true, render: () => <CustomFieldsCard /> },
-  { id: 'lostReasons', group: 'sales', icon: Ban, admin: true, render: () => <LostReasonsCard /> },
+  { id: 'fields', group: 'sales', icon: ListChecks, admin: true, render: () => <BoardSplit render={(b) => <CustomFieldsCard key={b} entity={b === 'deals' ? 'deal' : 'company'} />} /> },
+  { id: 'lostReasons', group: 'sales', icon: Ban, admin: true, render: () => <BoardSplit render={(b) => <LostReasonsCard key={b} kind={b} />} /> },
   { id: 'telephony', group: 'integrations', icon: Phone, admin: true, render: () => <TelephonyCard /> },
   { id: 'instagram', group: 'integrations', icon: Instagram, admin: true, render: () => <InstagramCard /> },
   { id: 'telegram', group: 'integrations', icon: Send, admin: true, render: () => <TelegramCard /> },

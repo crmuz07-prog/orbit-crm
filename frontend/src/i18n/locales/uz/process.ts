@@ -22,13 +22,15 @@ export const process = {
     platforms: { instagram: 'Instagram', facebook: 'Facebook', messenger: 'Messenger', whatsapp: 'WhatsApp', audience_network: 'Audience Network', import: 'Import' },
   },
   customFields: {
-    title: 'Bitim maydonlari', description: 'Har bir bitimdagi oʻz maydonlaringiz (amoCRM kabi): biznes turi, hajm, paket turi…',
+    clientDescription: 'Mijoz kartasining maydonlari (masalan, Paket turi, Hajmi, Qayerda ishlatiladi); belgilangan qiymatlar qizil koʻrinadi.',
+    title: 'Bitim maydonlari', clientTitle: 'Mijoz maydonlari', description: 'Har bir bitimdagi oʻz maydonlaringiz (amoCRM kabi): biznes turi, hajm, paket turi…',
     add: 'Maydon qoʻshish', label: 'Maydon nomi', type: 'Turi', options: 'Variantlar', optionsHint: 'Har qatorda bittadan', warn: 'Qizil bilan belgilash',
     warnHint: 'Eʼtibor talab qiladigan qiymatlar (masalan, minimal buyurtmadan kam)', empty: 'Hali qoʻshimcha maydon yoʻq', saved: 'Maydon saqlandi',
     deleted: 'Maydon oʻchirildi', deleteTitle: '«{{name}}» oʻchirilsinmi?', deleteDesc: 'Uning qiymatlari barcha bitimlardan oʻchadi.',
     types: { text: 'Matn', number: 'Raqam', select: 'Roʻyxat', multiselect: 'Koʻp tanlovli', date: 'Sana' },
   },
   lostReasons: {
+    clientDescription: 'Mijoz nega Sifatsiz yoki mos emasligi — mijoz sabab soʻraladigan bosqichga oʻtkazilganda chiqadi; hisobot shu boʻyicha sanaydi.',
     deleteTitle: 'Bu sabab oʻchirilsinmi?', title: 'Rad etish sabablari', description: 'Qatʼiy roʻyxat yutish/yutqazish hisobotini aniq qiladi.', add: 'Sabab qoʻshish', placeholder: 'masalan, Narx qimmat',
     empty: 'Oʻz sabablaringizni qoʻshmaguningizcha standart sabablar ishlatiladi', saved: 'Sabab qoʻshildi', deleted: 'Sabab oʻchirildi',
   },

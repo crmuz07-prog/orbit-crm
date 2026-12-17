@@ -10,6 +10,7 @@ CustomValue = str | float | list[str] | None
 
 
 class CustomFieldIn(Schema):
+    entity: Literal["deal", "company"] = "deal"
     label: str = Field(min_length=1, max_length=80)
     type: FieldType = "text"
     options: list[str] = Field(default_factory=list, max_length=200)
@@ -18,13 +19,13 @@ class CustomFieldIn(Schema):
 
 
 class CustomFieldOut(CustomFieldIn, RowRead):
-    entity: str
     key: str
 
 
 class LostReasonIn(Schema):
     name: str = Field(min_length=1, max_length=120)
     position: int = 0
+    kind: Literal["deals", "clients"] = "deals"
 
 
 class LostReasonOut(LostReasonIn, RowRead):

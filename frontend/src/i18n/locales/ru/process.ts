@@ -26,13 +26,15 @@ export const process = {
     platforms: { instagram: 'Instagram', facebook: 'Facebook', messenger: 'Messenger', whatsapp: 'WhatsApp', audience_network: 'Audience Network', import: 'Импорт' },
   },
   customFields: {
-    title: 'Поля сделки', description: 'Свои поля в каждой сделке (как в amoCRM): тип бизнеса, объём, тип пакета…',
+    clientDescription: 'Поля карточки клиента (например, Тип пакета, Объём, Где используется); отмеченные значения — красным.',
+    title: 'Поля сделки', clientTitle: 'Поля клиента', description: 'Свои поля в каждой сделке (как в amoCRM): тип бизнеса, объём, тип пакета…',
     add: 'Добавить поле', label: 'Название поля', type: 'Тип', options: 'Варианты', optionsHint: 'По одному в строке', warn: 'Выделять красным',
     warnHint: 'Значения, требующие внимания (например, меньше минимального заказа)', empty: 'Своих полей пока нет', saved: 'Поле сохранено',
     deleted: 'Поле удалено', deleteTitle: 'Удалить «{{name}}»?', deleteDesc: 'Его значения будут удалены из всех сделок.',
     types: { text: 'Текст', number: 'Число', select: 'Список', multiselect: 'Мультисписок', date: 'Дата' },
   },
   lostReasons: {
+    clientDescription: 'Почему клиент некачественный или не подходит — предлагается при переводе на этап с причиной; отчёт считает по ним.',
     deleteTitle: 'Удалить эту причину?', title: 'Причины отказа', description: 'Фиксированный список делает отчёт по выигрышам и проигрышам точным.', add: 'Добавить причину', placeholder: 'например, Дорого',
     empty: 'Пока вы не добавите свои, используются стандартные причины', saved: 'Причина добавлена', deleted: 'Причина удалена',
   },

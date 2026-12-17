@@ -8,7 +8,8 @@ from app.models.base import TenantMixin
 
 
 class CustomField(TenantMixin, Base):
-    """A workspace-defined deal field (amoCRM / Pipedrive custom fields); values live in `deals.custom[key]`."""
+    """A workspace-defined field (amoCRM / Pipedrive custom fields) of a deal or a client card (`entity` deal | company);
+    values live in `deals.custom[key]` / `companies.custom[key]`."""
 
     __tablename__ = "custom_fields"
     __table_args__ = (UniqueConstraint("workspace_id", "entity", "key"),)
@@ -31,3 +32,5 @@ class LostReason(TenantMixin, Base):
 
     name: Mapped[str] = mapped_column(String(120))
     position: Mapped[int] = mapped_column(default=0)
+    # deals (the lost dialog) | clients (why a client card is "Sifatsiz" / not a fit)
+    kind: Mapped[str] = mapped_column(String(20), default="deals", server_default="deals")

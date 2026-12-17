@@ -1,6 +1,6 @@
 import re
 from datetime import date, datetime
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import AfterValidator, Field
 
@@ -98,6 +98,9 @@ class CompanyIn(Schema):
     telegram: Handle = None
     instagram: Handle = None
     lost_reason: str | None = Field(default=None, max_length=1000)
+    lead_status: Literal["good", "bad"] | None = None
+    reject_reason: str | None = Field(default=None, max_length=120)
+    custom: dict[str, Any] = Field(default_factory=dict)
 
 
 class ContactIn(Schema):

@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/079-stage-follow-up-reminder.md](docs/prompts/079-stage-follow-up-reminder.md)
+Latest: [docs/prompts/080-client-lead-fields-and-reasons.md](docs/prompts/080-client-lead-fields-and-reasons.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -84,3 +84,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [077 — Unassigned records are visible to everyone](docs/prompts/077-unassigned-visible-to-all.md)
 - [078 — Reason dialog for not-a-fit / churned clients](docs/prompts/078-client-lost-reason.md)
 - [079 — Follow-up reminder on "Qayta aloqa"](docs/prompts/079-stage-follow-up-reminder.md)
+- [080 — Client lead fields, 9 rejection reasons, client custom fields](docs/prompts/080-client-lead-fields-and-reasons.md)

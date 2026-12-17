@@ -1,6 +1,6 @@
 import { MULTI_SEPARATOR, InlineField, type Editor } from '@/features/record/InlineField'
 import { TABLE_MODULE, useAccess } from '@/hooks/useAccess'
-import type { CustomField, CustomValue, Deal } from '@/lib/types'
+import type { Company, CustomField, CustomValue, Deal } from '@/lib/types'
 import { ValueChip } from './FieldChips'
 import { displayValue, isWarning, useCustomFields, valueList } from './useFields'
 
@@ -17,11 +17,13 @@ function parse(field: CustomField, raw: string): CustomValue {
   return field.type === 'number' ? Number(raw) : raw
 }
 
-/** The workspace's custom fields of a deal, editable in place like the built-in ones. */
-export function CustomFieldRows({ deal }: { deal: Deal }) {
-  const fields = useCustomFields()
+type Props = { table: 'deals'; record: Deal } | { table: 'companies'; record: Company }
+
+/** The workspace's custom fields of a deal or a client card, editable in place like the built-in ones. */
+export function CustomFieldRows({ table, record }: Props) {
+  const fields = useCustomFields(table === 'deals' ? 'deal' : 'company')
   const { can } = useAccess()
-  const readOnly = !can(TABLE_MODULE.deals, 'edit')
+  const readOnly = !can(TABLE_MODULE[table], 'edit')
   // Only this field's value: the card's draft merges it over the deal's other custom values when saving.
   const toPatch = (field: CustomField) => (raw: string) => {
     const value = parse(field, raw)
@@ -30,7 +32,7 @@ export function CustomFieldRows({ deal }: { deal: Deal }) {
   }
 
   return fields.map((f) => {
-    const value = deal.custom?.[f.key]
+    const value = record.custom?.[f.key]
     const list = valueList(value)
     const chips = (f.type === 'select' || f.type === 'multiselect') && list.length > 0
     return (

@@ -6,16 +6,16 @@ import { ConfirmDialog } from '@/components/common/confirm-dialog'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader } from '@/components/ui/card'
 import { useRemoveRow } from '@/hooks/useData'
-import type { CustomField } from '@/lib/types'
+import type { CustomField, FieldEntity } from '@/lib/types'
 import { CustomFieldDialog } from './CustomFieldDialog'
 import { ValueChip } from './FieldChips'
 import { useCustomFields } from './useFields'
 import { IconButton } from '@/components/common/icon-button'
 
-/** Settings: the workspace's deal fields (amoCRM "Поля"). */
-export function CustomFieldsCard() {
+/** Settings: the workspace's deal or client-card fields (amoCRM "Поля"). */
+export function CustomFieldsCard({ entity = 'deal' }: { entity?: FieldEntity }) {
   const { t } = useTranslation()
-  const fields = useCustomFields()
+  const fields = useCustomFields(entity)
   const remove = useRemoveRow('custom_fields')
   const [editing, setEditing] = useState<CustomField | null>(null)
   const [open, setOpen] = useState(false)
@@ -24,7 +24,7 @@ export function CustomFieldsCard() {
 
   return (
     <Card>
-      <CardHeader title={t('customFields.title')} description={t('customFields.description')}
+      <CardHeader title={t(entity === 'deal' ? 'customFields.title' : 'customFields.clientTitle')} description={t(entity === 'deal' ? 'customFields.description' : 'customFields.clientDescription')}
         action={<Button size="sm" variant="outline" onClick={() => edit(null)}><Plus /> {t('customFields.add')}</Button>} />
       {fields.length === 0 ? (
         <p className="flex items-center gap-2 px-4 py-3 text-xs text-muted-foreground"><ListPlus className="size-4" /> {t('customFields.empty')}</p>
@@ -44,7 +44,7 @@ export function CustomFieldsCard() {
           ))}
         </ul>
       )}
-      <CustomFieldDialog field={editing} open={open} onOpenChange={setOpen} position={fields.length} />
+      <CustomFieldDialog entity={entity} field={editing} open={open} onOpenChange={setOpen} position={fields.length} />
       <ConfirmDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)} title={t('customFields.deleteTitle', { name: deleting?.label ?? '' })}
         description={t('customFields.deleteDesc')}
         onConfirm={() => deleting && remove.mutate(deleting.id, { onSuccess: () => { toast.success(t('customFields.deleted')); setDeleting(null) } })} />

@@ -3,7 +3,7 @@ export const setup = {
     groups: { personal: 'Shaxsiy', team: 'Jamoa', sales: 'Savdo', integrations: 'Integratsiyalar', data: 'Maʼlumotlar' },
     nav: {
       profile: 'Profil', members: 'Foydalanuvchilar', roles: 'Rollar va huquqlar', teams: 'Savdo jamoalari',
-      pipelines: 'Voronkalar va bosqichlar', fields: 'Bitim maydonlari', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', telegram: 'Telegram bot', data: 'Import va eksport',
+      pipelines: 'Voronkalar va bosqichlar', fields: 'Maydonlar', lostReasons: 'Rad etish sabablari', telephony: 'Telefoniya', instagram: 'Instagram', telegram: 'Telegram bot', data: 'Import va eksport',
     },
     hideSections: 'Boʻlimlarni yashirish', showSections: 'Boʻlimlarni koʻrsatish', navLabel: 'Sozlamalar boʻlimlari',
     profile: { email: 'Login (email)', emailHint: 'Login bilan tizimga kirasiz — oʻzgartirish uchun administratorga murojaat qiling.', passwordHint: 'Kamida {{min}} ta belgi.' },

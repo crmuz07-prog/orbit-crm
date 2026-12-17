@@ -49,8 +49,14 @@ export interface Company extends Row, Owned {
   /** Handles without "@". */
   telegram: string | null
   instagram: string | null
-  /** Why the client is in a reason stage (Mos emas, churned); null elsewhere. */
+  /** Note on why the client is in a reason stage (Mos emas, churned); null elsewhere. */
   lost_reason: string | null
+  /** A client card is a lead: good (Sifatli) | bad (Sifatsiz). */
+  lead_status: 'good' | 'bad' | null
+  /** One of the client rejection reasons (Settings). */
+  reject_reason: string | null
+  /** Values of the workspace's client fields, by field key. */
+  custom: Record<string, CustomValue>
 }
 
 export interface Contact extends Row, Owned {

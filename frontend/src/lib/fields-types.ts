@@ -8,8 +8,11 @@ interface Row {
   updated_at: string
 }
 
+export type FieldEntity = 'deal' | 'company'
+
 export interface CustomField extends Row {
-  entity: 'deal'
+  /** A deal field or a client-card field. */
+  entity: FieldEntity
   key: string
   label: string
   type: FieldType
@@ -19,9 +22,13 @@ export interface CustomField extends Row {
   position: number
 }
 
+export type ReasonKind = 'deals' | 'clients'
+
 export interface LostReason extends Row {
   name: string
   position: number
+  /** deals: the lost dialog; clients: why a client card is Sifatsiz / not a fit. */
+  kind: ReasonKind
 }
 
 export type ImportTarget =

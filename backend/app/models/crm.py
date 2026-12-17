@@ -66,6 +66,11 @@ class Company(OwnedMixin, Base):
     instagram: Mapped[str | None] = mapped_column(String(100), nullable=True)
     # Why the client is in a reason stage ("Mos emas", churned); cleared when it moves back to a normal stage.
     lost_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # A client card is a lead: good (Sifatli) | bad (Sifatsiz); a bad one names a reason from the client list.
+    lead_status: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    reject_reason: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    # Values of the workspace's client fields (custom_fields.entity = company), by field key.
+    custom: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, server_default="{}")
 
 
 class Contact(OwnedMixin, Base):

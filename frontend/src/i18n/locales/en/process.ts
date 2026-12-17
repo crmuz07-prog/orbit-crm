@@ -22,13 +22,15 @@ export const process = {
     platforms: { instagram: 'Instagram', facebook: 'Facebook', messenger: 'Messenger', whatsapp: 'WhatsApp', audience_network: 'Audience Network', import: 'Import' },
   },
   customFields: {
-    title: 'Deal fields', description: 'Your own fields on every deal (amoCRM custom fields): business type, volume, package type…',
+    clientDescription: 'Fields of a client card (e.g. Package type, Volume, Where it is used); flagged values show in red.',
+    title: 'Deal fields', clientTitle: 'Client fields', description: 'Your own fields on every deal (amoCRM custom fields): business type, volume, package type…',
     add: 'Add field', label: 'Field name', type: 'Type', options: 'Options', optionsHint: 'One per line', warn: 'Highlight in red',
     warnHint: 'Values that need attention (e.g. below the minimum order)', empty: 'No custom fields yet', saved: 'Field saved',
     deleted: 'Field deleted', deleteTitle: 'Delete “{{name}}”?', deleteDesc: 'Its values are removed from every deal.',
     types: { text: 'Text', number: 'Number', select: 'List', multiselect: 'Multi-list', date: 'Date' },
   },
   lostReasons: {
+    clientDescription: 'Why a client card is Unqualified or not a fit — offered when a client is moved to a reason stage; the report counts them.',
     deleteTitle: 'Remove this reason?', title: 'Loss reasons', description: 'A fixed list keeps the win/loss report countable.', add: 'Add reason', placeholder: 'e.g. Price too high',
     empty: 'Built-in reasons are used until you add your own', saved: 'Reason added', deleted: 'Reason removed',
   },
