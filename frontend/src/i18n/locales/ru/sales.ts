@@ -59,6 +59,8 @@ export const sales: Locale<typeof en> = {
     count: 'Сделки · {{count}}', none: 'Сделок пока нет.', closes: 'закрытие {{date}}',
   },
   companies: {
+    reasonBadge: 'Спрашивает причину', remindBadge_one: 'Напомнит через {{count}} день в {{time}}', remindBadge_few: 'Напомнит через {{count}} дня в {{time}}', remindBadge_many: 'Напомнит через {{count}} дней в {{time}}', remindBadge_other: 'Напомнит через {{count}} дня в {{time}}',
+    remind: 'Напоминание', remindHelp: 'Клиенту, переведённому на этот этап, через столько дней в это время (Ташкент) создаётся задача с напоминанием. Пусто = выключено.', remindDays: 'дн. спустя, в', remindTime: 'Время напоминания',
     lostTitle: 'Перевести в «{{stage}}»', lostDesc: 'Укажите причину — так видно, какие клиенты не подходят и почему уходят.', lostConfirm: 'Перевести', lostReason: 'Причина',
     reasonStage: 'Спрашивать причину', reasonStageHint: 'При переводе клиента на этот этап откроется окно причины (например, «Не подходит», «Перестали работать»).',
     looseFound_one: '{{count}} контакт без компании: {{names}}', looseFound_few: '{{count}} контакта без компании: {{names}}', looseFound_many: '{{count}} контактов без компании: {{names}}', looseFound_other: '{{count}} контакта без компании: {{names}}', looseOpen: 'Открыть в контактах →', matchedPerson: 'Контакт: {{name}}', title: 'Компании', summary: 'Аккаунтов: {{count}} · клиентов: {{customers}}', newCompany: 'Новая компания',

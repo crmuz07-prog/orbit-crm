@@ -7,6 +7,7 @@ from app.core.db import utcnow
 from app.core.errors import BadRequest, Conflict
 from app.models import Company, Deal, Pipeline, Stage
 from app.services.crud import count_rows
+from app.services import stage_reminders
 from app.services.custom_fields import clean_custom
 
 
@@ -42,6 +43,7 @@ def before_company_save(db: Session, company: Company, changed: set[str]) -> Non
         stage = db.get(Stage, company.stage_id) if company.stage_id else None
         if not (stage and stage.is_lost):
             company.lost_reason = None
+        stage_reminders.schedule(db, company, stage)
 
 
 def before_deal_save(db: Session, deal: Deal, changed: set[str]) -> None:

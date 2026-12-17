@@ -79,6 +79,8 @@ class StageIn(Schema):
     color: StageColor = "slate"
     description: str | None = Field(default=None, max_length=500)
     max_days: int | None = Field(default=None, ge=1, le=365)
+    remind_days: int | None = Field(default=None, ge=1, le=365)
+    remind_time: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
 class CompanyIn(Schema):

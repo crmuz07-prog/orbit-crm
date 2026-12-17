@@ -51,16 +51,24 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
   const [maxDays, setMaxDays] = useState(stage?.max_days?.toString() ?? '')
   // Client pipelines: a reason stage ("Mos emas", churned) asks why when a client is moved there.
   const [asksReason, setAsksReason] = useState(!!stage?.is_lost)
+  const [remindDays, setRemindDays] = useState(stage?.remind_days?.toString() ?? '')
+  const [remindTime, setRemindTime] = useState(stage?.remind_time ?? '10:00')
 
   const probability = Math.max(0, Math.min(100, Math.round(Number(chance) || 0)))
   const days = maxDays ? Math.max(1, Math.min(365, Math.round(Number(maxDays) || 1))) : null
   const busy = create.isPending || update.isPending
 
+  // Empty days = no follow-up; otherwise 1–365 days at the chosen time.
+  const reminder = () => {
+    const n = remindDays ? Math.max(1, Math.min(365, Math.round(Number(remindDays) || 1))) : null
+    return { remind_days: n, remind_time: n ? remindTime || '10:00' : null }
+  }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (!name.trim()) return
     const fields = { color, description: rule.trim() || null, max_days: closed || simple ? null : days, ...(closed || simple ? {} : { probability }),
-      ...(simple ? { is_lost: asksReason } : {}) }
+      ...(simple ? { is_lost: asksReason, ...reminder() } : {}) }
     if (stage) {
       const renamed = name.trim() !== shown
       update.mutate({ id: stage.id, patch: { ...fields, ...(renamed ? { name: name.trim() } : {}) } }, { onSuccess: () => { toast.success(t('settings.stageSaved')); onOpenChange(false) } })
@@ -91,6 +99,13 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
             <div className="space-y-1">
               <CheckField label={t('companies.reasonStage')} checked={asksReason} onChange={setAsksReason} />
               <p className="text-xs text-muted-foreground">{t('companies.reasonStageHint')}</p>
+              <Field id="stage-remind" label={t('companies.remind')} help={t('companies.remindHelp')}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Input id="stage-remind" type="number" min={1} max={365} value={remindDays} placeholder="—" onChange={(e) => setRemindDays(e.target.value)} className="w-20 text-right" />
+                  <span className="text-sm text-muted-foreground">{t('companies.remindDays')}</span>
+                  <Input type="time" aria-label={t('companies.remindTime')} value={remindTime} disabled={!remindDays} onChange={(e) => setRemindTime(e.target.value)} className="w-28" />
+                </div>
+              </Field>
             </div>
           ) : closed ? <p className="rounded-lg bg-foreground/[0.04] px-3 py-2 text-xs text-muted-foreground">{t('setup.stage.closedChance')}</p> : (
             <div className="grid gap-3 sm:grid-cols-2">

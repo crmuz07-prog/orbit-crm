@@ -43,7 +43,9 @@ function StageItem({ kind, stage, siblings, recordCount, drag }: ItemProps & { d
       <button type="button" onClick={() => setDialog('edit')} className="min-w-0 flex-1 text-left focus-visible:outline-none">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="truncate text-sm font-medium hover:underline">{name}</span>
-          {closed && <Badge tone={stage.is_won ? 'green' : 'red'}>{stage.is_won ? t('settings.wonStage') : t('settings.lostStage')}</Badge>}
+          {closed && kind === 'deals' && <Badge tone={stage.is_won ? 'green' : 'red'}>{stage.is_won ? t('settings.wonStage') : t('settings.lostStage')}</Badge>}
+          {kind === 'clients' && stage.is_lost && <Badge tone="amber">{t('companies.reasonBadge')}</Badge>}
+          {kind === 'clients' && stage.remind_days && <Badge tone="blue">{t('companies.remindBadge', { count: stage.remind_days, time: stage.remind_time ?? '09:00' })}</Badge>}
           {!closed && kind === 'deals' && <span className="text-xs tabular-nums text-muted-foreground">{t('setup.stage.chipChance', { n: stage.probability })}</span>}
           {stage.max_days && <span className="text-xs text-muted-foreground">· {t('setup.stage.chipDays', { n: stage.max_days })}</span>}
         </span>

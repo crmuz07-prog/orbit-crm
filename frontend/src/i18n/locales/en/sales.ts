@@ -54,6 +54,8 @@ export const sales = {
     count: 'Deals · {{count}}', none: 'No deals yet.', closes: 'closes {{date}}',
   },
   companies: {
+    reasonBadge: 'Asks for a reason', remindBadge_one: 'Reminder in {{count}} day at {{time}}', remindBadge_other: 'Reminder in {{count}} days at {{time}}',
+    remind: 'Reminder', remindHelp: 'A client moved here gets a follow-up task and a reminder after this many days, at this time (Uzbekistan). Empty = off.', remindDays: 'days later, at', remindTime: 'Reminder time',
     lostTitle: 'Move to “{{stage}}”', lostDesc: 'Note why — it shows which clients do not fit and why they leave.', lostConfirm: 'Move', lostReason: 'Reason',
     reasonStage: 'Ask for a reason', reasonStageHint: 'Moving a client here opens the reason window (e.g. “Not a fit”, “Stopped working with us”).',
     looseFound_one: '{{count}} contact without a company: {{names}}', looseFound_other: '{{count}} contacts without a company: {{names}}', looseOpen: 'Open in contacts →', matchedPerson: 'Contact: {{name}}', title: 'Companies', summary: '{{count}} accounts · {{customers}} customers', newCompany: 'New company',

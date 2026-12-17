@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/078-client-lost-reason.md](docs/prompts/078-client-lost-reason.md)
+Latest: [docs/prompts/079-stage-follow-up-reminder.md](docs/prompts/079-stage-follow-up-reminder.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -83,3 +83,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [076 — Bot latest lead only, purge, company Telegram/Instagram](docs/prompts/076-bot-latest-only-purge-company-socials.md)
 - [077 — Unassigned records are visible to everyone](docs/prompts/077-unassigned-visible-to-all.md)
 - [078 — Reason dialog for not-a-fit / churned clients](docs/prompts/078-client-lost-reason.md)
+- [079 — Follow-up reminder on "Qayta aloqa"](docs/prompts/079-stage-follow-up-reminder.md)

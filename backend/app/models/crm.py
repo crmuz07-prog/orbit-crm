@@ -38,6 +38,9 @@ class Stage(TenantMixin, Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Past this many days in the stage a deal is flagged as overdue (Pipedrive "rotting").
     max_days: Mapped[int | None] = mapped_column(nullable=True)
+    # Client stages: a follow-up task this many days after a client enters, at this time ("HH:MM", Uzbekistan).
+    remind_days: Mapped[int | None] = mapped_column(nullable=True)
+    remind_time: Mapped[str | None] = mapped_column(String(5), nullable=True)
 
     @property
     def is_closed(self) -> bool:

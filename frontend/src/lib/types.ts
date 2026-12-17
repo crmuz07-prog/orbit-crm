@@ -29,6 +29,9 @@ export interface Stage extends Row {
   description: string | null
   /** Days a deal may stay before it is flagged. */
   max_days: number | null
+  /** Client stages: a follow-up task this many days after a client enters, at `remind_time` ("HH:MM", Uzbekistan). */
+  remind_days: number | null
+  remind_time: string | null
 }
 
 export interface Company extends Row, Owned {

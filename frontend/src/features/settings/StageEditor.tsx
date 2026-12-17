@@ -25,8 +25,10 @@ export function StageEditor({ kind = 'deals' }: { kind?: PipelineKind }) {
   const update = useUpdateRow('pipeline_stages')
   const [adding, setAdding] = useState(false)
   const ordered = stagesOf(stages, pipeline?.id)
-  const open = ordered.filter((s) => !s.is_won && !s.is_lost)
-  const closed = ordered.filter((s) => s.is_won || s.is_lost)
+  // Client pipelines have no final stages: a reason stage ("Mos emas") is ordered with the others.
+  const final = (s: Stage) => kind === 'deals' && (s.is_won || s.is_lost)
+  const open = ordered.filter((s) => !final(s))
+  const closed = ordered.filter(final)
   // Deals on deal pipelines, client companies on client pipelines — the editor counts what lives in each stage.
   const stageIds = kind === 'deals' ? deals.map((d) => d.stage_id) : companies.map((c) => clientStageOf(c))
   const recordCount = (s: Stage) => stageIds.filter((id) => id === s.id).length

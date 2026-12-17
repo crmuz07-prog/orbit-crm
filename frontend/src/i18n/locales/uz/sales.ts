@@ -57,6 +57,8 @@ export const sales: Locale<typeof en> = {
     count: 'Bitimlar · {{count}}', none: 'Hozircha bitim yoʻq.', closes: 'yopilishi {{date}}',
   },
   companies: {
+    reasonBadge: 'Sabab soʻraladi', remindBadge_one: '{{count}} kundan keyin {{time}} da eslatadi', remindBadge_other: '{{count}} kundan keyin {{time}} da eslatadi',
+    remind: 'Eslatma', remindHelp: 'Mijoz shu bosqichga oʻtkazilganda shuncha kundan keyin, shu soatda (Toshkent vaqti) vazifa va eslatma yaratiladi. Boʻsh = oʻchiq.', remindDays: 'kundan keyin, soat', remindTime: 'Eslatma vaqti',
     lostTitle: '“{{stage}}” bosqichiga oʻtkazish', lostDesc: 'Sababini yozib qoʻying — qaysi mijozlar mos kelmasligi va nega ketishi koʻrinib turadi.', lostConfirm: 'Oʻtkazish', lostReason: 'Sabab',
     reasonStage: 'Sabab soʻralsin', reasonStageHint: 'Mijoz shu bosqichga oʻtkazilganda sabab oynasi ochiladi (masalan, “Mos emas”, “Ishlamay qoʻygan mijozlar”).',
     looseFound_one: 'Kompaniyasiz {{count}} ta kontakt: {{names}}', looseFound_other: 'Kompaniyasiz {{count}} ta kontakt: {{names}}', looseOpen: 'Kontaktlarda koʻrish →', matchedPerson: 'Mijoz: {{name}}', title: 'Kompaniyalar', summary: '{{count}} ta akkaunt · {{customers}} ta mijoz', newCompany: 'Yangi kompaniya',

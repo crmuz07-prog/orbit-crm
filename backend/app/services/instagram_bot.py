@@ -12,7 +12,7 @@ from app.core.phones import normalize_phone
 from app.models import Activity, Company, Contact, Deal, InboundLead, InstagramIntegration, Stage, TelegramLeadSettings
 from app.schemas.crm import social_handle
 from app.schemas.instagram import BotLeadIn
-from app.services import history, telegram_rules
+from app.services import history, stage_reminders, telegram_rules
 from app.services.instagram_leads import lead_for, new_contact, open_lead
 from app.services.phone_match import find_contact
 
@@ -92,6 +92,7 @@ def _onto_client_board(db: Session, integration: InstagramIntegration, rules: Te
     db.flush()
     history.created(db, client, None)
     contact.company_id = client.id
+    stage_reminders.schedule(db, client, target)
     db.add(InboundLead(workspace_id=integration.workspace_id, kind="message", external_id=external_id, contact_id=contact.id,
                        platform="instagram", ad_name=lead.ad, created_at=at))
     return contact

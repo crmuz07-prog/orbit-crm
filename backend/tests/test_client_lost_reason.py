@@ -43,11 +43,13 @@ def test_migration_marks_not_a_fit_and_churned_client_stages(tmp_path) -> None: 
         conn.execute(text("INSERT INTO workspaces (id, name, is_demo, created_at, updated_at) VALUES ('w', 'W', 0, '2026-01-01', '2026-01-01')"))
         conn.execute(text("INSERT INTO pipelines (id, workspace_id, name, position, is_default, kind, created_at, updated_at) VALUES "
                           "('c', 'w', 'Mijozlar', 0, 1, 'clients', '2026-01-01', '2026-01-01'), ('d', 'w', 'Savdo', 0, 1, 'deals', '2026-01-01', '2026-01-01')"))
-        for sid, pid, name in (("s1", "c", "Mos emas"), ("s2", "c", "Ishlamay qoʻygan mijozlar"), ("s3", "c", "Yangi"), ("s4", "d", "Mos emas")):
+        for sid, pid, name in (("s1", "c", "Mos emas"), ("s2", "c", "Ishlamay qoʻygan mijozlar"), ("s3", "c", "Yangi"), ("s4", "d", "Mos emas"), ("s5", "c", "Qayta aloqa")):
             conn.execute(text("INSERT INTO pipeline_stages (id, workspace_id, pipeline_id, name, position, probability, is_won, is_lost, color, created_at, updated_at) "
                               f"VALUES ('{sid}', 'w', '{pid}', '{name}', 0, 0, 0, 0, 'slate', '2026-01-01', '2026-01-01')"))
     migrate(engine)
     with engine.connect() as conn:
         marked = dict(conn.execute(text("SELECT id, is_lost FROM pipeline_stages")).all())
-    assert marked == {"s1": 1, "s2": 1, "s3": 0, "s4": 0}
+        reminders = dict(conn.execute(text("SELECT id, remind_days || ' ' || remind_time FROM pipeline_stages WHERE remind_days IS NOT NULL")).all())
+    assert marked == {"s1": 1, "s2": 1, "s3": 0, "s4": 0, "s5": 0}
+    assert reminders == {"s5": "1 10:00"}  # 0021: "Qayta aloqa" reminds the next day at 10:00
     assert "lost_reason" in {c["name"] for c in inspect(engine).get_columns("companies")}
