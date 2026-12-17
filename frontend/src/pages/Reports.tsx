@@ -12,6 +12,8 @@ import { distinctBreakdowns, SlicesCard } from '@/features/reports/SlicesCard'
 import { PeriodBar } from '@/features/reports/PeriodBar'
 import { usePeriod } from '@/features/reports/usePeriod'
 import { useCurrentPipeline } from '@/hooks/usePipelines'
+import { ClientReportBody } from '@/features/reports/ClientReportBody'
+import { BoardTabs, useBoard } from '@/features/settings/BoardTabs'
 import { reportsApi } from '@/lib/api'
 import type { ReportTotals } from '@/lib/types'
 import { money, percent } from '@/lib/utils'
@@ -54,16 +56,20 @@ function Body({ pipelineId, from, to }: { pipelineId: string; from: string; to: 
 /** Lead report: the client's spreadsheet report (funnel, sources, campaigns, fields, loss reasons, managers), live. */
 export default function ReportsPage() {
   const { t } = useTranslation()
-  const { pipeline, pipelines, setPipeline } = useCurrentPipeline()
+  const [board, setBoard] = useBoard()
+  const { pipeline, pipelines, setPipeline } = useCurrentPipeline(board)
   const period = usePeriod()
   if (!pipeline) return <PageLoading title={t('reports.title')} />
   return (
     <Page title={t('reports.title')} description={t('reports.insight.description')}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
+        <BoardTabs board={board} onChange={setBoard} />
         <PipelineSwitcher pipelines={pipelines} current={pipeline} onChange={setPipeline} />
         <PeriodBar period={period} />
       </div>
-      <Body pipelineId={pipeline.id} from={period.from} to={period.to} />
+      {board === 'clients'
+        ? <ClientReportBody pipelineId={pipeline.id} from={period.from} to={period.to} />
+        : <Body pipelineId={pipeline.id} from={period.from} to={period.to} />}
     </Page>
   )
 }

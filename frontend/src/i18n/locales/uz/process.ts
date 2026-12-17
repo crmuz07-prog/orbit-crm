@@ -48,6 +48,18 @@ export const process = {
     },
   },
   reports: {
+    clients: {
+      total: 'Jami', share: 'Ulushi', noOwner: 'Masʼulsiz',
+      rows: { good: 'Sifatli', bad: 'Sifatsiz', unset: 'Belgilanmagan', none: 'Belgilanmagan', total: 'Jami', overdue: 'Muddati oʻtgan aloqalar', today: 'Bugungi aloqalar', warned: 'Qizil qiymatlar (minimaldan kam)' },
+      status: 'Lid holati', statusDesc: 'Davrda tushgan lidlar sifat boʻyicha (3.1).',
+      reasons: 'Rad etish sabablari', reasonsDesc: 'Faqat Sifatsiz lidlar; jami 3.1 dagi Sifatsiz soniga teng (3.2).',
+      stages: 'Sotuv bosqichlari', stagesDesc: 'Voronka bosqichlari tartibida; pastda aloqa muddatlari (3.3).',
+      multiNote: 'Bir lidda bir nechta qiymat boʻlsa, har birida alohida sanaladi — yigʻindi jami lidlardan oshishi mumkin.',
+      list: 'Lidlar roʻyxati', listDesc: '{{count}} ta lid · qator rangi — bosqich rangi; kechikkan aloqa toʻq sariq, sababi yoʻq Sifatsiz lid sariq (3.6).',
+      emptyDesc: 'Bu davrda tanlangan voronkaga mijoz kartasi tushmagan.',
+      kpi: { total: 'Lidlar', totalSub: 'Davrda yaratilgan mijoz kartalari', todaySub: 'Bugun: {{count}} ta' },
+      cols: { stage: 'Sotuv bosqichi', number: '№', created: 'Lid tushgan sana', client: 'Mijoz ismi', phone: 'Telefon', note: 'Izoh', manager: 'Menejer', status: 'Lid holati', reason: 'Rad etish sababi', last: 'Oxirgi aloqa', next: 'Keyingi aloqa' },
+    },
     insight: {
       description: 'Tanlangan davrdagi lidlar: qayerdan keldi, qaysi bosqichda, kim ishlayapti, nega rad etildi.',
       openSub: 'Jarayonda {{count}} ta', sold: 'Sotildi', soldSub: 'Konversiya {{p}}', soldSum: 'Konversiya {{p}} · {{sum}}',

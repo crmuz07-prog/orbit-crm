@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/080-client-lead-fields-and-reasons.md](docs/prompts/080-client-lead-fields-and-reasons.md)
+Latest: [docs/prompts/081-client-lead-reports.md](docs/prompts/081-client-lead-reports.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -85,3 +85,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [078 — Reason dialog for not-a-fit / churned clients](docs/prompts/078-client-lost-reason.md)
 - [079 — Follow-up reminder on "Qayta aloqa"](docs/prompts/079-stage-follow-up-reminder.md)
 - [080 — Client lead fields, 9 rejection reasons, client custom fields](docs/prompts/080-client-lead-fields-and-reasons.md)
+- [081 — Client lead reports](docs/prompts/081-client-lead-reports.md)

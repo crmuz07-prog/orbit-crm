@@ -1,6 +1,6 @@
 import type {
   AccessOverview, Activity, Attribution, ColumnMap, ImportPreview, ImportResult, LeadReport, AdminUser, AuthConfig, CallDirection, CallLog, CallStats, CompanyPatch, Dashboard, LoginAttempt, MemberPatch, NewLogin,
-  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, TelegramPatch, TelegramSettings, Pipeline, PipelineKind, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
+  Payment, PaymentDraft, Permissions, InstagramPatch, InstagramSettings, InstagramStats, ClientReport, TelegramPatch, TelegramSettings, Pipeline, PipelineKind, PlatformCompany, RecordCounts, DeletedCompany, SimulateKind, RecordEvent, RecordLink, StageMovement, StageTime, ProviderStatus, Role, Session, TableMap, TableName, Team, TeamMember, TelephonySettings, Token, User, WorkspaceChoice,
 } from './types'
 import { download, http } from './http'
 
@@ -114,6 +114,8 @@ export const reportsApi = {
   attribution: (dealId: string) => http<Attribution | null>('GET', `/reports/attribution/${dealId}`),
   leads: (pipelineId: string, from: string, to: string) =>
     http<LeadReport>('GET', `/reports/leads?pipeline_id=${encodeURIComponent(pipelineId)}&date_from=${from}&date_to=${to}`),
+  clients: (pipelineId: string, from: string, to: string) =>
+    http<ClientReport>('GET', `/reports/clients?pipeline_id=${encodeURIComponent(pipelineId)}&date_from=${from}&date_to=${to}`),
 }
 
 export const accessApi = {

@@ -48,6 +48,18 @@ export const process = {
     },
   },
   reports: {
+    clients: {
+      total: 'Total', share: 'Share', noOwner: 'Unassigned',
+      rows: { good: 'Qualified', bad: 'Unqualified', unset: 'Not set', none: 'Not set', total: 'Total', overdue: 'Overdue contacts', today: 'Contacts today', warned: 'Red values (below minimum)' },
+      status: 'Lead status', statusDesc: 'Leads of the period by quality (3.1).',
+      reasons: 'Rejection reasons', reasonsDesc: 'Unqualified leads only; the total equals Unqualified in 3.1 (3.2).',
+      stages: 'Sales stages', stagesDesc: 'In pipeline order; contact deadlines below (3.3).',
+      multiNote: 'A lead with several values counts in each — the sum can exceed the number of leads.',
+      list: 'Leads list', listDesc: '{{count}} leads · row colour = stage; overdue contact in orange, Unqualified without a reason in amber (3.6).',
+      emptyDesc: 'No client cards landed in this pipeline in the period.',
+      kpi: { total: 'Leads', totalSub: 'Client cards created in the period', todaySub: 'Today: {{count}}' },
+      cols: { stage: 'Sales stage', number: '#', created: 'Lead date', client: 'Client', phone: 'Phone', note: 'Note', manager: 'Manager', status: 'Lead status', reason: 'Rejection reason', last: 'Last contact', next: 'Next contact' },
+    },
     insight: {
       description: 'Leads in the chosen period: where they came from, which stage, who works them, why they were lost.',
       openSub: '{{count}} in progress', sold: 'Sold', soldSub: 'Conversion {{p}}', soldSum: 'Conversion {{p}} · {{sum}}',
