@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { useLabels } from '@/hooks/useLabels'
 import { numberToInput, parseNumberInput } from '@/lib/number-input'
 import type { Deal, Stage } from '@/lib/types'
+import { money } from '@/lib/utils'
 
 export interface FinalResult { volume_kg: number | null; price_per_kg: number | null; amount: number }
 
@@ -32,7 +33,7 @@ export function FinalResultDialog({ deal, stage, onOpenChange, onConfirm }: {
     const k = parseNumberInput(nextKg), p = parseNumberInput(nextPrice)
     if (k !== null && p !== null) setAmount(numberToInput(Math.round(k * p * 100) / 100))
   }
-  const confirm = () => onConfirm({ volume_kg: parseNumberInput(kg), price_per_kg: parseNumberInput(price), amount: parseNumberInput(amount) ?? 0 })
+  const confirm = () => onConfirm({ volume_kg: parseNumberInput(kg), price_per_kg: deal?.price_per_kg ?? parseNumberInput(price), amount: parseNumberInput(amount) ?? 0 })
 
   return (
     <Dialog open={!!deal && !!stage} onOpenChange={onOpenChange}>
@@ -43,7 +44,14 @@ export function FinalResultDialog({ deal, stage, onOpenChange, onConfirm }: {
         </DialogHeader>
         <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); confirm() }}>
           <NumberField label={t('deals.result.kg')} value={kg} onChange={(v) => { setKg(v); recompute(v, price) }} />
-          <NumberField label={t('fields.pricePerKg')} value={price} onChange={(v) => { setPrice(v); recompute(kg, v) }} />
+          {/* The agreed price per kg stays as set on the deal; only a deal without one asks for it here. */}
+          {deal?.price_per_kg != null ? (
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium">{t('fields.pricePerKg')}</p>
+              <p className="flex h-9 items-center rounded-md bg-foreground/[0.04] px-3 text-sm tabular-nums">{money(deal.price_per_kg, deal.currency)}</p>
+              <p className="text-xs text-muted-foreground">{t('deals.result.agreedPrice')}</p>
+            </div>
+          ) : <NumberField label={t('fields.pricePerKg')} value={price} onChange={(v) => { setPrice(v); recompute(kg, v) }} />}
           <NumberField wide label={t('deals.result.amount')} value={amount} onChange={setAmount} />
           {deal?.volume_kg != null && <p className="text-xs text-muted-foreground sm:col-span-2">{t('deals.result.ordered', { kg: numberToInput(deal.volume_kg) })}</p>}
           <DialogFooter className="sm:col-span-2">
