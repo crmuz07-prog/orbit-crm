@@ -8,10 +8,6 @@ import { cn } from '@/lib/utils'
 
 const MAX_SIDE = 256
 
-/**
- * Downsizes a picked picture to a small JPEG data URL. Records keep it inline (no file storage to run or lose on a
- * redeploy), so it must stay a few kilobytes: the server refuses anything over 200 KB.
- */
 async function downsize(file: File): Promise<string> {
   const url = URL.createObjectURL(file)
   try {
@@ -24,7 +20,6 @@ async function downsize(file: File): Promise<string> {
     canvas.height = Math.max(1, Math.round(img.naturalHeight * scale))
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('no canvas')
-    // JPEG has no transparency: a white backdrop keeps transparent logos readable.
     ctx.fillStyle = '#fff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
@@ -34,7 +29,6 @@ async function downsize(file: File): Promise<string> {
   }
 }
 
-/** Opens the file picker and hands back the downsized picture; render `input` once somewhere in the component. */
 export function useImagePicker(onPick: (dataUrl: string) => void) {
   const { t } = useTranslation()
   const ref = useRef<HTMLInputElement>(null)
@@ -51,7 +45,6 @@ export function useImagePicker(onPick: (dataUrl: string) => void) {
   return { open: () => ref.current?.click(), input, error }
 }
 
-/** Picture picker with a preview; `""` = no picture. */
 export function ImageField({ label, value, onChange, wide }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean }) {
   const { t } = useTranslation()
   const errorId = useId()
@@ -71,7 +64,6 @@ export function ImageField({ label, value, onChange, wide }: { label: string; va
   )
 }
 
-/** The square picture (or an "add" placeholder) that opens the picker. */
 export function ImageTile({ src, onClick, label, className }: { src?: string | null; onClick?: () => void; label: string; className?: string }) {
   return (
     <button type="button" onClick={onClick} disabled={!onClick} aria-label={label} title={label}

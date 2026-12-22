@@ -30,6 +30,8 @@ export function DealWeightRows({ deal, readOnly }: { deal: Deal; readOnly: boole
 
   return (
     <>
+      <InlineField name="size" label={t('feedFields.size')} raw={deal.size ?? ''} readOnly={readOnly} editor={{ kind: 'text' }} toPatch={(v) => ({ size: v.trim() || null })} />
+      <InlineField name="thickness" label={t('feedFields.thickness')} raw={deal.thickness ?? ''} readOnly={readOnly} editor={{ kind: 'text' }} toPatch={(v) => ({ thickness: v.trim() || null })} />
       <InlineField name="volume_kg" label={t(label.volume_kg)} raw={deal.volume_kg?.toString() ?? ''} readOnly={readOnly} editor={{ kind: 'number' }}
         display={deal.volume_kg != null && t('deals.kg', { value: formatNumberInput(String(deal.volume_kg)) })} toPatch={toPatch('volume_kg', 'price_per_kg')} />
       <InlineField name="price_per_kg" label={t(label.price_per_kg)} raw={deal.price_per_kg?.toString() ?? ''} readOnly={readOnly} editor={{ kind: 'number' }}

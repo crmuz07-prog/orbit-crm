@@ -30,10 +30,11 @@ export function useMoveDeal() {
       confirmLabel: t(`confirm.${kind}.action`), tone: 'default', irreversible: false })
   }
 
-  return async (deal: Deal, stage: Stage, lostReason?: string) => {
+  /** `extra`: fields saved with the move (the final weight and amount a result stage asks for). */
+  return async (deal: Deal, stage: Stage, lostReason?: string, extra?: Partial<Deal>) => {
     if (deal.stage_id === stage.id && !lostReason) return
     if (!(await confirmed(deal, stage))) return
-    update.mutate({ id: deal.id, patch: { stage_id: stage.id, ...(stage.is_lost ? { lost_reason: lostReason ?? null } : {}) } })
+    update.mutate({ id: deal.id, patch: { stage_id: stage.id, ...(stage.is_lost ? { lost_reason: lostReason ?? null } : {}), ...extra } })
     announce(deal, stage, lostReason)
   }
 }

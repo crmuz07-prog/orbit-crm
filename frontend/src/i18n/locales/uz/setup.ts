@@ -20,7 +20,7 @@ export const setup = {
       board: 'Boʻlim', boards: { deals: 'Bitimlar', clients: 'Mijozlar' }, setUp: 'Varonkalarni sozlash', cantDeleteClients: 'Avval mijozlarni boshqa voronkaga oʻtkazing', clients_one: '{{count}} ta mijoz', clients_other: '{{count}} ta mijoz',
     },
     stage: {
-      add: 'Bosqich qoʻshish', dragHint: 'Tartibni oʻzgartirish uchun ⋮⋮ belgisidan sudrang', reorder: 'Sudrab tartiblash', edit: 'Tahrirlash',
+      asksResult: 'Yakuniy hajm va summa soʻralsin', asksResultHint: 'Bitim shu bosqichga oʻtkazilganda aslida necha kg chiqqani va yakuniy summa soʻraladi (masalan, “100% toʻlov qildi”).', asksResultBadge: 'Yakuniy natija soʻraladi', add: 'Bosqich qoʻshish', dragHint: 'Tartibni oʻzgartirish uchun ⋮⋮ belgisidan sudrang', reorder: 'Sudrab tartiblash', edit: 'Tahrirlash',
       newTitle: 'Yangi bosqich', editTitle: 'Bosqichni tahrirlash', created: 'Bosqich qoʻshildi', empty: 'Hali ish bosqichi yoʻq — birinchisini qoʻshing.',
       name: 'Bosqich nomi', namePh: 'Masalan: Taklif yuborildi', color: 'Rang',
       chance: 'Yutish ehtimoli', chanceHelp: 'Prognozda bu bosqichdagi bitim summasining shuncha foizi hisoblanadi.',

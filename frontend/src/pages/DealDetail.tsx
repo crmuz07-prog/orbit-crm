@@ -6,6 +6,7 @@ import { BackLink } from '@/components/common/record'
 import { DeleteRecordButton, RecordNotFound } from '@/components/common/record-actions'
 import { RecordSkeleton } from '@/components/common/states'
 import { DealLinksSection } from '@/features/deals/DealLinksSection'
+import { FinalResultDialog } from '@/features/deals/FinalResultDialog'
 import { LostReasonDialog } from '@/features/deals/LostReasonDialog'
 import { useMoveDeal } from '@/features/deals/useMoveDeal'
 import { useEntityModal } from '@/features/entity-modal/EntityModalProvider'
@@ -52,6 +53,7 @@ export default function DealDetailPage() {
   const { t } = useTranslation()
   // The lost stage to move to once a reason is given (from the stage selector or the thumbs-down action).
   const [lostTarget, setLostTarget] = useState<Stage | null>(null)
+  const [resultTarget, setResultTarget] = useState<Stage | null>(null)
   const stages = useDealStages(dealById.get(id)?.stage_id)
 
   if (isLoading) return <RecordSkeleton />
@@ -59,7 +61,7 @@ export default function DealDetailPage() {
   if (!deal) return <RecordNotFound icon={Handshake} label={t('entity.deal')} backTo="/deals" />
 
   const stage = stageById.get(deal.stage_id)
-  const pick = (target: Stage) => (target.is_lost ? setLostTarget(target) : moveDeal(deal, target))
+  const pick = (target: Stage) => (target.is_lost ? setLostTarget(target) : target.asks_result && target.id !== deal.stage_id ? setResultTarget(target) : moveDeal(deal, target))
   const links = { deal_id: deal.id, company_id: deal.company_id, contact_id: deal.contact_id }
 
   return (
@@ -85,6 +87,8 @@ export default function DealDetailPage() {
       />
       <LostReasonDialog open={!!lostTarget} onOpenChange={(open) => !open && setLostTarget(null)}
         onConfirm={(reason) => { if (lostTarget) moveDeal(deal, lostTarget, reason); setLostTarget(null) }} />
+      <FinalResultDialog deal={resultTarget ? deal : null} stage={resultTarget} onOpenChange={(open) => !open && setResultTarget(null)}
+        onConfirm={(result) => { if (resultTarget) moveDeal(deal, resultTarget, undefined, result); setResultTarget(null) }} />
     </>
   )
 }

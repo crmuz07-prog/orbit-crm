@@ -41,6 +41,8 @@ export function DealForm({ initial, onDone }: Props) {
       priority: d?.priority ?? ('medium' as Priority),
       source: d?.source ?? '',
       image: d?.image ?? '',
+      size: d?.size ?? '',
+      thickness: d?.thickness ?? '',
     }),
     toPayload: (f) => {
       if (!f.title.trim()) return t('validation.dealName')
@@ -57,6 +59,8 @@ export function DealForm({ initial, onDone }: Props) {
         expected_close_date: f.expected_close_date || null,
         source: f.source || null,
         image: f.image || null,
+        size: f.size.trim() || null,
+        thickness: f.thickness.trim() || null,
       }
     },
   })
@@ -76,6 +80,8 @@ export function DealForm({ initial, onDone }: Props) {
     <FormLayout onSubmit={submit} onCancel={() => onDone()} submitLabel={isEdit ? t('common.saveChanges') : t('dialog.new.deal')} busy={busy}>
       <TextField wide autoFocus label={t('fields.dealName')} value={form.title} onChange={(v) => set('title', v)} placeholder={t('examples.dealName')} />
       <ImageField wide label={t('fields.image')} value={form.image} onChange={(v) => set('image', v)} />
+      <TextField label={t('fields.size')} value={form.size} onChange={(v) => set('size', v)} placeholder="40x50" maxLength={60} />
+      <TextField label={t('fields.thickness')} value={form.thickness} onChange={(v) => set('thickness', v)} placeholder={t('fields.thicknessHint')} maxLength={120} />
       <NumberField label={t('fields.volume')} value={form.volume_kg} onChange={(v) => setWeight('volume_kg', v)} placeholder="120" />
       <NumberField label={t('fields.pricePerKg')} value={form.price_per_kg} onChange={(v) => setWeight('price_per_kg', v)} placeholder="25 000" />
       <NumberField label={t('fields.amount')} value={form.amount} onChange={(v) => set('amount', v)} placeholder="50 000" />

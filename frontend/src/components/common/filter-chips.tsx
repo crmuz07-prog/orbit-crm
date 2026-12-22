@@ -7,11 +7,9 @@ interface Props<T extends string> {
   onChange: (value: T) => void
   counts: Record<T, number>
   label: (value: T) => string
-  /** Shown in red while it has items (e.g. overdue). */
   alert?: T
 }
 
-/** One-click saved filters with live counts (amoCRM's filter presets), shared by deals and tasks. */
 export function FilterChips<T extends string>({ options, value, onChange, counts, label, alert }: Props<T>) {
   const { t } = useTranslation()
   return (

@@ -1,6 +1,6 @@
 export const sales = {
   fields: {
-    dealName: 'Deal name *', amount: 'Amount', currency: 'Currency', stage: 'Stage', priority: 'Priority',
+    size: 'Size', thickness: 'Thickness', thicknessHint: 'e.g. two-layer 12 micron', dealName: 'Deal name *', amount: 'Amount', currency: 'Currency', stage: 'Stage', priority: 'Priority',
     company: 'Company', primaryContact: 'Primary contact', closeDate: 'Expected close date', source: 'Source',
     companyName: 'Company name *', lifecycle: 'Lifecycle stage', industry: 'Industry',
     employees: 'Employees', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Uzbekistan', handleHint: '@username or link', country: 'Country', city: 'City', revenue: 'Annual revenue (USD)', description: 'Description',
@@ -37,6 +37,7 @@ export const sales = {
     healthyDesc: 'Every open deal was touched recently.', idleCloses: 'Idle {{days}} days · closes {{date}}',
   },
   deals: {
+    result: { title: '“{{stage}}” — final result', desc: '“{{title}}”: how many kg actually came out and what is charged? Reports use these figures.', kg: 'Actual weight (kg)', amount: 'Final amount', ordered: 'Ordered: {{kg}} kg', confirm: 'Save and move' },
     kg: '{{value}} kg', perKg: '{{price}}/kg',
     zones: { won: 'Won', lost: 'Lost', delete: 'Delete' }, presetsLabel: 'Quick filters', presets: { all: 'All', mine: 'My deals', noTask: 'Without a task', overdue: 'Late tasks', today: 'Due today', won: 'Won', lost: 'Lost' }, title: 'Deals', summary: '{{open}} open pipeline · {{weighted}} weighted · {{count}} open', newDeal: 'New deal',
     search: 'Search deals or companies', allPriorities: 'All priorities', allStatuses: 'All statuses', allValues: 'All field values', colTask: 'Next task', board: 'Board', list: 'List',

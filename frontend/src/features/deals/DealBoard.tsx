@@ -9,6 +9,7 @@ import { useCrm, useRemoveRow } from '@/hooks/useData'
 import type { Deal, Stage } from '@/lib/types'
 import { DealCardBody } from './DealCard'
 import { DropZones, ZONE_PREFIX, type Zone } from './DropZones'
+import { FinalResultDialog } from './FinalResultDialog'
 import { LostReasonDialog } from './LostReasonDialog'
 import { StageColumn } from './StageColumn'
 import { useMoveDeal } from './useMoveDeal'
@@ -26,6 +27,8 @@ export function DealBoard({ deals, stages }: { deals: Deal[]; stages: Stage[] })
   const moveDeal = useMoveDeal()
   const [activeId, setActiveId] = useState<string | null>(null)
   const [pendingLost, setPendingLost] = useState<{ deal: Deal; stage: Stage } | null>(null)
+  // A result stage ("100% paid") asks for the real weight and amount before the move.
+  const [pendingResult, setPendingResult] = useState<{ deal: Deal; stage: Stage } | null>(null)
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor))
   const activeDeal = deals.find((d) => d.id === activeId)
 
@@ -51,6 +54,7 @@ export function DealBoard({ deals, stages }: { deals: Deal[]; stages: Stage[] })
     const stage = zoneStage ?? (over ? stageById.get(target) : undefined)
     if (!deal || !stage || deal.stage_id === stage.id) return
     if (stage.is_lost) setPendingLost({ deal, stage })
+    else if (stage.asks_result) setPendingResult({ deal, stage })
     else moveDeal(deal, stage)
   }
 
@@ -72,6 +76,8 @@ export function DealBoard({ deals, stages }: { deals: Deal[]; stages: Stage[] })
         {activeDeal && zones.length > 0 && <DropZones zones={zones} />}
       </DndContext>
       <LostReasonDialog open={!!pendingLost} onOpenChange={(open) => !open && setPendingLost(null)} onConfirm={confirmLost} />
+      <FinalResultDialog deal={pendingResult?.deal ?? null} stage={pendingResult?.stage ?? null} onOpenChange={(open) => !open && setPendingResult(null)}
+        onConfirm={(result) => { if (pendingResult) moveDeal(pendingResult.deal, pendingResult.stage, undefined, result); setPendingResult(null) }} />
     </>
   )
 }

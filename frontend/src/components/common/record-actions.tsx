@@ -21,7 +21,6 @@ interface DeleteProps {
   redirectTo: string
 }
 
-/** Trash button + confirmation + redirect, shared by every record page; hidden without the delete permission. */
 export function DeleteRecordButton({ table, id, title, description, redirectTo }: DeleteProps) {
   const [open, setOpen] = useState(false)
   const remove = useRemoveRow(table)
@@ -60,13 +59,11 @@ export function RecordNotFound({ icon, label, backTo }: { icon: LucideIcon; labe
 
 type CreateProps = ComponentProps<typeof Button> & { module: Module }
 
-/** A primary "New …" button that only exists for people allowed to create in `module`. */
 export function CreateButton({ module, ...props }: CreateProps) {
   const { can } = useAccess()
   return can(module, 'create') ? <Button {...props} /> : null
 }
 
-/** Downloads the list as CSV (exactly the records the user may see); hidden without the export permission. */
 export function ExportButton({ table }: { table: TableName }) {
   const { t } = useTranslation()
   const { can } = useAccess()

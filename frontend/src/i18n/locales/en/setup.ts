@@ -20,7 +20,7 @@ export const setup = {
       board: 'Section', boards: { deals: 'Deals', clients: 'Clients' }, setUp: 'Set up pipelines', cantDeleteClients: 'Move its clients to another pipeline first', clients_one: '{{count}} client', clients_other: '{{count}} clients',
     },
     stage: {
-      add: 'Add stage', dragHint: 'Drag ⋮⋮ to change the order', reorder: 'Drag to reorder', edit: 'Edit',
+      asksResult: 'Ask for the final weight and amount', asksResultHint: 'Moving a deal here asks how many kg actually came out and the final amount (e.g. “100% paid”).', asksResultBadge: 'Asks for the final result', add: 'Add stage', dragHint: 'Drag ⋮⋮ to change the order', reorder: 'Drag to reorder', edit: 'Edit',
       newTitle: 'New stage', editTitle: 'Edit stage', created: 'Stage added', empty: 'No working stages yet — add the first one.',
       name: 'Stage name', namePh: 'e.g. Proposal sent', color: 'Colour',
       chance: 'Chance to win', chanceHelp: 'The forecast counts this share of the amount of deals in the stage.',

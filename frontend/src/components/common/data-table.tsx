@@ -21,13 +21,10 @@ interface DataTableProps<T> {
   onRowClick?: (row: T) => void
   empty?: ReactNode
   initialSort?: Sort
-  /** Px the table keeps before scrolling sideways; list pages need room, small report cards do not. */
   minWidth?: number
-  /** Checkbox column for bulk actions (amoCRM lists): the ids of checked rows. */
   selection?: Selection
 }
 
-/** Checked row ids; `onChange` is a state setter so quick successive clicks never lose one. */
 export type Selection = { selected: Set<string>; onChange: Dispatch<SetStateAction<Set<string>>> }
 
 const boxClass = 'rounded-[4px] border-foreground/30 hover:border-primary data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary'
@@ -53,7 +50,6 @@ function SortIcon({ active, dir }: { active: boolean; dir?: 'asc' | 'desc' }) {
   return dir === 'asc' ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />
 }
 
-/** Sortable table used by every list page (Attio-style dense rows). */
 export function DataTable<T extends { id: string }>({ rows, columns, onRowClick, empty, initialSort = null, minWidth = 720, selection }: DataTableProps<T>) {
   const [sort, setSort] = useState<Sort>(initialSort)
   const sorted = useSorted(rows, columns, sort)
@@ -100,7 +96,6 @@ export function DataTable<T extends { id: string }>({ rows, columns, onRowClick,
               className={cn('transition-colors', onRowClick && 'cursor-pointer hover:bg-foreground/[0.03]', selection?.selected.has(row.id) && 'bg-primary/[0.06]')}
             >
               {selection && (
-                // The whole cell toggles: an 18 px box alone is too small a target (and the row click would open the record).
                 <td className="w-8 cursor-pointer pl-3" onClick={(e) => { e.stopPropagation(); toggle(row.id) }}>
                   <Checkbox aria-label={t('common.select')} className={boxClass} checked={selection.selected.has(row.id)} onClick={(e) => { e.stopPropagation(); e.preventDefault(); toggle(row.id) }} />
                 </td>

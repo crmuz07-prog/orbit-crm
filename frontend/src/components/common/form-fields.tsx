@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 
-// Radix Select cannot use "" as an item value, so "no selection" maps to a sentinel.
 const NONE = '__none__'
 
 export type Option = { value: string; label: ReactNode }
@@ -30,7 +29,6 @@ export function FieldError({ id, children }: { id?: string; children: ReactNode 
   return <p id={id} role="alert" className="text-[11px] font-medium text-rose-600 dark:text-rose-400">{children}</p>
 }
 
-/** Props that tie an input to its error message for assistive tech and the red outline. */
 export const errorProps = (id: string, error?: string) =>
   error ? { 'aria-invalid': true as const, 'aria-describedby': `${id}-error`, className: 'border-rose-500/70 focus-visible:ring-rose-500/30' } : {}
 
@@ -39,7 +37,6 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | '
   value: string
   onChange: (value: string) => void
   wide?: boolean
-  /** Inline error under the input (translated). */
   error?: string
 }
 
@@ -47,7 +44,6 @@ export function TextField({ label, value, onChange, wide, error, className, type
   const id = useId()
   const invalid = errorProps(id, error)
   const { t } = useTranslation()
-  // Every password field can be shown while typing (fewer failed sign-ins, as in Google / Microsoft sign-in).
   const [shown, setShown] = useState(false)
   const secret = type === 'password'
   return (
@@ -66,7 +62,6 @@ export function TextField({ label, value, onChange, wide, error, className, type
   )
 }
 
-/** Calendar date field (erp1 template); "" = no date. */
 export function DateField({ label, value, onChange, wide, clearable = true, disabled }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean; clearable?: boolean; disabled?: boolean }) {
   return (
     <Field label={label} wide={wide}>
@@ -75,7 +70,6 @@ export function DateField({ label, value, onChange, wide, clearable = true, disa
   )
 }
 
-/** Date + time field ("YYYY-MM-DDTHH:mm"). */
 export function DateTimeField({ label, value, onChange, wide, disabled }: { label: string; value: string; onChange: (v: string) => void; wide?: boolean; disabled?: boolean }) {
   return (
     <Field label={label} wide={wide}>
@@ -97,18 +91,14 @@ interface SelectBoxProps {
   onChange: (value: string) => void
   options: Option[]
   emptyLabel?: string
-  /** Shown while nothing is picked when "nothing" is not a choice (a required select). */
   placeholder?: string
   className?: string
-  /** Name for screen readers when no visible label sits next to it (rows in a table). */
   ariaLabel?: string
   disabled?: boolean
 }
 
-/** Select whose empty value is `""`; pass `emptyLabel` to make "nothing selected" a choice. */
 export function SelectBox({ value, onChange, options, emptyLabel, placeholder, className, ariaLabel, disabled }: SelectBoxProps) {
   return (
-    // A required select (no "none" item) stays on "" so Radix shows the placeholder.
     <Select value={value || (emptyLabel ? NONE : '')} onValueChange={(v) => onChange(v === NONE ? '' : v)} disabled={disabled}>
       <SelectTrigger className={className} aria-label={ariaLabel} title={ariaLabel}>
         <SelectValue placeholder={emptyLabel ?? placeholder ?? '—'} />
@@ -129,7 +119,6 @@ export function SelectField({ label, wide, ...props }: SelectBoxProps & { label:
   )
 }
 
-/** Two-column responsive form body with a sticky action footer. */
 export function FormLayout({ onSubmit, onCancel, submitLabel, busy, children }: { onSubmit: () => void; onCancel: () => void; submitLabel: string; busy: boolean; children: ReactNode }) {
   const { t } = useTranslation()
   return (

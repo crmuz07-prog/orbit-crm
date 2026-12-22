@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Page header + body. Route transitions are animated by the AppShell. */
+
 export function Page({ title, description, actions, children }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
     <div>

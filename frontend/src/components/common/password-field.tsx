@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils'
 import { errorProps, FieldError } from './form-fields'
 import { IconButton } from '@/components/common/icon-button'
 
-// No look-alike characters (0/O, 1/l/I) so a password read out loud or copied by hand works first time.
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 export function generatePassword(length = 12) {
@@ -16,7 +15,6 @@ export function generatePassword(length = 12) {
   return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join('')
 }
 
-/** Temporary-password input with show/hide and a generator, used wherever an admin issues a login. */
 export function PasswordField({ label, value, onChange, name = 'password', error }: { label: string; value: string; onChange: (v: string) => void; name?: string; error?: string }) {
   const { t } = useTranslation()
   const id = useId()

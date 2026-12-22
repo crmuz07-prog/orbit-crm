@@ -3,7 +3,7 @@ import type { sales as en } from '../en/sales'
 
 export const sales: Locale<typeof en> = {
   fields: {
-    dealName: 'Bitim nomi *', amount: 'Summa', currency: 'Valyuta', stage: 'Bosqich', priority: 'Muhimlik',
+    size: 'Razmer', thickness: 'Qalinlik', thicknessHint: 'masalan, ikki qavatli 12 mikron', dealName: 'Bitim nomi *', amount: 'Summa', currency: 'Valyuta', stage: 'Bosqich', priority: 'Muhimlik',
     company: 'Kompaniya', primaryContact: 'Asosiy kontakt', closeDate: 'Kutilayotgan yopilish sanasi', source: 'Manba',
     companyName: 'Kompaniya nomi *', lifecycle: 'Hayot sikli bosqichi', industry: 'Soha',
     employees: 'Xodimlar', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Oʻzbekiston', handleHint: '@username yoki havola', country: 'Mamlakat', city: 'Shahar', revenue: 'Yillik daromad (USD)', description: 'Tavsif',
@@ -40,6 +40,7 @@ export const sales: Locale<typeof en> = {
     healthyDesc: 'Barcha ochiq bitimlar yaqinda yangilangan.', idleCloses: '{{days}} kun harakatsiz · yopilishi {{date}}',
   },
   deals: {
+    result: { title: '“{{stage}}” — yakuniy natija', desc: '«{{title}}»: aslida necha kg chiqdi va qancha pul olinadi? Hisobotlar shu raqamlarni oladi.', kg: 'Chiqqan hajm (kg)', amount: 'Yakuniy summa', ordered: 'Buyurtma: {{kg}} kg', confirm: 'Saqlash va oʻtkazish' },
     kg: '{{value}} kg', perKg: '{{price}}/kg',
     zones: { won: 'Yutildi', lost: 'Yutqazildi', delete: 'Oʻchirish' }, presetsLabel: 'Tezkor filtrlar', presets: { all: 'Barchasi', mine: 'Mening bitimlarim', noTask: 'Vazifasiz', overdue: 'Kechikkan vazifalar', today: 'Bugungi vazifalar', won: 'Yutilgan', lost: 'Yutqazilgan' }, title: 'Bitimlar', summary: '{{open}} ochiq pipeline · {{weighted}} vaznli · {{count}} ta ochiq', newDeal: 'Yangi bitim',
     search: 'Bitim yoki kompaniya qidirish', allPriorities: 'Barcha muhimliklar', allStatuses: 'Barcha holatlar', allValues: 'Barcha maydon qiymatlari', colTask: 'Keyingi vazifa', board: 'Doska', list: 'Roʻyxat',

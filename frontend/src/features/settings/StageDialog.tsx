@@ -51,6 +51,7 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
   const [maxDays, setMaxDays] = useState(stage?.max_days?.toString() ?? '')
   // Client pipelines: a reason stage ("Mos emas", churned) asks why when a client is moved there.
   const [asksReason, setAsksReason] = useState(!!stage?.is_lost)
+  const [asksResult, setAsksResult] = useState(!!stage?.asks_result)
   const [remindDays, setRemindDays] = useState(stage?.remind_days?.toString() ?? '')
   const [remindTime, setRemindTime] = useState(stage?.remind_time ?? '10:00')
 
@@ -68,7 +69,7 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
     e.preventDefault()
     if (!name.trim()) return
     const fields = { color, description: rule.trim() || null, max_days: closed || simple ? null : days, ...(closed || simple ? {} : { probability }),
-      ...(simple ? { is_lost: asksReason, ...reminder() } : {}) }
+      ...(simple ? { is_lost: asksReason, ...reminder() } : { asks_result: asksResult }) }
     if (stage) {
       const renamed = name.trim() !== shown
       update.mutate({ id: stage.id, patch: { ...fields, ...(renamed ? { name: name.trim() } : {}) } }, { onSuccess: () => { toast.success(t('settings.stageSaved')); onOpenChange(false) } })
@@ -121,6 +122,12 @@ export function StageDialog({ kind = 'deals', open, onOpenChange, stage, pipelin
                   <span className="text-sm text-muted-foreground">{t('setup.stage.days')}</span>
                 </div>
               </Field>
+            </div>
+          )}
+          {!simple && (
+            <div className="space-y-1">
+              <CheckField label={t('setup.stage.asksResult')} checked={asksResult} onChange={setAsksResult} />
+              <p className="text-xs text-muted-foreground">{t('setup.stage.asksResultHint')}</p>
             </div>
           )}
           <Field id="stage-rule" label={t('setup.stage.rule')} help={t('setup.stage.ruleHelp')}>

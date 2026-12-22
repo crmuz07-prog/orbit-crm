@@ -97,6 +97,7 @@ export function DealCardBody({ deal, overlay }: { deal: Deal; overlay?: boolean 
           <span className="truncate">{company.name}</span>
         </div>
       )}
+      {(deal.size || deal.thickness) && <p className="mt-1 truncate text-xs text-muted-foreground" title={[deal.size, deal.thickness].filter(Boolean).join(' · ')}>{[deal.size, deal.thickness].filter(Boolean).join(' · ')}</p>}
       {deal.volume_kg != null && <WeightLine deal={deal} />}
       <FieldChips deal={deal} fields={fields} className="mt-1.5" />
       <div className="mt-2 flex items-center justify-between gap-2">

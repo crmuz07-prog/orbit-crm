@@ -2,9 +2,7 @@ import { useId, type ReactNode } from 'react'
 import type { Language } from '@/i18n'
 import { cn } from '@/lib/utils'
 
-// Inline SVG flags: emoji flags render as plain letters on Windows.
 
-// Crescent and 12 stars (rows of 3, 4 and 5, right-aligned) on the blue band.
 const UZ_STARS = [3, 4, 5].flatMap((count, row) => Array.from({ length: count }, (_, i) => [26 - 3 * i, 3 + 3.5 * row]))
 
 function Uzbekistan() {

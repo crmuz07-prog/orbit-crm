@@ -3,7 +3,7 @@ import type { sales as en } from '../en/sales'
 
 export const sales: Locale<typeof en> = {
   fields: {
-    dealName: 'Название сделки *', amount: 'Сумма', currency: 'Валюта', stage: 'Этап', priority: 'Приоритет',
+    size: 'Размер', thickness: 'Толщина', thicknessHint: 'например, двухслойный 12 мкм', dealName: 'Название сделки *', amount: 'Сумма', currency: 'Валюта', stage: 'Этап', priority: 'Приоритет',
     company: 'Компания', primaryContact: 'Основной контакт', closeDate: 'Ожидаемая дата закрытия', source: 'Источник',
     companyName: 'Название компании *', lifecycle: 'Стадия жизненного цикла', industry: 'Отрасль',
     employees: 'Сотрудники', telegram: 'Telegram', instagram: 'Instagram', defaultCountry: 'Узбекистан', handleHint: '@username или ссылка', country: 'Страна', city: 'Город', revenue: 'Годовая выручка (USD)', description: 'Описание',
@@ -42,6 +42,7 @@ export const sales: Locale<typeof en> = {
     healthyDesc: 'Все открытые сделки недавно обновлялись.', idleCloses: 'Без движения {{days}} дн. · закрытие {{date}}',
   },
   deals: {
+    result: { title: '«{{stage}}» — итог', desc: '«{{title}}»: сколько кг фактически вышло и какая итоговая сумма? Отчёты берут эти цифры.', kg: 'Фактический вес (кг)', amount: 'Итоговая сумма', ordered: 'Заказ: {{kg}} кг', confirm: 'Сохранить и перевести' },
     kg: '{{value}} кг', perKg: '{{price}}/кг',
     zones: { won: 'Выиграна', lost: 'Проиграна', delete: 'Удалить' }, presetsLabel: 'Быстрые фильтры', presets: { all: 'Все', mine: 'Мои сделки', noTask: 'Без задач', overdue: 'Просроченные задачи', today: 'Задачи на сегодня', won: 'Выигранные', lost: 'Проигранные' }, title: 'Сделки', summary: '{{open}} в воронке · {{weighted}} взвешенно · открыто: {{count}}', newDeal: 'Новая сделка',
     search: 'Поиск сделок или компаний', allPriorities: 'Все приоритеты', allStatuses: 'Все статусы', allValues: 'Все значения полей', colTask: 'Следующая задача', board: 'Доска', list: 'Список',

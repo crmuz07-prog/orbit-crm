@@ -7,15 +7,10 @@ import { ConfirmDialog } from './confirm-dialog'
 interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Unsaved changes known by the caller; forms inside can also report theirs (useReportUnsaved). */
   dirty?: boolean
   children: ReactNode
 }
 
-/**
- * A dialog that never loses typed work silently: closing it (Esc, ✕, outside click) with unsaved changes asks first.
- * Saving closes it through `onOpenChange(false)` from the caller's own success handler, so no prompt then.
- */
 export function GuardedDialog({ open, onOpenChange, dirty = false, children }: Props) {
   const { t } = useTranslation()
   const [reported, setReported] = useState(false)

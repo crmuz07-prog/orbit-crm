@@ -13,10 +13,6 @@ export interface ConfirmOptions {
 
 const ConfirmContext = createContext<((options: ConfirmOptions) => Promise<boolean>) | null>(null)
 
-/**
- * One confirmation dialog for the whole app: `if (await confirm({...})) doIt()`.
- * Any step with consequences (sign out, deactivate, grant rights, mark won…) asks through it instead of a local dialog.
- */
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [options, setOptions] = useState<ConfirmOptions | null>(null)
   const resolver = useRef<(ok: boolean) => void>(() => {})

@@ -81,6 +81,7 @@ class StageIn(Schema):
     max_days: int | None = Field(default=None, ge=1, le=365)
     remind_days: int | None = Field(default=None, ge=1, le=365)
     remind_time: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    asks_result: bool = False
 
 
 class CompanyIn(Schema):
@@ -123,6 +124,8 @@ class DealIn(Schema):
     currency: str = Field(default="UZS", min_length=3, max_length=3)
     volume_kg: float | None = Field(default=None, ge=0)
     price_per_kg: float | None = Field(default=None, ge=0)
+    size: str | None = Field(default=None, max_length=60)
+    thickness: str | None = Field(default=None, max_length=120)
     expected_close_date: date | None = None
     priority: Priority = "medium"
     source: str | None = None

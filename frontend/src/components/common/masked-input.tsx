@@ -8,7 +8,6 @@ import { errorProps, Field } from './form-fields'
 export type Mask = 'number' | 'phone'
 
 const FORMAT: Record<Mask, (raw: string) => string> = { number: formatNumberInput, phone: formatPhone }
-// Characters the caret is anchored to while spaces are added or removed around them.
 const SIGNIFICANT = /[\d.,]/
 
 const significantBefore = (text: string, end: number) => [...text.slice(0, end)].filter((ch) => SIGNIFICANT.test(ch)).length
@@ -22,10 +21,6 @@ function caretAfter(text: string, count: number): number {
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'type'> & { mask: Mask; value: string; onChange: (value: string) => void }
 
-/**
- * A text input that formats as you type (grouped numbers, dialable phones) and keeps the caret where it was. An empty
- * phone shows +998 as real text (not a placeholder); the forms treat a bare prefix as "no phone".
- */
 export const MaskedInput = forwardRef<HTMLInputElement, Props>(({ mask, value, onChange, onFocus, ...props }, ref) => (
   <Input ref={ref} type={mask === 'phone' ? 'tel' : 'text'} inputMode={mask === 'phone' ? 'tel' : 'decimal'} autoComplete={mask === 'phone' ? 'tel' : 'off'}
     value={mask === 'phone' && !value ? PHONE_PREFIX : value} {...props}
@@ -41,7 +36,6 @@ export const MaskedInput = forwardRef<HTMLInputElement, Props>(({ mask, value, o
       const next = FORMAT[mask](raw)
       onChange(next)
       if (caret >= raw.length) return
-      // Typed in the middle: put the caret back after the same digit (plus any digits the mask added, like +998).
       const added = significantBefore(next, next.length) - significantBefore(raw, raw.length)
       const at = caretAfter(next, significantBefore(raw, caret) + Math.max(0, added))
       requestAnimationFrame(() => input.setSelectionRange(at, at))

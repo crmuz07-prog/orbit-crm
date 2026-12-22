@@ -13,7 +13,6 @@ export function BackLink({ to, label }: { to: string; label: string }) {
   )
 }
 
-/** Card with a titled list of clickable rows — used for associations (deals, people, tasks). */
 export function ListCard<T extends { id: string }>({ title, description, action, items, empty, render }: {
   title: ReactNode
   description?: ReactNode

@@ -41,6 +41,8 @@ class Stage(TenantMixin, Base):
     # Client stages: a follow-up task this many days after a client enters, at this time ("HH:MM", Uzbekistan).
     remind_days: Mapped[int | None] = mapped_column(nullable=True)
     remind_time: Mapped[str | None] = mapped_column(String(5), nullable=True)
+    # Deal stages: moving a deal here asks for the final weight and amount (an order never weighs exactly as ordered).
+    asks_result: Mapped[bool] = mapped_column(default=False)
 
     @property
     def is_closed(self) -> bool:
@@ -100,6 +102,9 @@ class Deal(OwnedMixin, Base):
     # Goods sold by weight: amount = volume × price per kg (filled in by the UI, still editable).
     volume_kg: Mapped[float | None] = mapped_column(nullable=True)
     price_per_kg: Mapped[float | None] = mapped_column(nullable=True)
+    # Goods specs (Paket Makon): "40x50", "ikki qavatli 12 mikron".
+    size: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    thickness: Mapped[str | None] = mapped_column(String(120), nullable=True)
     expected_close_date: Mapped[date | None] = mapped_column(Date)
     priority: Mapped[str] = mapped_column(String(10), default="medium")
     source: Mapped[str | None] = mapped_column(String(40))

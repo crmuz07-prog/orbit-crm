@@ -6,12 +6,10 @@ import { PasswordField, generatePassword } from './password-field'
 
 export const emptyLogin = (): NewLogin => ({ full_name: '', email: '', password: generatePassword() })
 
-/** The rules every admin-issued login follows (the same the API enforces). */
 export const LOGIN_RULES = { full_name: [rules.required()], email: [rules.required(), rules.email()], password: newPassword() }
 
 type LoginErrors = Partial<Record<keyof NewLogin, string>>
 
-/** Name + login + temporary password: the three fields of every admin-issued account. */
 export function LoginFields({ value, onChange, errors = {}, onEdit }: { value: NewLogin; onChange: (v: NewLogin) => void; errors?: LoginErrors; onEdit?: (field: keyof NewLogin) => void }) {
   const { t } = useTranslation()
   const set = (key: keyof NewLogin) => (v: string) => {

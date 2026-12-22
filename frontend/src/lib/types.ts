@@ -32,6 +32,8 @@ export interface Stage extends Row {
   /** Client stages: a follow-up task this many days after a client enters, at `remind_time` ("HH:MM", Uzbekistan). */
   remind_days: number | null
   remind_time: string | null
+  /** Deal stages: moving a deal here asks for the final weight and amount. */
+  asks_result: boolean
 }
 
 export interface Company extends Row, Owned {
@@ -46,8 +48,7 @@ export interface Company extends Row, Owned {
   description: string | null
   /** Stage on the Clients board; null = the first stage of the default client pipeline. */
   stage_id: string | null
-  /** Handles without "@". */
-  telegram: string | null
+  telegram: string | null // handles without "@"
   instagram: string | null
   /** Note on why the client is in a reason stage (Mos emas, churned); null elsewhere. */
   lost_reason: string | null
@@ -81,6 +82,8 @@ export interface Deal extends Row, Owned {
   /** Goods sold by weight: amount = volume × price per kg. */
   volume_kg: number | null
   price_per_kg: number | null
+  size: string | null // goods specs: "40x50"
+  thickness: string | null // "ikki qavatli 12 mikron"
   expected_close_date: string | null
   priority: Priority
   source: string | null

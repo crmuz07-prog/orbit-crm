@@ -1,6 +1,6 @@
 # Current prompt
 
-Latest: [docs/prompts/082-client-card-phone.md](docs/prompts/082-client-card-phone.md)
+Latest: [docs/prompts/083-deal-size-thickness-final-result.md](docs/prompts/083-deal-size-thickness-final-result.md)
 
 History:
 - [001 — initial CRM (React + Supabase)](docs/prompts/001-initial-crm.md)
@@ -87,3 +87,4 @@ Engineering rules: [CLAUDE.md](CLAUDE.md)
 - [080 — Client lead fields, 9 rejection reasons, client custom fields](docs/prompts/080-client-lead-fields-and-reasons.md)
 - [081 — Client lead reports](docs/prompts/081-client-lead-reports.md)
 - [082 — Phone on the Clients board card](docs/prompts/082-client-card-phone.md)
+- [083 — Deal size/thickness; final kg and amount at 100% stage](docs/prompts/083-deal-size-thickness-final-result.md)

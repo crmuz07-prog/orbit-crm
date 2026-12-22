@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ease, stagger } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-/** <ul> whose items stagger in and animate out/reorder (used for timelines and task lists). */
+
 export function MotionList<T extends { id: string }>({ items, render, className }: { items: T[]; render: (item: T) => ReactNode; className?: string }) {
   return (
     <motion.ul initial="hidden" animate="show" variants={stagger()} className={cn(className)}>

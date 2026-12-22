@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { IconButton } from '@/components/common/icon-button'
 
-/** Read-only value with copy (and optional reveal for secrets). */
 export function CopyField({ label, value, secret }: { label: string; value: string; secret?: boolean }) {
   const { t } = useTranslation()
   const [visible, setVisible] = useState(!secret)
