@@ -9,11 +9,12 @@ from typing import Any
 
 from fastapi import APIRouter, Response, status
 from pydantic import BaseModel
-from sqlalchemy import ColumnElement
+from sqlalchemy import ColumnElement, select
 
 from app.api.deps import Ctx, RequestContext
 from app.models.base import OwnedMixin, TenantMixin
 from app.services import crud, history
+from app.services.linked_visibility import MODULES, readable
 from app.services.export import member_names, to_csv
 from app.services.permissions import Action, Module
 from app.services.visibility import Visibility, ensure_assignable, ensure_visible
@@ -52,17 +53,27 @@ class Guard:
         self.ctx.access.require(self.spec.module, action)
         return self.ctx.visibility(self.spec.module)
 
+    def visible(self, visibility: Visibility) -> Any:
+        """Own-scope rows plus rows linked to a readable client card / person / deal (see linked_visibility)."""
+        if self.owned not in MODULES:
+            return visibility.where(self.owned)
+        return readable(self.owned, self.ctx.workspace_id, self.ctx.visibility, visibility)
+
     def rows(self, action: Action) -> Any:
         visibility = self.allow(action)
-        visible = visibility.where(self.owned) if visibility else None
+        visible = self.visible(visibility) if visibility else None
         return crud.list_rows(self.ctx.db, self.spec.model, self.ctx.workspace_id, self.spec.order_by, visible)
 
     def row(self, row_id: str, action: Action) -> tuple[Any, Visibility | None]:
         visibility = self.allow(action)
         row = crud.get_row(self.ctx.db, self.spec.model, self.ctx.workspace_id, row_id)
-        if visibility:
+        if visibility and not visibility.allows(row) and (action == "delete" or not self.linked(row, visibility)):
             ensure_visible(row, visibility)
         return row, visibility
+
+    def linked(self, row: Any, visibility: Visibility) -> bool:
+        query = select(self.owned.id).where(self.owned.id == row.id, self.visible(visibility))
+        return self.ctx.db.scalar(query) is not None
 
     def check_owner(self, values: dict[str, Any], visibility: Visibility | None) -> None:
         if visibility and "owner_id" in values:

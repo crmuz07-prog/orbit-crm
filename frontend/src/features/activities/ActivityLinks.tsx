@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { useCrm } from '@/hooks/useData'
 import type { Activity, RecordLink } from '@/lib/types'
-import { fullName, timeAgo } from '@/lib/utils'
+import { fullName, relativeDay } from '@/lib/utils'
 import { DueLabel } from './DueLabel'
 
 /** Meta line under an activity: due date / age and links to the related records. */
@@ -37,7 +37,7 @@ export function ActivityMeta({ activity: a, showType, current, hideTime }: { act
   return (
     <>
       {showType && <span>{t(`enums.activity.${a.type}`)}</span>}
-      {!hideTime && (a.due_at && !a.done ? <DueLabel activity={a} /> : <span>{timeAgo(a.due_at ?? a.created_at)}</span>)}
+      {!hideTime && (a.due_at && !a.done ? <DueLabel activity={a} /> : <span className="tabular-nums">{relativeDay(a.due_at ?? a.created_at)}</span>)}
       {links.map((r) => <Link key={r.key} to={r.to ?? ''} className={r.className}>{r.name}</Link>)}
     </>
   )
